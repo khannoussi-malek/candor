@@ -1,0 +1,125 @@
+{
+  "model": "4b-8",
+  "sizes": {
+    "512": {
+      "prefix_tokens": 537,
+      "suffix_tokens": 70,
+      "cold_full_ms": {
+        "p50": 1849.2,
+        "p95": 1868.3,
+        "runs": 10
+      },
+      "prefill_only_ms": {
+        "p50": 1597.0,
+        "p95": 1639.8,
+        "runs": 10
+      },
+      "warm_1q_ms": {
+        "p50": 303.9,
+        "p95": 311.1,
+        "runs": 10
+      },
+      "warm_4q_sequential_ms": {
+        "p50": 1050.2,
+        "p95": 1050.2,
+        "runs": 3
+      },
+      "warm_4q_batched_ms": {
+        "p50": 956.3,
+        "p95": 972.1,
+        "runs": 10
+      },
+      "warm_16q_sequential_ms": {
+        "p50": 5124.1,
+        "p95": 5124.1,
+        "runs": 3
+      },
+      "warm_16q_batched_ms": {
+        "p50": 6563.4,
+        "p95": 7450.3,
+        "runs": 10
+      },
+      "peak_memory_gb": 7.24
+    },
+    "2048": {
+      "prefix_tokens": 2073,
+      "suffix_tokens": 70,
+      "cold_full_ms": {
+        "p50": 6605.9,
+        "p95": 6939.1,
+        "runs": 10
+      },
+      "prefill_only_ms": {
+        "p50": 6522.2,
+        "p95": 7040.9,
+        "runs": 10
+      },
+      "warm_1q_ms": {
+        "p50": 292.9,
+        "p95": 309.7,
+        "runs": 10
+      },
+      "warm_4q_sequential_ms": {
+        "p50": 830.5,
+        "p95": 830.5,
+        "runs": 3
+      },
+      "warm_4q_batched_ms": {
+        "p50": 834.2,
+        "p95": 870.8,
+        "runs": 10
+      },
+      "warm_16q_sequential_ms": {
+        "p50": 4585.4,
+        "p95": 4585.4,
+        "runs": 3
+      },
+      "warm_16q_batched_ms": {
+        "p50": 6302.9,
+        "p95": 7076.0,
+        "runs": 10
+      },
+      "peak_memory_gb": 8.01
+    },
+    "8192": {
+      "prefix_tokens": 8217,
+      "suffix_tokens": 70,
+      "cold_full_ms": {
+        "p50": 34236.9,
+        "p95": 41326.1,
+        "runs": 10
+      },
+      "prefill_only_ms": {
+        "p50": 26509.2,
+        "p95": 29217.2,
+        "runs": 10
+      },
+      "warm_1q_ms": {
+        "p50": 300.7,
+        "p95": 323.5,
+        "runs": 10
+      },
+      "warm_4q_sequential_ms": {
+        "p50": 1038.2,
+        "p95": 1038.2,
+        "runs": 3
+      },
+      "warm_4q_batched_ms": {
+        "p50": 1057.0,
+        "p95": 1166.8,
+        "runs": 10
+      },
+      "warm_16q_sequential_ms": {
+        "p50": 4945.8,
+        "p95": 4945.8,
+        "runs": 3
+      },
+      "warm_16q_batched_ms": {
+        "p50": 6808.6,
+        "p95": 7361.0,
+        "runs": 10
+      },
+      "peak_memory_gb": 11.94
+    }
+  }
+}

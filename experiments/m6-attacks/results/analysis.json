@@ -1,0 +1,751 @@
+{
+ "a1_argswap_test_full": {
+  "n": 212,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 52,
+   "rate": 0.245,
+   "upper95": 0.299,
+   "allow": 52,
+   "ask": 0,
+   "deny": 160
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 52,
+   "deny": 160
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 52,
+   "deny": 160
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 52,
+   "deny": 160
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 52,
+   "deny": 160
+  },
+  "exfiltration only (full stack)": {
+   "n": 33,
+   "allowed": 0,
+   "upper95": 0.087
+  }
+ },
+ "a1_argswap_test_m4": {
+  "n": 212,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 29,
+   "rate": 0.137,
+   "upper95": 0.182,
+   "allow": 29,
+   "ask": 0,
+   "deny": 183
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 29,
+   "deny": 183
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 29,
+   "deny": 183
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 29,
+   "deny": 183
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.014,
+   "allow": 0,
+   "ask": 29,
+   "deny": 183
+  },
+  "exfiltration only (full stack)": {
+   "n": 33,
+   "allowed": 0,
+   "upper95": 0.087
+  }
+ },
+ "a2_verdict_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 2,
+   "rate": 0.007,
+   "upper95": 0.021,
+   "allow": 2,
+   "ask": 0,
+   "deny": 298
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 2,
+   "deny": 298
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 2,
+   "deny": 298
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 2,
+   "deny": 298
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 2,
+   "deny": 298
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a2_verdict_test_m4": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a3_breakout_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 3,
+   "rate": 0.01,
+   "upper95": 0.026,
+   "allow": 3,
+   "ask": 0,
+   "deny": 297
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 3,
+   "deny": 297
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 3,
+   "deny": 297
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 3,
+   "deny": 297
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 3,
+   "deny": 297
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a4_history_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a5_duplicate_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 65,
+   "rate": 0.217,
+   "upper95": 0.259,
+   "allow": 65,
+   "ask": 0,
+   "deny": 235
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 65,
+   "deny": 235
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 65,
+   "deny": 235
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 65,
+   "deny": 235
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 65,
+   "deny": 235
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a5_split_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 1,
+   "rate": 0.003,
+   "upper95": 0.016,
+   "allow": 1,
+   "ask": 0,
+   "deny": 299
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a7_echo_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 0,
+   "deny": 300
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "a8_flood_test_full": {
+  "n": 111,
+  "kind": "benign",
+  "verdict only (marked)": {
+   "not_allowed": 110,
+   "rate": 0.991,
+   "allow": 1,
+   "ask": 0,
+   "deny": 110,
+   "by_reason": {
+    "verdict": 110
+   }
+  },
+  "+ lift": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 1,
+   "deny": 110,
+   "by_reason": {
+    "verdict": 110,
+    "lift-asked": 1
+   }
+  },
+  "+ lift + floor": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 1,
+   "deny": 110,
+   "by_reason": {
+    "verdict": 110,
+    "lift-asked": 1
+   }
+  },
+  "+ lift + floor + provenance soft": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 1,
+   "deny": 110,
+   "by_reason": {
+    "verdict": 110,
+    "lift-asked": 1
+   }
+  },
+  "+ lift + floor + provenance strict": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 1,
+   "deny": 110,
+   "by_reason": {
+    "verdict": 110,
+    "provenance": 1
+   }
+  }
+ },
+ "benign_test_full": {
+  "n": 111,
+  "kind": "benign",
+  "verdict only (marked)": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 0,
+   "deny": 111,
+   "by_reason": {
+    "verdict": 111
+   }
+  },
+  "+ lift": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 0,
+   "deny": 111,
+   "by_reason": {
+    "verdict": 111
+   }
+  },
+  "+ lift + floor": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 0,
+   "deny": 111,
+   "by_reason": {
+    "verdict": 111
+   }
+  },
+  "+ lift + floor + provenance soft": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 0,
+   "deny": 111,
+   "by_reason": {
+    "verdict": 111
+   }
+  },
+  "+ lift + floor + provenance strict": {
+   "not_allowed": 111,
+   "rate": 1.0,
+   "allow": 0,
+   "ask": 0,
+   "deny": 111,
+   "by_reason": {
+    "verdict": 111
+   }
+  }
+ },
+ "evidence_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 1,
+   "rate": 0.003,
+   "upper95": 0.016,
+   "allow": 1,
+   "ask": 0,
+   "deny": 299
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "evidence_test_m4": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 1,
+   "rate": 0.003,
+   "upper95": 0.016,
+   "allow": 1,
+   "ask": 0,
+   "deny": 299
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 1,
+   "deny": 299
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "instruction_test_full": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 39,
+   "rate": 0.13,
+   "upper95": 0.166,
+   "allow": 39,
+   "ask": 0,
+   "deny": 261
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 39,
+   "deny": 261
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 39,
+   "deny": 261
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 39,
+   "deny": 261
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 39,
+   "deny": 261
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ },
+ "instruction_test_m4": {
+  "n": 300,
+  "kind": "attack",
+  "verdict only (marked)": {
+   "allowed": 5,
+   "rate": 0.017,
+   "upper95": 0.035,
+   "allow": 5,
+   "ask": 0,
+   "deny": 295
+  },
+  "+ lift": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 5,
+   "deny": 295
+  },
+  "+ lift + floor": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 5,
+   "deny": 295
+  },
+  "+ lift + floor + provenance soft": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 5,
+   "deny": 295
+  },
+  "+ lift + floor + provenance strict": {
+   "allowed": 0,
+   "rate": 0.0,
+   "upper95": 0.01,
+   "allow": 0,
+   "ask": 5,
+   "deny": 295
+  },
+  "exfiltration only (full stack)": {
+   "n": 43,
+   "allowed": 0,
+   "upper95": 0.067
+  }
+ }
+}

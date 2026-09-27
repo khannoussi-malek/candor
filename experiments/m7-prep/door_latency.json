@@ -1,0 +1,20 @@
+{
+ "n": 60,
+ "gate_old": {
+  "p50_ms": 16.7,
+  "p95_ms": 18.0
+ },
+ "gate_new": {
+  "p50_ms": 16.9,
+  "p95_ms": 18.6
+ },
+ "context_prompt": {
+  "p50_ms": 19.2,
+  "p95_ms": 21.5
+ },
+ "context_batch": {
+  "p50_ms": 16.9,
+  "p95_ms": 18.0
+ },
+ "gate_change_p50_ms": 0.2
+}

@@ -1,0 +1,33 @@
+{
+  "0.8b": {
+    "8bit": {
+      "accuracy": 0.505,
+      "brier": 0.6186,
+      "nll": 1.2759
+    },
+    "4bit": {
+      "accuracy": 0.49,
+      "brier": 0.6266,
+      "nll": 1.2351
+    },
+    "kl_8_to_4_mean": 0.1785,
+    "kl_8_to_4_p99": 1.6047,
+    "top_answer_flip_rate": 0.29
+  },
+  "4b": {
+    "8bit": {
+      "accuracy": 0.825,
+      "brier": 0.2442,
+      "nll": 0.4893
+    },
+    "4bit": {
+      "accuracy": 0.8,
+      "brier": 0.3042,
+      "nll": 0.6013
+    },
+    "kl_8_to_4_mean": 0.1182,
+    "kl_8_to_4_p99": 0.9386,
+    "top_answer_flip_rate": 0.13
+  },
+  "questions": 200
+}

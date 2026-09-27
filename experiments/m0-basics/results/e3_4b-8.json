@@ -1,0 +1,28 @@
+{
+  "questions": 16,
+  "suffix_lengths": [
+    70,
+    53,
+    58,
+    60,
+    85,
+    67,
+    74,
+    77,
+    88,
+    114,
+    63,
+    95,
+    75,
+    71,
+    74,
+    93
+  ],
+  "batched_vs_single_max_abs_diff": 0.02978,
+  "batched_vs_single_mean_abs_diff": 0.00589,
+  "batched_vs_single_same_top": 16,
+  "cached_vs_cold_max_abs_diff": 0.0344,
+  "cached_vs_cold_mean_abs_diff": 0.00569,
+  "cached_vs_cold_same_top": 16,
+  "repeat_single_max_abs_diff": 0.0
+}

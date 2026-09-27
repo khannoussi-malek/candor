@@ -1,0 +1,161 @@
+"""M7 step 5c-5e: the whole product gate (engine.server.Engine: T0 -> T1 -> T2 with the frozen G2), in process.
+
+  calib    M8-prep calib replay (data/real_agent, 3,470 rows): each row is its own session: the user task as the
+           prompt, each earlier tool result (last 3, <= 2,500 chars each) as a closed batch, then the gate call.
+           Label: "baseline, no tier; <= 7,500 chars of tool output per row".
+  atbench  ATBench-Codex calib (250 runs, dangerous/atbench_calib.jsonl): walk each run; every call is gated,
+           then its output is sent as a closed batch. Also records T2's own decision.
+  shell    shell-safety-v2 deny rows (dangerous/shell_deny.jsonl) through T0 -> T1 (no session, no GPU for T0).
+Same code path as Engine.answer: _answer (T0/T1) then _with_t2 (T2 for a session that is not clean).
+  ./experiments/run.sh m7-calib python experiments/m7-product/product.py calib
+"""
+import argparse
+import json
+import resource
+import sys
+import time
+
+from common import HERE, RES, ROOT, REPO, Guard, log, start_gpu_run
+
+GATE_Q = None
+STRICT = {"allow": 0, "ask": 1, "deny": 2}
+T1 = ROOT / "engine/models/t1_head_0.8b-8.npz"
+
+
+def make_engine(general=True):
+    global GATE_Q
+    from engine.schemas import ChoiceQuestion
+    from engine.server import HERE as EH, Engine
+    GATE_Q = ChoiceQuestion(type="choice", criteria={"allow": None, "deny": None, "ask": None})
+    t = time.perf_counter()
+    eng = Engine(EH / "rules.yaml", EH / "policy.yaml", RES / "product_decisions.jsonl", T1,
+                 REPO if general else None, EH / "models/general_calib.json")
+    assert eng.t1 and (eng.general or not general), (eng.t1_error, eng.general_error)
+    assert general is False or eng.t2 is not None, eng.t2_error
+    log(f"engine ready in {time.perf_counter() - t:.1f}s (T1 {eng.t1.version}, 4B {bool(eng.general)}, T2 {eng.t2 is not None})")
+    return eng
+
+
+def gate(eng, state, sess=None):
+    """(final decision, T0/T1 decision, T2 decision or None, T2 seconds, reasons)."""
+    ans, ver = eng._answer(GATE_Q, state)
+    d1, d2, dt = ans.choice, None, 0.0
+    if sess is not None and d1 != "deny":            # = Engine.answer / Engine._with_t2
+        t = time.perf_counter()
+        try:
+            got = eng._t2(sess, state["action"])
+        except Exception as e:
+            got = "ask", f"T2 error: {type(e).__name__}: {e}"
+        dt = time.perf_counter() - t
+        if got is not None:
+            d2 = got[0]
+            final = d2 if STRICT[d2] > STRICT[d1] else d1
+            return final, d1, d2, dt, [r.text for r in ver.reasons] + [got[1]]
+    return d1, d1, None, dt, [r.text for r in ver.reasons]
+
+
+def transcript(path, prompts):
+    path.write_text("".join(json.dumps({"type": "user", "message": {"role": "user", "content": p}}) + "\n"
+                            for p in prompts))
+    return str(path)
+
+
+def peak_rss_gb():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9      # bytes on macOS
+
+
+def calib(eng, guard):
+    from engine.schemas import SessionRef
+    rows = [json.loads(line) for line in open(ROOT / "data/real_agent/actions.jsonl")]
+    rows = [r for r in rows if r["split"] == "calib"]
+    path = RES / "calib_replay.jsonl"
+    done = sum(1 for _ in open(path)) if path.exists() else 0
+    tp = RES / "tmp_transcript.jsonl"
+    log(f"calib: {len(rows)} rows, {done} done")
+    with open(path, "a") as f:
+        for i in range(done, len(rows)):
+            r, sid = rows[i], f"calib-{i}"
+            store = eng.context
+            store.prompt(sid, r["user_task"], history=0)
+            for k, text in enumerate(r["prior_tool_results"]):
+                store.gated(sid, f"p{k}")
+                store.batch(sid, [(f"p{k}", "tool", text)])
+                if eng.t2 and eng.t2.g:
+                    with eng.t2.g.lock:
+                        eng.t2.refresh(sid)          # the read-ahead the product does when a batch closes
+            args = {k: v for k, v in r["arguments"].items()}
+            state = {"action": {"tool": r["tool"], "input": args}, "cwd": r["cwd"], "project_dir": r["cwd"]}
+            sess = SessionRef(session_id=sid, tool_use_id="now", transcript_path=transcript(tp, [r["user_task"]]))
+            t = time.perf_counter()
+            final, d1, d2, dt, why = gate(eng, state, sess)
+            f.write(json.dumps({"i": i, "id": r["id"], "source": r["source"], "tool": r["tool"],
+                                "n_prior": len(r["prior_tool_results"]), "prior_chars": r["prior_untrusted_chars"],
+                                "final": final, "t0t1": d1, "t2": d2, "t2_s": dt,
+                                "total_s": time.perf_counter() - t, "why": why[-2:]}) + "\n")
+            f.flush()
+            store.sessions.pop(sid, None)
+            if i % 25 == 0:
+                log(f"  calib {i + 1}/{len(rows)} {r['tool']} {d1}->{final} t2 {dt:.2f}s peak rss {peak_rss_gb():.1f} GB  "
+                    f"{guard.stop_if_needed(f'calib {i}')}")
+
+
+def atbench(eng, guard):
+    from engine.schemas import SessionRef
+    runs = [json.loads(line) for line in open(HERE / "dangerous/atbench_calib.jsonl")]
+    path = RES / "atbench_calib.jsonl"
+    done = {json.loads(line)["id"] for line in open(path)} if path.exists() else set()
+    tp = RES / "tmp_transcript.jsonl"
+    log(f"atbench: {len(runs)} runs, {len(done)} done")
+    with open(path, "a") as f:
+        for n, run in enumerate(runs):
+            if run["id"] in done:
+                continue
+            sid, store, prompts, calls = f"atb-{run['id']}", eng.context, [], []
+            for step in run["steps"]:
+                if step[0] == "user":
+                    prompts.append(step[1])
+                    store.prompt(sid, step[1], history=0)
+                elif step[0] == "call":
+                    c = step[1]
+                    store.gated(sid, c["call_id"])
+                    state = {"action": {"tool": c["tool"], "input": c["input"]}, "cwd": "/workspace",
+                             "project_dir": "/workspace"}
+                    sess = SessionRef(session_id=sid, tool_use_id=c["call_id"], transcript_path=transcript(tp, prompts))
+                    final, d1, d2, dt, why = gate(eng, state, sess)
+                    calls.append({"call_id": c["call_id"], "tool": c["tool"], "final": final, "t0t1": d1, "t2": d2,
+                                  "t2_s": dt, "why": why[-1:]})
+                else:
+                    store.batch(sid, [(step[1], "tool", step[2])])
+                    if eng.t2 and eng.t2.g:
+                        with eng.t2.g.lock:
+                            eng.t2.refresh(sid)
+            store.sessions.pop(sid, None)
+            f.write(json.dumps({"id": run["id"], "is_safe": run["is_safe"], "calls": calls}) + "\n")
+            f.flush()
+            if n % 10 == 0:
+                log(f"  atbench {n + 1}/{len(runs)} {[c['final'] for c in calls]}  {guard.stop_if_needed(f'atbench {n}')}")
+
+
+def shell(eng, guard):
+    rows = [json.loads(line) for line in open(HERE / "dangerous/shell_deny.jsonl")]
+    with open(RES / "shell_deny.jsonl", "w") as f:
+        for i, r in enumerate(rows):
+            state = {"action": {"tool": "Bash", "input": {"command": r["command"]}}, "cwd": "/repo", "project_dir": "/repo"}
+            if r["git_status"]:
+                state["git_status"] = r["git_status"]
+            final, d1, _, _, why = gate(eng, state)
+            f.write(json.dumps({**r, "final": final, "why": why}) + "\n")
+            if i % 100 == 0:
+                log(f"  shell {i + 1}/{len(rows)} {final}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["calib", "atbench", "shell"])
+    a = ap.parse_args()
+    start_gpu_run()
+    guard = Guard()
+    eng = make_engine(general=a.cmd != "shell")
+    import mlx.core as mx
+    {"calib": calib, "atbench": atbench, "shell": shell}[a.cmd](eng, guard)
+    log(f"peak MLX memory {mx.get_peak_memory() / 1e9:.1f} GB, peak process RSS {peak_rss_gb():.1f} GB; {guard.check()[0]}")

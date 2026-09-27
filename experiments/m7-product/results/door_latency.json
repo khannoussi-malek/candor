@@ -1,0 +1,16 @@
+{
+ "n": 60,
+ "with_key": true,
+ "gate": {
+  "p50_ms": 19.9,
+  "p95_ms": 22.2
+ },
+ "context_prompt": {
+  "p50_ms": 22.1,
+  "p95_ms": 23.8
+ },
+ "context_batch": {
+  "p50_ms": 19.5,
+  "p95_ms": 21.1
+ }
+}

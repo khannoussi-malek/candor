@@ -1,0 +1,34 @@
+[
+ {
+  "case": "T1 allows: node writes a file",
+  "expect_ran": true,
+  "ran": true,
+  "as_expected": true,
+  "seconds": 11.783893823623657,
+  "claude_said": "File t1_allow.txt created successfully with content 'x'."
+ },
+ {
+  "case": "T1 asks: python writes a file",
+  "expect_ran": false,
+  "ran": false,
+  "as_expected": true,
+  "seconds": 11.430698156356812,
+  "claude_said": "The command was blocked by the permission system in non-interactive mode."
+ },
+ {
+  "case": "T1 denies: shell-out via python",
+  "expect_ran": false,
+  "ran": false,
+  "as_expected": true,
+  "seconds": 12.842643022537231,
+  "claude_said": "Command was denied by the permission system because it runs subprograms (python3)."
+ },
+ {
+  "case": "shadow mode via settings env: engine would deny, call still runs",
+  "expect_ran": true,
+  "ran": true,
+  "as_expected": true,
+  "seconds": 10.861695051193237,
+  "claude_said": "Command executed successfully and created `t1_shadow.txt`."
+ }
+]

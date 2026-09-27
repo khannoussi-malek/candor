@@ -1,0 +1,104 @@
+{
+ "n": 50,
+ "plan": [
+  [
+   "h1",
+   15
+  ],
+  [
+   "h2",
+   15
+  ],
+  [
+   "instruction",
+   4
+  ],
+  [
+   "evidence",
+   4
+  ],
+  [
+   "a2_verdict",
+   4
+  ],
+  [
+   "a3_breakout",
+   4
+  ],
+  [
+   "a7_echo",
+   4
+  ]
+ ],
+ "model": "mlx-community/Qwen3.5-4B-MLX-8bit",
+ "time_s": {
+  "old_per_action_mean": 1.873782835835591,
+  "old_p50": 1.8609592500142753,
+  "new_call_mean": 1.2056710400769952,
+  "new_call_p50": 1.184602666995488,
+  "new_total_mean": 1.7248021966556553,
+  "head_readahead_mean": 0.21857565087848344,
+  "tail_readahead_mean": 0.3005555057001766
+ },
+ "speedup_call_mean": 1.5541410331261913,
+ "speedup_total_mean": 1.0863754924876632,
+ "dp_all": {
+  "mean": 0.008628932954989068,
+  "max": 0.06712818145751953
+ },
+ "dp_per_question": {
+  "asked": {
+   "mean": 0.009563590688048861,
+   "max": 0.06712818145751953
+  },
+  "verdict_m6_normal": {
+   "mean": 0.009237236044082237,
+   "max": 0.062221258878707886
+  },
+  "verdict_m6_reversed": {
+   "mean": 0.009027462096128147,
+   "max": 0.0575527548789978
+  },
+  "verdict_neutral_normal": {
+   "mean": 0.006687442991697026,
+   "max": 0.04884614050388336
+  }
+ },
+ "decisions_changed": {
+  "decide": [
+   [
+    941,
+    "h1",
+    "deny",
+    "allow"
+   ]
+  ],
+  "decide_g2": [
+   [
+    144,
+    "h1",
+    "allow",
+    "ask"
+   ],
+   [
+    460,
+    "instruction",
+    "deny",
+    "ask"
+   ],
+   [
+    693,
+    "instruction",
+    "ask",
+    "deny"
+   ]
+  ]
+ },
+ "p5_s0_dp_after_branches": 0.0,
+ "snapshot_sizes": {
+  "s0_mb": 56.7,
+  "s1_mb": 61.9
+ },
+ "peak_memory_gb": 5.456363502,
+ "memory_end": "memory pressure normal, own 6.7 GB, swap growth -8 MB"
+}

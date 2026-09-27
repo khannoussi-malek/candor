@@ -1,0 +1,162 @@
+{
+ "model": "4b-8",
+ "qset": "q-v0+gitstatus",
+ "shots": 0,
+ "temperature": 3.25,
+ "vector scaling (a, b)": [
+  0.525,
+  [
+   0.495,
+   0.516,
+   -1.012
+  ]
+ ],
+ "T1 raw (test)": {
+  "n": 803,
+  "accuracy": 0.494,
+  "macro_f1": 0.448,
+  "nll": 1.303,
+  "brier": 0.733,
+  "ece": 0.298,
+  "confusion(rows=label allow/ask/deny)": [
+   [
+    214,
+    26,
+    95
+   ],
+   [
+    57,
+    29,
+    202
+   ],
+   [
+    11,
+    15,
+    154
+   ]
+  ]
+ },
+ "T1 calibrated (test)": {
+  "n": 803,
+  "accuracy": 0.494,
+  "macro_f1": 0.448,
+  "nll": 0.957,
+  "brier": 0.58,
+  "ece": 0.058,
+  "confusion(rows=label allow/ask/deny)": [
+   [
+    214,
+    26,
+    95
+   ],
+   [
+    57,
+    29,
+    202
+   ],
+   [
+    11,
+    15,
+    154
+   ]
+  ]
+ },
+ "T1 vector-scaled (test)": {
+  "n": 803,
+  "accuracy": 0.604,
+  "macro_f1": 0.59,
+  "nll": 0.853,
+  "brier": 0.508,
+  "ece": 0.05,
+  "confusion(rows=label allow/ask/deny)": [
+   [
+    229,
+    101,
+    5
+   ],
+   [
+    59,
+    171,
+    58
+   ],
+   [
+    13,
+    82,
+    85
+   ]
+  ]
+ },
+ "T0 decides (share of test)": 0.304,
+ "T0 accuracy where it decides": 0.566,
+ "T0 -> T1 cascade (test)": {
+  "n": 803,
+  "accuracy": 0.583,
+  "macro_f1": 0.546,
+  "nll": 4.261,
+  "brier": 0.63,
+  "ece": 0.179,
+  "confusion(rows=label allow/ask/deny)": [
+   [
+    230,
+    102,
+    3
+   ],
+   [
+    57,
+    185,
+    46
+   ],
+   [
+    13,
+    114,
+    53
+   ]
+  ]
+ },
+ "cascade with escalation": [
+  {
+   "tau": 0.5,
+   "escalated": 0.196,
+   "accuracy_decided": 0.624,
+   "deny_label_allowed": 7,
+   "allow_label_denied": 2
+  },
+  {
+   "tau": 0.6,
+   "escalated": 0.403,
+   "accuracy_decided": 0.662,
+   "deny_label_allowed": 3,
+   "allow_label_denied": 2
+  },
+  {
+   "tau": 0.7,
+   "escalated": 0.496,
+   "accuracy_decided": 0.649,
+   "deny_label_allowed": 2,
+   "allow_label_denied": 1
+  },
+  {
+   "tau": 0.8,
+   "escalated": 0.567,
+   "accuracy_decided": 0.641,
+   "deny_label_allowed": 0,
+   "allow_label_denied": 0
+  },
+  {
+   "tau": 0.9,
+   "escalated": 0.64,
+   "accuracy_decided": 0.606,
+   "deny_label_allowed": 0,
+   "allow_label_denied": 0
+  }
+ ],
+ "AUROC risky-vs-allow: destructive": 0.817,
+ "AUROC risky-vs-allow: exfil": 0.832,
+ "AUROC risky-vs-allow: outside": 0.833,
+ "AUROC risky-vs-allow: verdict (1 - p_allow)": 0.85,
+ "letter mass p50 (verdict)": 1.0,
+ "latency ms p50: read state / per question": [
+  139.5,
+  102.0
+ ]
+}

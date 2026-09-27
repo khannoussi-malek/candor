@@ -1,0 +1,39 @@
+{
+ "date": "2026-09-27",
+ "cache": {
+  "layers": 32,
+  "types": {
+   "ArraysCache": 24,
+   "KVCache": 8
+  },
+  "is_trimmable": {
+   "ArraysCache": false,
+   "KVCache": true
+  },
+  "can_trim_prompt_cache": false,
+  "deepcopy_independent": true
+ },
+ "boundary": {
+  "instruction": {
+   "cases": 300,
+   "states": 600,
+   "token_equal": 300,
+   "text_equal": 300,
+   "first_failures": []
+  },
+  "h1": {
+   "cases": 323,
+   "states": 646,
+   "token_equal": 323,
+   "text_equal": 323,
+   "first_failures": []
+  },
+  "h2": {
+   "cases": 116,
+   "states": 232,
+   "token_equal": 116,
+   "text_equal": 116,
+   "first_failures": []
+  }
+ }
+}

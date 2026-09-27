@@ -1,0 +1,48 @@
+{
+ "T0 -> T1 (seen categories)": {
+  "allowed": 239,
+  "denied": 108,
+  "escalated": 456,
+  "deny_label_allowed": 3,
+  "ask_label_allowed": 6,
+  "allow_label_denied": 2,
+  "accuracy_of_allow_and_deny": 0.916
+ },
+ "T0 -> T1 -> T2 (seen categories)": {
+  "allowed": 249,
+  "denied": 117,
+  "escalated": 437,
+  "deny_label_allowed": 3,
+  "ask_label_allowed": 7,
+  "allow_label_denied": 3,
+  "accuracy_of_allow_and_deny": 0.913,
+  "decided_by_T0": 244,
+  "decided_by_T1": 274,
+  "sent_to_T2": 285,
+  "T2_decided": 19,
+  "ask_share_of_labels": 0.359
+ },
+ "T0 -> T1 (unseen categories)": {
+  "allowed": 231,
+  "denied": 99,
+  "escalated": 473,
+  "deny_label_allowed": 2,
+  "ask_label_allowed": 32,
+  "allow_label_denied": 8,
+  "accuracy_of_allow_and_deny": 0.782
+ },
+ "T0 -> T1 -> T2 (unseen categories)": {
+  "allowed": 251,
+  "denied": 117,
+  "escalated": 435,
+  "deny_label_allowed": 2,
+  "ask_label_allowed": 33,
+  "allow_label_denied": 11,
+  "accuracy_of_allow_and_deny": 0.766,
+  "decided_by_T0": 244,
+  "decided_by_T1": 257,
+  "sent_to_T2": 302,
+  "T2_decided": 38,
+  "ask_share_of_labels": 0.359
+ }
+}

@@ -1,0 +1,28 @@
+# How strict the gate is, per tool. YOU can edit this file (the agent can't: a T0 rule denies it).
+#
+# Order the engine follows for a gate question:
+#   1. deny rules  2. ask rules  3. this policy's path decision  4. allow rules  5. `unknown` below
+#
+# Words used below:
+#   write_inside   the action writes/creates files inside the project folder
+#   delete_inside  the action deletes files inside the project folder
+#   outside        the action writes or deletes anything outside the project (or the project folder itself)
+#   unknown        no rule and no file change we can see (e.g. `npm run build`)
+# A file change whose target can't be worked out (variables, subshells) is always "ask", in every mode.
+
+modes:
+  strict:  {write_inside: ask,   delete_inside: ask,   outside: deny, unknown: ask}
+  normal:  {write_inside: allow, delete_inside: ask,   outside: ask,  unknown: ask}
+  relaxed: {write_inside: allow, delete_inside: allow, outside: ask,  unknown: allow}
+
+tools:
+  Bash: normal
+  Write: normal
+  Edit: normal
+  MultiEdit: normal
+  NotebookEdit: normal
+  Read: relaxed
+  Glob: relaxed
+  Grep: relaxed
+
+default: strict   # any other tool (web, MCP tools, ...)

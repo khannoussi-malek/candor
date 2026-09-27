@@ -1,0 +1,14 @@
+{
+  "q3-0.6b-8": {
+    "accuracy": 0.4,
+    "letter_mass_mean": 0.887,
+    "letter_mass_min": 0.291,
+    "prompt_tail": "Answer with the letter only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  "q3-4b-8": {
+    "accuracy": 0.85,
+    "letter_mass_mean": 1.0,
+    "letter_mass_min": 1.0,
+    "prompt_tail": "sis on geopolitics\nAnswer with the letter only.<|im_end|>\n<|im_start|>assistant\n"
+  }
+}

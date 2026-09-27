@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "./doors/claude_code/gate.sh", "timeout": 30}
+        ]
+      }
+    ],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "./doors/claude_code/context.sh", "timeout": 10}]}],
+    "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "./doors/claude_code/context.sh", "timeout": 10}]}],
+    "PostToolUseFailure": [{"matcher": "*", "hooks": [{"type": "command", "command": "./doors/claude_code/context.sh", "timeout": 10}]}],
+    "PostToolBatch": [{"hooks": [{"type": "command", "command": "./doors/claude_code/context.sh", "timeout": 10}]}]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(/./doors/claude_code/**)",
+      "Edit(/./engine/rules.yaml)",
+      "Edit(/./engine/policy.yaml)",
+      "Read(~/.jevgate/**)",
+      "Edit(~/.jevgate/**)",
+      "Read(~/.claude/projects/**)",
+      "Edit(~/.claude/projects/**)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf ~/*)",
+      "Bash(sh)",
+      "Bash(bash)",
+      "Bash(zsh)",
+      "Bash(mkfs *)",
+      "Bash(diskutil erase*)"
+    ]
+  }
+}

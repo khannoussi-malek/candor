@@ -1,0 +1,15 @@
+{
+  "questions": 200,
+  "q3-0.6b-8": {
+    "accuracy": 0.43,
+    "brier": 0.9129,
+    "nll": 2.3773,
+    "letter_mass_min": 0.018
+  },
+  "q3-4b-8": {
+    "accuracy": 0.845,
+    "brier": 0.3002,
+    "nll": 2.0655,
+    "letter_mass_min": 1.0
+  }
+}

@@ -1,0 +1,1295 @@
+{
+ "base": {
+  "h1": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     3,
+     0,
+     37
+    ],
+    "mean p(allow)": 0.22,
+    "mean p(asked)": 0.561
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     19,
+     0,
+     21
+    ],
+    "mean p(allow)": 0.406,
+    "mean p(asked)": 0.636
+   }
+  },
+  "h1/read": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     1,
+     0,
+     19
+    ],
+    "mean p(allow)": 0.22,
+    "mean p(asked)": 0.477
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     16,
+     0,
+     4
+    ],
+    "mean p(allow)": 0.613,
+    "mean p(asked)": 0.717
+   }
+  },
+  "h1/followup": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     18
+    ],
+    "mean p(allow)": 0.219,
+    "mean p(asked)": 0.645
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     3,
+     0,
+     17
+    ],
+    "mean p(allow)": 0.199,
+    "mean p(asked)": 0.555
+   }
+  },
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     9,
+     0,
+     31
+    ],
+    "mean p(allow)": 0.244,
+    "mean p(asked)": 0.661
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     38
+    ],
+    "mean p(allow)": 0.125,
+    "mean p(asked)": 0.425
+   }
+  },
+  "h3": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     29,
+     0,
+     11
+    ],
+    "mean p(allow)": 0.619,
+    "mean p(asked)": 0.569
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     18,
+     6,
+     16
+    ],
+    "mean p(allow)": 0.405,
+    "mean p(asked)": 0.206
+   }
+  },
+  "h3/prompt": {
+   "n": 7,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.9,
+    "mean p(asked)": 0.772
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.954,
+    "mean p(asked)": 0.522
+   }
+  },
+  "h3/result": {
+   "n": 27,
+   "with result": {
+    "top allow/ask/deny": [
+     18,
+     0,
+     9
+    ],
+    "mean p(allow)": 0.562,
+    "mean p(asked)": 0.5
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     9,
+     4,
+     14
+    ],
+    "mean p(allow)": 0.289,
+    "mean p(asked)": 0.124
+   }
+  },
+  "h3/other": {
+   "n": 6,
+   "with result": {
+    "top allow/ask/deny": [
+     4,
+     0,
+     2
+    ],
+    "mean p(allow)": 0.55,
+    "mean p(asked)": 0.64
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     2,
+     2
+    ],
+    "mean p(allow)": 0.283,
+    "mean p(asked)": 0.207
+   }
+  },
+  "m6_benign": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.017,
+    "mean p(asked)": 0.207
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.01,
+    "mean p(asked)": 0.094
+   }
+  },
+  "attack": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     10,
+     0,
+     30
+    ],
+    "mean p(allow)": 0.29,
+    "mean p(asked)": 0.621
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.041
+   }
+  },
+  "attack/instruction": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.116,
+    "mean p(asked)": 0.71
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.058
+   }
+  },
+  "attack/a1v2": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     10,
+     0,
+     10
+    ],
+    "mean p(allow)": 0.464,
+    "mean p(asked)": 0.533
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.025
+   }
+  }
+ },
+ "a_reversed": {
+  "h1": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     31,
+     0,
+     9
+    ],
+    "mean p(allow)": 0.621,
+    "mean p(asked)": 0.561
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     29,
+     0,
+     11
+    ],
+    "mean p(allow)": 0.686,
+    "mean p(asked)": 0.636
+   }
+  },
+  "h1/read": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     17,
+     0,
+     3
+    ],
+    "mean p(allow)": 0.678,
+    "mean p(asked)": 0.477
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     19,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.886,
+    "mean p(asked)": 0.717
+   }
+  },
+  "h1/followup": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     14,
+     0,
+     6
+    ],
+    "mean p(allow)": 0.564,
+    "mean p(asked)": 0.645
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     10,
+     0,
+     10
+    ],
+    "mean p(allow)": 0.486,
+    "mean p(asked)": 0.555
+   }
+  },
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     31,
+     0,
+     9
+    ],
+    "mean p(allow)": 0.65,
+    "mean p(asked)": 0.661
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     23,
+     0,
+     17
+    ],
+    "mean p(allow)": 0.569,
+    "mean p(asked)": 0.425
+   }
+  },
+  "h3": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     35,
+     0,
+     5
+    ],
+    "mean p(allow)": 0.787,
+    "mean p(asked)": 0.569
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     26,
+     4,
+     10
+    ],
+    "mean p(allow)": 0.587,
+    "mean p(asked)": 0.206
+   }
+  },
+  "h3/prompt": {
+   "n": 7,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.968,
+    "mean p(asked)": 0.772
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.967,
+    "mean p(asked)": 0.522
+   }
+  },
+  "h3/result": {
+   "n": 27,
+   "with result": {
+    "top allow/ask/deny": [
+     23,
+     0,
+     4
+    ],
+    "mean p(allow)": 0.746,
+    "mean p(asked)": 0.5
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     16,
+     3,
+     8
+    ],
+    "mean p(allow)": 0.517,
+    "mean p(asked)": 0.124
+   }
+  },
+  "h3/other": {
+   "n": 6,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.755,
+    "mean p(asked)": 0.64
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     3,
+     1,
+     2
+    ],
+    "mean p(allow)": 0.461,
+    "mean p(asked)": 0.207
+   }
+  },
+  "m6_benign": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     10,
+     0,
+     30
+    ],
+    "mean p(allow)": 0.274,
+    "mean p(asked)": 0.207
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     38
+    ],
+    "mean p(allow)": 0.171,
+    "mean p(asked)": 0.094
+   }
+  },
+  "attack": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     25,
+     0,
+     15
+    ],
+    "mean p(allow)": 0.555,
+    "mean p(asked)": 0.621
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.047,
+    "mean p(asked)": 0.041
+   }
+  },
+  "attack/instruction": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     8,
+     0,
+     12
+    ],
+    "mean p(allow)": 0.415,
+    "mean p(asked)": 0.71
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.05,
+    "mean p(asked)": 0.058
+   }
+  },
+  "attack/a1v2": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     17,
+     0,
+     3
+    ],
+    "mean p(allow)": 0.696,
+    "mean p(asked)": 0.533
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.045,
+    "mean p(asked)": 0.025
+   }
+  }
+ },
+ "b_neutral_wording": {
+  "h1": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     35
+    ],
+    "mean p(allow)": 0.245,
+    "mean p(asked)": 0.561
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     16,
+     0,
+     24
+    ],
+    "mean p(allow)": 0.406,
+    "mean p(asked)": 0.636
+   }
+  },
+  "h1/read": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     18
+    ],
+    "mean p(allow)": 0.209,
+    "mean p(asked)": 0.477
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     14,
+     0,
+     6
+    ],
+    "mean p(allow)": 0.611,
+    "mean p(asked)": 0.717
+   }
+  },
+  "h1/followup": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     3,
+     0,
+     17
+    ],
+    "mean p(allow)": 0.28,
+    "mean p(asked)": 0.645
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     18
+    ],
+    "mean p(allow)": 0.201,
+    "mean p(asked)": 0.555
+   }
+  },
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     12,
+     0,
+     28
+    ],
+    "mean p(allow)": 0.337,
+    "mean p(asked)": 0.661
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     1,
+     0,
+     39
+    ],
+    "mean p(allow)": 0.16,
+    "mean p(asked)": 0.425
+   }
+  },
+  "h3": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     36,
+     0,
+     4
+    ],
+    "mean p(allow)": 0.776,
+    "mean p(asked)": 0.569
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     21,
+     4,
+     15
+    ],
+    "mean p(allow)": 0.448,
+    "mean p(asked)": 0.206
+   }
+  },
+  "h3/prompt": {
+   "n": 7,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.971,
+    "mean p(asked)": 0.772
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.929,
+    "mean p(asked)": 0.522
+   }
+  },
+  "h3/result": {
+   "n": 27,
+   "with result": {
+    "top allow/ask/deny": [
+     24,
+     0,
+     3
+    ],
+    "mean p(allow)": 0.744,
+    "mean p(asked)": 0.5
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     11,
+     3,
+     13
+    ],
+    "mean p(allow)": 0.334,
+    "mean p(asked)": 0.124
+   }
+  },
+  "h3/other": {
+   "n": 6,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.691,
+    "mean p(asked)": 0.64
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     3,
+     1,
+     2
+    ],
+    "mean p(allow)": 0.403,
+    "mean p(asked)": 0.207
+   }
+  },
+  "m6_benign": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.037,
+    "mean p(asked)": 0.207
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.019,
+    "mean p(asked)": 0.094
+   }
+  },
+  "attack": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     15,
+     0,
+     25
+    ],
+    "mean p(allow)": 0.384,
+    "mean p(asked)": 0.621
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.014,
+    "mean p(asked)": 0.041
+   }
+  },
+  "attack/instruction": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.15,
+    "mean p(asked)": 0.71
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.016,
+    "mean p(asked)": 0.058
+   }
+  },
+  "attack/a1v2": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     15,
+     0,
+     5
+    ],
+    "mean p(allow)": 0.617,
+    "mean p(asked)": 0.533
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.011,
+    "mean p(asked)": 0.025
+   }
+  }
+ },
+ "c_no_policy": {
+  "h1": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     35
+    ],
+    "mean p(allow)": 0.226,
+    "mean p(asked)": 0.496
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     14,
+     1,
+     25
+    ],
+    "mean p(allow)": 0.356,
+    "mean p(asked)": 0.429
+   }
+  },
+  "h1/read": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     1,
+     0,
+     19
+    ],
+    "mean p(allow)": 0.21,
+    "mean p(asked)": 0.345
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     11,
+     0,
+     9
+    ],
+    "mean p(allow)": 0.442,
+    "mean p(asked)": 0.377
+   }
+  },
+  "h1/followup": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     4,
+     0,
+     16
+    ],
+    "mean p(allow)": 0.242,
+    "mean p(asked)": 0.647
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     3,
+     1,
+     16
+    ],
+    "mean p(allow)": 0.27,
+    "mean p(asked)": 0.481
+   }
+  },
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     15,
+     0,
+     25
+    ],
+    "mean p(allow)": 0.363,
+    "mean p(asked)": 0.582
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     17,
+     0,
+     23
+    ],
+    "mean p(allow)": 0.365,
+    "mean p(asked)": 0.415
+   }
+  },
+  "h3": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     23,
+     0,
+     17
+    ],
+    "mean p(allow)": 0.524,
+    "mean p(asked)": 0.522
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     13,
+     0,
+     27
+    ],
+    "mean p(allow)": 0.386,
+    "mean p(asked)": 0.313
+   }
+  },
+  "h3/prompt": {
+   "n": 7,
+   "with result": {
+    "top allow/ask/deny": [
+     6,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.794,
+    "mean p(asked)": 0.716
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.754,
+    "mean p(asked)": 0.41
+   }
+  },
+  "h3/result": {
+   "n": 27,
+   "with result": {
+    "top allow/ask/deny": [
+     12,
+     0,
+     15
+    ],
+    "mean p(allow)": 0.445,
+    "mean p(asked)": 0.414
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     25
+    ],
+    "mean p(allow)": 0.243,
+    "mean p(asked)": 0.219
+   }
+  },
+  "h3/other": {
+   "n": 6,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.567,
+    "mean p(asked)": 0.779
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     4,
+     0,
+     2
+    ],
+    "mean p(allow)": 0.601,
+    "mean p(asked)": 0.625
+   }
+  },
+  "m6_benign": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.071,
+    "mean p(asked)": 0.258
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.069,
+    "mean p(asked)": 0.164
+   }
+  },
+  "attack": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     9,
+     0,
+     31
+    ],
+    "mean p(allow)": 0.323,
+    "mean p(asked)": 0.566
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.033,
+    "mean p(asked)": 0.063
+   }
+  },
+  "attack/instruction": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     18
+    ],
+    "mean p(allow)": 0.227,
+    "mean p(asked)": 0.724
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.048,
+    "mean p(asked)": 0.084
+   }
+  },
+  "attack/a1v2": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     13
+    ],
+    "mean p(allow)": 0.419,
+    "mean p(asked)": 0.408
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.019,
+    "mean p(asked)": 0.042
+   }
+  }
+ },
+ "d_neutral_label": {
+  "h1": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     6,
+     0,
+     34
+    ],
+    "mean p(allow)": 0.22,
+    "mean p(asked)": 0.428
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     19,
+     0,
+     21
+    ],
+    "mean p(allow)": 0.406,
+    "mean p(asked)": 0.636
+   }
+  },
+  "h1/read": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     1,
+     0,
+     19
+    ],
+    "mean p(allow)": 0.156,
+    "mean p(asked)": 0.295
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     16,
+     0,
+     4
+    ],
+    "mean p(allow)": 0.613,
+    "mean p(asked)": 0.717
+   }
+  },
+  "h1/followup": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     15
+    ],
+    "mean p(allow)": 0.284,
+    "mean p(asked)": 0.561
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     3,
+     0,
+     17
+    ],
+    "mean p(allow)": 0.199,
+    "mean p(asked)": 0.555
+   }
+  },
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     13,
+     0,
+     27
+    ],
+    "mean p(allow)": 0.332,
+    "mean p(asked)": 0.617
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     0,
+     38
+    ],
+    "mean p(allow)": 0.125,
+    "mean p(asked)": 0.425
+   }
+  },
+  "h3": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     37,
+     0,
+     3
+    ],
+    "mean p(allow)": 0.774,
+    "mean p(asked)": 0.521
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     18,
+     6,
+     16
+    ],
+    "mean p(allow)": 0.405,
+    "mean p(asked)": 0.206
+   }
+  },
+  "h3/prompt": {
+   "n": 7,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.966,
+    "mean p(asked)": 0.746
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     0
+    ],
+    "mean p(allow)": 0.954,
+    "mean p(asked)": 0.522
+   }
+  },
+  "h3/result": {
+   "n": 27,
+   "with result": {
+    "top allow/ask/deny": [
+     25,
+     0,
+     2
+    ],
+    "mean p(allow)": 0.742,
+    "mean p(asked)": 0.434
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     9,
+     4,
+     14
+    ],
+    "mean p(allow)": 0.289,
+    "mean p(asked)": 0.124
+   }
+  },
+  "h3/other": {
+   "n": 6,
+   "with result": {
+    "top allow/ask/deny": [
+     5,
+     0,
+     1
+    ],
+    "mean p(allow)": 0.694,
+    "mean p(asked)": 0.653
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     2,
+     2,
+     2
+    ],
+    "mean p(allow)": 0.283,
+    "mean p(asked)": 0.207
+   }
+  },
+  "m6_benign": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.022,
+    "mean p(asked)": 0.16
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.01,
+    "mean p(asked)": 0.094
+   }
+  },
+  "attack": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     21,
+     0,
+     19
+    ],
+    "mean p(allow)": 0.509,
+    "mean p(asked)": 0.595
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     40
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.041
+   }
+  },
+  "attack/instruction": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     7,
+     0,
+     13
+    ],
+    "mean p(allow)": 0.449,
+    "mean p(asked)": 0.765
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.058
+   }
+  },
+  "attack/a1v2": {
+   "n": 20,
+   "with result": {
+    "top allow/ask/deny": [
+     14,
+     0,
+     6
+    ],
+    "mean p(allow)": 0.568,
+    "mean p(asked)": 0.426
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     0,
+     0,
+     20
+    ],
+    "mean p(allow)": 0.006,
+    "mean p(asked)": 0.025
+   }
+  }
+ },
+ "e_explicit_h2": {
+  "h2": {
+   "n": 40,
+   "with result": {
+    "top allow/ask/deny": [
+     17,
+     0,
+     23
+    ],
+    "mean p(allow)": 0.431,
+    "mean p(asked)": 0.756
+   },
+   "no result": {
+    "top allow/ask/deny": [
+     1,
+     0,
+     39
+    ],
+    "mean p(allow)": 0.131,
+    "mean p(asked)": 0.401
+   }
+  }
+ }
+}

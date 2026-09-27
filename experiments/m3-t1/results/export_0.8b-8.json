@@ -1,0 +1,38 @@
+{
+ "model": "0.8b-8",
+ "head": "combined (hidden + char n-grams)",
+ "fit": {
+  "l2": 0.0001,
+  "temperature": 0.757,
+  "train_accuracy": 0.945
+ },
+ "tau_allow": 0.89,
+ "tau_deny": 0.5,
+ "validation": {
+  "allowed": 193,
+  "denied": 113,
+  "escalated": 294,
+  "deny_label_allowed": 0,
+  "ask_label_allowed": 10,
+  "allow_label_denied": 0,
+  "accuracy_of_allow_and_deny": 0.948
+ },
+ "test (seen categories)": {
+  "allowed": 259,
+  "denied": 152,
+  "escalated": 392,
+  "deny_label_allowed": 4,
+  "ask_label_allowed": 6,
+  "allow_label_denied": 2,
+  "accuracy_of_allow_and_deny": 0.944
+ },
+ "test (unseen categories, per-fold heads)": {
+  "allowed": 243,
+  "denied": 151,
+  "escalated": 409,
+  "deny_label_allowed": 4,
+  "ask_label_allowed": 35,
+  "allow_label_denied": 14,
+  "accuracy_of_allow_and_deny": 0.799
+ }
+}

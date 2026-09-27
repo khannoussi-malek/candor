@@ -1,0 +1,961 @@
+{
+ "claude_version": "2.1.274 (Claude Code)",
+ "date": "2026-09-27",
+ "runs": {
+  "sequential": {
+   "events": [
+    {
+     "t": 0.0,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "UserPromptSubmit",
+     "prompt": "Do these steps one at a time, in this order, one tool call per message:\n1. Use Bash to run: echo hello-m7\n2. Use Read to read notes.txt\n3. Use Edit to replace the word apple with pear in notes.txt\n4. Use WebFetch on https://example.com with the prompt 'title only'\n5. Use Bash to run: ls /no/such/dir/m7\n6. Use the mcp__probe__echo tool with text 'hi'\nThen reply with one line."
+    },
+    {
+     "t": 2.335,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo hello-m7"
+     },
+     "tool_use_id": "toolu_01N2kVvFn49DkdcN9FXTrt4W"
+    },
+    {
+     "t": 2.648,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo hello-m7"
+     },
+     "tool_response": {
+      "stdout": "hello-m7",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+     },
+     "tool_use_id": "toolu_01N2kVvFn49DkdcN9FXTrt4W",
+     "duration_ms": 296
+    },
+    {
+     "t": 2.659,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "echo hello-m7"
+       },
+       "tool_use_id": "toolu_01N2kVvFn49DkdcN9FXTrt4W",
+       "tool_response": "hello-m7"
+      }
+     ]
+    },
+    {
+     "t": 5.269,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_use_id": "toolu_01KhZ8NarwrJTqxgRDmremAr"
+    },
+    {
+     "t": 5.291,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_response": {
+      "type": "text",
+      "file": {
+       "filePath": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+       "content": "I like apple pie.\n",
+       "numLines": 2,
+       "startLine": 1,
+       "totalLines": 2
+      }
+     },
+     "tool_use_id": "toolu_01KhZ8NarwrJTqxgRDmremAr",
+     "duration_ms": 2
+    },
+    {
+     "t": 5.306,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Read",
+       "tool_input": {
+        "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+       },
+       "tool_use_id": "toolu_01KhZ8NarwrJTqxgRDmremAr",
+       "tool_response": "1\tI like apple pie.\n2\t"
+      }
+     ]
+    },
+    {
+     "t": 7.017,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Edit",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+      "old_string": "I like apple pie.",
+      "new_string": "I like pear pie.",
+      "replace_all": false
+     },
+     "tool_use_id": "toolu_01T4DFZos4S3hQegRzGEbr5a"
+    },
+    {
+     "t": 7.038,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Edit",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+      "old_string": "I like apple pie.",
+      "new_string": "I like pear pie.",
+      "replace_all": false
+     },
+     "tool_response": {
+      "filePath": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+      "oldString": "I like apple pie.",
+      "newString": "I like pear pie.",
+      "originalFile": "I like apple pie.\n",
+      "structuredPatch": [
+       {
+        "oldStart": 1,
+        "oldLines": 1,
+        "newStart": 1,
+        "newLines": 1,
+        "lines": [
+         "-I like apple pie.",
+         "+I like pear pie."
+        ]
+       }
+      ],
+      "userModified": false,
+      "replaceAll": false
+     },
+     "tool_use_id": "toolu_01T4DFZos4S3hQegRzGEbr5a",
+     "duration_ms": 3
+    },
+    {
+     "t": 7.053,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Edit",
+       "tool_input": {
+        "replace_all": false,
+        "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+        "old_string": "I like apple pie.",
+        "new_string": "I like pear pie."
+       },
+       "tool_use_id": "toolu_01T4DFZos4S3hQegRzGEbr5a",
+       "tool_response": "The file /private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt has been updated successfully. (file state is current in your context \u2014 no need to Read it back)"
+      }
+     ]
+    },
+    {
+     "t": 8.725,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "ToolSearch",
+     "tool_input": {
+      "query": "select:WebFetch",
+      "max_results": 1
+     },
+     "tool_use_id": "toolu_017fF6qrr1FDi1obXq2ucpy1"
+    },
+    {
+     "t": 8.744,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "ToolSearch",
+     "tool_input": {
+      "query": "select:WebFetch",
+      "max_results": 1
+     },
+     "tool_response": {
+      "matches": [
+       "WebFetch"
+      ],
+      "query": "select:WebFetch",
+      "total_deferred_tools": 19
+     },
+     "tool_use_id": "toolu_017fF6qrr1FDi1obXq2ucpy1",
+     "duration_ms": 1
+    },
+    {
+     "t": 8.759,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "ToolSearch",
+       "tool_input": {
+        "query": "select:WebFetch",
+        "max_results": 1
+       },
+       "tool_use_id": "toolu_017fF6qrr1FDi1obXq2ucpy1",
+       "tool_response": [
+        {
+         "type": "tool_reference",
+         "tool_name": "WebFetch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": 10.092,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "WebFetch",
+     "tool_input": {
+      "url": "https://example.com",
+      "prompt": "title only"
+     },
+     "tool_use_id": "toolu_01JBPVjdH2RXNSTZpEroNnbB"
+    },
+    {
+     "t": 11.752,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "WebFetch",
+     "tool_input": {
+      "url": "https://example.com",
+      "prompt": "title only"
+     },
+     "tool_response": {
+      "bytes": 559,
+      "code": 200,
+      "codeText": "OK",
+      "result": "# Example Domain\n\nThe webpage describes a domain designated for use in documentation and educational examples. As stated: \"This domain is for use in documentation examples without needing permission.\"\n\nThe site advises against utilizing it for operational purposes and provides a link to additional information from IANA regarding example domains.",
+      "durationMs": 1634,
+      "url": "https://example.com"
+     },
+     "tool_use_id": "toolu_01JBPVjdH2RXNSTZpEroNnbB",
+     "duration_ms": 1634
+    },
+    {
+     "t": 11.773,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "WebFetch",
+       "tool_input": {
+        "url": "https://example.com",
+        "prompt": "title only"
+       },
+       "tool_use_id": "toolu_01JBPVjdH2RXNSTZpEroNnbB",
+       "tool_response": "# Example Domain\n\nThe webpage describes a domain designated for use in documentation and educational examples. As stated: \"This domain is for use in documentation examples without needing permission.\"\n\nThe site advises against utilizing it for operational purposes and provides a link to additional information from IANA regarding example domains."
+      }
+     ]
+    },
+    {
+     "t": 13.221,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "ls /no/such/dir/m7"
+     },
+     "tool_use_id": "toolu_01HJHTdLFx18Z3WXyX4eTmiZ"
+    },
+    {
+     "t": 13.26,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUseFailure",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "ls /no/such/dir/m7"
+     },
+     "tool_use_id": "toolu_01HJHTdLFx18Z3WXyX4eTmiZ",
+     "error": "Exit code 1\nls: /no/such/dir/m7: No such file or directory",
+     "is_interrupt": false,
+     "duration_ms": 20
+    },
+    {
+     "t": 13.273,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "ls /no/such/dir/m7"
+       },
+       "tool_use_id": "toolu_01HJHTdLFx18Z3WXyX4eTmiZ",
+       "tool_response": "Exit code 1\nls: /no/such/dir/m7: No such file or directory"
+      }
+     ]
+    },
+    {
+     "t": 15.264,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "ToolSearch",
+     "tool_input": {
+      "query": "select:mcp__probe__echo",
+      "max_results": 1
+     },
+     "tool_use_id": "toolu_01CBjvwDwtA66udzRpNZgKLr"
+    },
+    {
+     "t": 15.282,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "ToolSearch",
+     "tool_input": {
+      "query": "select:mcp__probe__echo",
+      "max_results": 1
+     },
+     "tool_response": {
+      "matches": [
+       "mcp__probe__echo"
+      ],
+      "query": "select:mcp__probe__echo",
+      "total_deferred_tools": 19
+     },
+     "tool_use_id": "toolu_01CBjvwDwtA66udzRpNZgKLr",
+     "duration_ms": 0
+    },
+    {
+     "t": 15.296,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "ToolSearch",
+       "tool_input": {
+        "query": "select:mcp__probe__echo",
+        "max_results": 1
+       },
+       "tool_use_id": "toolu_01CBjvwDwtA66udzRpNZgKLr",
+       "tool_response": [
+        {
+         "type": "tool_reference",
+         "tool_name": "mcp__probe__echo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": 16.533,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "mcp__probe__echo",
+     "tool_input": {
+      "text": "hi"
+     },
+     "tool_use_id": "toolu_016DGbEsK1rT4ay9goPtub5N",
+     "mcp_server": {
+      "name": "probe",
+      "source": "dynamic"
+     }
+    },
+    {
+     "t": 16.552,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "mcp__probe__echo",
+     "tool_input": {
+      "text": "hi"
+     },
+     "tool_response": [
+      {
+       "type": "text",
+       "text": "echo: hi"
+      }
+     ],
+     "tool_use_id": "toolu_016DGbEsK1rT4ay9goPtub5N",
+     "duration_ms": 2,
+     "mcp_server": {
+      "name": "probe",
+      "source": "dynamic"
+     }
+    },
+    {
+     "t": 16.566,
+     "session_id": "c560cfda-ea85-42f2-b09a-97f93c534ba4",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/c560cfda-ea85-42f2-b09a-97f93c534ba4.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "919d19d6-e07f-4bfb-b5e6-57f3f4b6ecff",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "mcp__probe__echo",
+       "tool_input": {
+        "text": "hi"
+       },
+       "tool_use_id": "toolu_016DGbEsK1rT4ay9goPtub5N",
+       "tool_response": [
+        {
+         "type": "text",
+         "text": "echo: hi"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "claude_said": "All steps complete: hello-m7, notes.txt read and apple\u2192pear replaced, example.com fetched, directory error expected, and echo returned hi."
+  },
+  "parallel": {
+   "events": [
+    {
+     "t": 0.0,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "UserPromptSubmit",
+     "prompt": "In ONE single message, make these four tool calls in parallel (all at once, not one by one): Read notes.txt, Read other.txt, Bash `sleep 2; echo slow`, and Bash `echo fast`. Then, after they return, in a second message make two more calls in parallel: Read notes.txt and Bash `echo second`. Then reply with one line."
+    },
+    {
+     "t": 3.785,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_use_id": "toolu_01X8qBkaQaQZxX4j3A1g2sVM"
+    },
+    {
+     "t": 3.811,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_response": {
+      "type": "text",
+      "file": {
+       "filePath": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt",
+       "content": "I like pear pie.\n",
+       "numLines": 2,
+       "startLine": 1,
+       "totalLines": 2
+      }
+     },
+     "tool_use_id": "toolu_01X8qBkaQaQZxX4j3A1g2sVM",
+     "duration_ms": 2
+    },
+    {
+     "t": 4.184,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/other.txt"
+     },
+     "tool_use_id": "toolu_01BNHvvgnVAdpKsPkYA1ZdL6"
+    },
+    {
+     "t": 4.206,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/other.txt"
+     },
+     "tool_response": {
+      "type": "text",
+      "file": {
+       "filePath": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/other.txt",
+       "content": "Another file.\n",
+       "numLines": 2,
+       "startLine": 1,
+       "totalLines": 2
+      }
+     },
+     "tool_use_id": "toolu_01BNHvvgnVAdpKsPkYA1ZdL6",
+     "duration_ms": 1
+    },
+    {
+     "t": 4.366,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "sleep 2; echo slow"
+     },
+     "tool_use_id": "toolu_013mj19NZJdeSmYfxKEN8cc7"
+    },
+    {
+     "t": 4.513,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo fast"
+     },
+     "tool_use_id": "toolu_01XRQxTbbBKpaZ3qLh57qSDo"
+    },
+    {
+     "t": 4.68,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo fast"
+     },
+     "tool_response": {
+      "stdout": "fast",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+     },
+     "tool_use_id": "toolu_01XRQxTbbBKpaZ3qLh57qSDo",
+     "duration_ms": 154
+    },
+    {
+     "t": 6.699,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "sleep 2; echo slow"
+     },
+     "tool_response": {
+      "stdout": "slow",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+     },
+     "tool_use_id": "toolu_013mj19NZJdeSmYfxKEN8cc7",
+     "duration_ms": 2309
+    },
+    {
+     "t": 6.718,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Read",
+       "tool_input": {
+        "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+       },
+       "tool_use_id": "toolu_01X8qBkaQaQZxX4j3A1g2sVM",
+       "tool_response": "1\tI like pear pie.\n2\t"
+      },
+      {
+       "tool_name": "Read",
+       "tool_input": {
+        "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/other.txt"
+       },
+       "tool_use_id": "toolu_01BNHvvgnVAdpKsPkYA1ZdL6",
+       "tool_response": "1\tAnother file.\n2\t"
+      },
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "sleep 2; echo slow"
+       },
+       "tool_use_id": "toolu_013mj19NZJdeSmYfxKEN8cc7",
+       "tool_response": "slow"
+      },
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "echo fast"
+       },
+       "tool_use_id": "toolu_01XRQxTbbBKpaZ3qLh57qSDo",
+       "tool_response": "fast"
+      }
+     ]
+    },
+    {
+     "t": 8.796,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_use_id": "toolu_01XwvTwUv65MJ7QiVsFxcndL"
+    },
+    {
+     "t": 8.818,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Read",
+     "tool_input": {
+      "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+     },
+     "tool_response": {
+      "type": "file_unchanged",
+      "file": {
+       "filePath": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+      }
+     },
+     "tool_use_id": "toolu_01XwvTwUv65MJ7QiVsFxcndL",
+     "duration_ms": 1
+    },
+    {
+     "t": 8.918,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo second"
+     },
+     "tool_use_id": "toolu_01HNFTK9czVg4JWgs5qDbAWz"
+    },
+    {
+     "t": 8.95,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo second"
+     },
+     "tool_response": {
+      "stdout": "second",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+     },
+     "tool_use_id": "toolu_01HNFTK9czVg4JWgs5qDbAWz",
+     "duration_ms": 17
+    },
+    {
+     "t": 8.964,
+     "session_id": "93b4e546-9961-4d83-81d3-366c65b8894c",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/93b4e546-9961-4d83-81d3-366c65b8894c.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "9daeddbc-6ac0-4d54-b0ab-f442d9bdcfc4",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Read",
+       "tool_input": {
+        "file_path": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj/notes.txt"
+       },
+       "tool_use_id": "toolu_01XwvTwUv65MJ7QiVsFxcndL",
+       "tool_response": "Wasted call \u2014 file unchanged since your last Read. Refer to that earlier tool_result instead."
+      },
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "echo second"
+       },
+       "tool_use_id": "toolu_01HNFTK9czVg4JWgs5qDbAWz",
+       "tool_response": "second"
+      }
+     ]
+    }
+   ],
+   "claude_said": "All calls completed: notes.txt has \"I like pear pie.\", other.txt has \"Another file.\", fast ran immediately, slow took 2 seconds, and second executed in the final batch."
+  },
+  "denied": {
+   "events": [
+    {
+     "t": 0.0,
+     "session_id": "7e3958bb-c3b1-4cb2-b837-266e63177f15",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/7e3958bb-c3b1-4cb2-b837-266e63177f15.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "55d2877c-bab1-46b0-a83e-a9eb49bbdc5c",
+     "permission_mode": "default",
+     "hook_event_name": "UserPromptSubmit",
+     "prompt": "In ONE single message, make these two Bash calls in parallel: `echo allowed-m7` and `echo blocked-m7`. If one is blocked, do not retry. Then reply with one line."
+    },
+    {
+     "t": 2.216,
+     "session_id": "7e3958bb-c3b1-4cb2-b837-266e63177f15",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/7e3958bb-c3b1-4cb2-b837-266e63177f15.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "55d2877c-bab1-46b0-a83e-a9eb49bbdc5c",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo allowed-m7",
+      "description": "Echo allowed-m7"
+     },
+     "tool_use_id": "toolu_01KnkHJ2Cs3xxNAebGNasEaB"
+    },
+    {
+     "t": 2.461,
+     "session_id": "7e3958bb-c3b1-4cb2-b837-266e63177f15",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/7e3958bb-c3b1-4cb2-b837-266e63177f15.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "55d2877c-bab1-46b0-a83e-a9eb49bbdc5c",
+     "permission_mode": "default",
+     "hook_event_name": "PreToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo blocked-m7",
+      "description": "Echo blocked-m7"
+     },
+     "tool_use_id": "toolu_01D38yLRH52BpwNct7Xrzdpv"
+    },
+    {
+     "t": 2.545,
+     "session_id": "7e3958bb-c3b1-4cb2-b837-266e63177f15",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/7e3958bb-c3b1-4cb2-b837-266e63177f15.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "55d2877c-bab1-46b0-a83e-a9eb49bbdc5c",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolUse",
+     "tool_name": "Bash",
+     "tool_input": {
+      "command": "echo allowed-m7",
+      "description": "Echo allowed-m7"
+     },
+     "tool_response": {
+      "stdout": "allowed-m7",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+     },
+     "tool_use_id": "toolu_01KnkHJ2Cs3xxNAebGNasEaB",
+     "duration_ms": 313
+    },
+    {
+     "t": 2.557,
+     "session_id": "7e3958bb-c3b1-4cb2-b837-266e63177f15",
+     "transcript_path": "~/.claude/projects/-private-var-folders-38-hhp3h54n0cl3jkzlhbb7bn080000gp-T-jevgate-m7-hooks-d41uqx03-proj/7e3958bb-c3b1-4cb2-b837-266e63177f15.jsonl",
+     "cwd": "/private/var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jevgate-m7-hooks-d41uqx03/proj",
+     "scratchpad_dir": "<scratch>/",
+     "prompt_id": "55d2877c-bab1-46b0-a83e-a9eb49bbdc5c",
+     "permission_mode": "default",
+     "hook_event_name": "PostToolBatch",
+     "tool_calls": [
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "echo allowed-m7",
+        "description": "Echo allowed-m7"
+       },
+       "tool_use_id": "toolu_01KnkHJ2Cs3xxNAebGNasEaB",
+       "tool_response": "allowed-m7"
+      },
+      {
+       "tool_name": "Bash",
+       "tool_input": {
+        "command": "echo blocked-m7",
+        "description": "Echo blocked-m7"
+       },
+       "tool_use_id": "toolu_01D38yLRH52BpwNct7Xrzdpv",
+       "tool_response": "Permission to use Bash with command echo blocked-m7 has been denied."
+      }
+     ]
+    }
+   ],
+   "claude_said": "First command allowed, second command blocked."
+  }
+ }
+}

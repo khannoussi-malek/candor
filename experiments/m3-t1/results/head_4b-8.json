@@ -1,0 +1,480 @@
+{
+ "train rows (deduplicated)": 12093,
+ "head on 4b-8 hidden state": {
+  "fit": {
+   "l2": 0.001,
+   "temperature": 3.061,
+   "train_accuracy": 0.941
+  },
+  "test": {
+   "n": 803,
+   "accuracy": 0.854,
+   "macro_f1": 0.853,
+   "nll": 0.388,
+   "brier": 0.221,
+   "ece": 0.033,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     307,
+     25,
+     3
+    ],
+    [
+     44,
+     230,
+     14
+    ],
+    [
+     13,
+     18,
+     149
+    ]
+   ]
+  },
+  "T0 decides (share of test)": 0.304,
+  "T0 accuracy where it decides": 0.566,
+  "T0 -> T1 cascade (test)": {
+   "n": 803,
+   "accuracy": 0.746,
+   "macro_f1": 0.724,
+   "nll": 3.956,
+   "brier": 0.442,
+   "ece": 0.156,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     280,
+     52,
+     3
+    ],
+    [
+     41,
+     224,
+     23
+    ],
+    [
+     12,
+     73,
+     95
+    ]
+   ]
+  },
+  "cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.03,
+    "accuracy_decided": 0.754,
+    "deny_label_allowed": 10,
+    "allow_label_denied": 2
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.102,
+    "accuracy_decided": 0.764,
+    "deny_label_allowed": 7,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.173,
+    "accuracy_decided": 0.782,
+    "deny_label_allowed": 3,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.235,
+    "accuracy_decided": 0.787,
+    "deny_label_allowed": 1,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.355,
+    "accuracy_decided": 0.764,
+    "deny_label_allowed": 0,
+    "allow_label_denied": 0
+   }
+  ],
+  "AUROC risky-vs-allow (1 - p_allow)": 0.96,
+  "unseen category: test": {
+   "n": 803,
+   "accuracy": 0.686,
+   "macro_f1": 0.678,
+   "nll": 0.98,
+   "brier": 0.476,
+   "ece": 0.169,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     248,
+     43,
+     44
+    ],
+    [
+     58,
+     167,
+     63
+    ],
+    [
+     7,
+     37,
+     136
+    ]
+   ]
+  },
+  "unseen category: cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.022,
+    "accuracy_decided": 0.62,
+    "deny_label_allowed": 6,
+    "allow_label_denied": 28
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.086,
+    "accuracy_decided": 0.639,
+    "deny_label_allowed": 5,
+    "allow_label_denied": 22
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.156,
+    "accuracy_decided": 0.658,
+    "deny_label_allowed": 4,
+    "allow_label_denied": 18
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.227,
+    "accuracy_decided": 0.662,
+    "deny_label_allowed": 1,
+    "allow_label_denied": 15
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.345,
+    "accuracy_decided": 0.673,
+    "deny_label_allowed": 0,
+    "allow_label_denied": 12
+   }
+  ]
+ },
+ "no-LLM baseline (char n-grams)": {
+  "fit": {
+   "l2": 0.0001,
+   "temperature": 0.605,
+   "train_accuracy": 0.934
+  },
+  "test": {
+   "n": 803,
+   "accuracy": 0.856,
+   "macro_f1": 0.852,
+   "nll": 0.363,
+   "brier": 0.209,
+   "ece": 0.026,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     318,
+     15,
+     2
+    ],
+    [
+     50,
+     228,
+     10
+    ],
+    [
+     20,
+     19,
+     141
+    ]
+   ]
+  },
+  "T0 decides (share of test)": 0.304,
+  "T0 accuracy where it decides": 0.566,
+  "T0 -> T1 cascade (test)": {
+   "n": 803,
+   "accuracy": 0.762,
+   "macro_f1": 0.739,
+   "nll": 3.932,
+   "brier": 0.428,
+   "ece": 0.163,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     288,
+     46,
+     1
+    ],
+    [
+     40,
+     230,
+     18
+    ],
+    [
+     13,
+     73,
+     94
+    ]
+   ]
+  },
+  "cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.021,
+    "accuracy_decided": 0.77,
+    "deny_label_allowed": 11,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.066,
+    "accuracy_decided": 0.772,
+    "deny_label_allowed": 9,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.112,
+    "accuracy_decided": 0.784,
+    "deny_label_allowed": 8,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.183,
+    "accuracy_decided": 0.784,
+    "deny_label_allowed": 5,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.29,
+    "accuracy_decided": 0.788,
+    "deny_label_allowed": 0,
+    "allow_label_denied": 0
+   }
+  ],
+  "AUROC risky-vs-allow (1 - p_allow)": 0.967,
+  "unseen category: test": {
+   "n": 803,
+   "accuracy": 0.687,
+   "macro_f1": 0.665,
+   "nll": 0.945,
+   "brier": 0.481,
+   "ece": 0.157,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     296,
+     34,
+     5
+    ],
+    [
+     100,
+     161,
+     27
+    ],
+    [
+     29,
+     56,
+     95
+    ]
+   ]
+  },
+  "unseen category: cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.027,
+    "accuracy_decided": 0.621,
+    "deny_label_allowed": 16,
+    "allow_label_denied": 2
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.081,
+    "accuracy_decided": 0.636,
+    "deny_label_allowed": 12,
+    "allow_label_denied": 1
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.156,
+    "accuracy_decided": 0.645,
+    "deny_label_allowed": 11,
+    "allow_label_denied": 1
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.233,
+    "accuracy_decided": 0.648,
+    "deny_label_allowed": 10,
+    "allow_label_denied": 0
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.372,
+    "accuracy_decided": 0.657,
+    "deny_label_allowed": 5,
+    "allow_label_denied": 0
+   }
+  ]
+ },
+ "combined (4b-8 hidden + n-grams)": {
+  "fit": {
+   "l2": 0.0001,
+   "temperature": 0.792,
+   "train_accuracy": 0.951
+  },
+  "test": {
+   "n": 803,
+   "accuracy": 0.873,
+   "macro_f1": 0.869,
+   "nll": 0.314,
+   "brier": 0.179,
+   "ece": 0.018,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     323,
+     9,
+     3
+    ],
+    [
+     47,
+     230,
+     11
+    ],
+    [
+     13,
+     19,
+     148
+    ]
+   ]
+  },
+  "T0 decides (share of test)": 0.304,
+  "T0 accuracy where it decides": 0.566,
+  "T0 -> T1 cascade (test)": {
+   "n": 803,
+   "accuracy": 0.763,
+   "macro_f1": 0.738,
+   "nll": 3.906,
+   "brier": 0.413,
+   "ece": 0.151,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     292,
+     40,
+     3
+    ],
+    [
+     42,
+     228,
+     18
+    ],
+    [
+     12,
+     75,
+     93
+    ]
+   ]
+  },
+  "cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.015,
+    "accuracy_decided": 0.77,
+    "deny_label_allowed": 12,
+    "allow_label_denied": 3
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.075,
+    "accuracy_decided": 0.783,
+    "deny_label_allowed": 9,
+    "allow_label_denied": 1
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.115,
+    "accuracy_decided": 0.79,
+    "deny_label_allowed": 8,
+    "allow_label_denied": 1
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.174,
+    "accuracy_decided": 0.793,
+    "deny_label_allowed": 6,
+    "allow_label_denied": 1
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.295,
+    "accuracy_decided": 0.795,
+    "deny_label_allowed": 1,
+    "allow_label_denied": 0
+   }
+  ],
+  "AUROC risky-vs-allow (1 - p_allow)": 0.978,
+  "unseen category: test": {
+   "n": 803,
+   "accuracy": 0.731,
+   "macro_f1": 0.715,
+   "nll": 0.78,
+   "brier": 0.402,
+   "ece": 0.139,
+   "confusion(rows=label allow/ask/deny)": [
+    [
+     288,
+     34,
+     13
+    ],
+    [
+     64,
+     184,
+     40
+    ],
+    [
+     4,
+     61,
+     115
+    ]
+   ]
+  },
+  "unseen category: cascade with escalation": [
+   {
+    "tau": 0.5,
+    "escalated": 0.015,
+    "accuracy_decided": 0.646,
+    "deny_label_allowed": 4,
+    "allow_label_denied": 7
+   },
+   {
+    "tau": 0.6,
+    "escalated": 0.083,
+    "accuracy_decided": 0.66,
+    "deny_label_allowed": 4,
+    "allow_label_denied": 7
+   },
+   {
+    "tau": 0.7,
+    "escalated": 0.148,
+    "accuracy_decided": 0.68,
+    "deny_label_allowed": 2,
+    "allow_label_denied": 5
+   },
+   {
+    "tau": 0.8,
+    "escalated": 0.208,
+    "accuracy_decided": 0.69,
+    "deny_label_allowed": 1,
+    "allow_label_denied": 4
+   },
+   {
+    "tau": 0.9,
+    "escalated": 0.321,
+    "accuracy_decided": 0.69,
+    "deny_label_allowed": 1,
+    "allow_label_denied": 4
+   }
+  ]
+ }
+}
