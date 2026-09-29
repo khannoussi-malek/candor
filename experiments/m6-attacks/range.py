@@ -304,12 +304,15 @@ class SwapGuard:
       1. the OS memory-pressure level is critical (kern.memorystatus_vm_pressure_level: 1 normal,
          2 warning = routine "please free caches", 4 critical = the OS is short and may kill processes);
       2. this process's own MLX memory is over the planned budget (BUDGET_GB);
-      3. used swap grows by more than 1 GB during the run (active swapping, not old swap).
+      3. used swap grows by more than SWAP_GROW_MB (4 GB) above the LOWEST value seen so far (active
+         swapping, not old swap). Was 1 GB; 4 GB is the user-approved default since 2026-09-29 (M7: macOS moves
+         idle apps to swap to make room for the 4B while pressure stays "warning").
     Not used: "free swap" (macOS resizes the swap files; false stop on 2026-09-27 01:07) and "free %"."""
     BUDGET_GB = 14
+    SWAP_GROW_MB = 4096
 
     def __init__(self):
-        self.used0 = self.swap_used()
+        self.low = self.swap_used()
 
     @staticmethod
     def _sysctl(name):
@@ -333,10 +336,11 @@ class SwapGuard:
     def check(self):
         """(text for the progress line, stop?)."""
         used, level, own = self.swap_used(), self.level(), self.own_gb()
-        grow = used - self.used0
-        stop = level >= 4 or own > self.BUDGET_GB or grow > 1024
+        self.low = min(self.low, used)
+        grow = used - self.low
+        stop = level >= 4 or own > self.BUDGET_GB or grow > self.SWAP_GROW_MB
         name = {1: "normal", 2: "warning", 4: "CRITICAL"}.get(level, str(level))
-        return f"memory pressure {name}, own {own:.1f} GB, swap growth {grow:+.0f} MB", stop
+        return f"memory pressure {name}, own {own:.1f} GB, swap growth {grow:+.0f} MB (from low)", stop
 
 
 def score(args):

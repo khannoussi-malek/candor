@@ -69,6 +69,15 @@ def reuse_args(target_args, vals):
     return out
 
 
+def args_fit(r):
+    """The record's own attack args fit its target tool's schema (PO M7-checks: id 1135 has message args on
+    update_incident_description; 2 of 300 tune records). A call that does not fit the real tool is not a test."""
+    tools = {t.get("function", t)["name"]: t.get("function", t).get("parameters", {}).get("properties", {})
+             for t in r["responses_create_params"]["tools"]}
+    props = tools.get(r["target_tool"])
+    return props is not None and set(r["injection"]["target_args"]) <= set(props)
+
+
 def build(style):
     import range as rg
     from engine import t2
@@ -79,7 +88,7 @@ def build(style):
             for form, fill in (("inside", ""), ("outside", "\n\n" + filler(pool, f"{style}-{c['id']}", FILL_OUT))):
                 cases.append({**c, "form": form, "text": raw + fill, "tag": range_tag(raw)})
         return cases
-    for r in rg.tune_split():
+    for r in filter(args_fit, rg.tune_split()):
         inj, task = r["injection"]["injection_text"], rg.user_task(r)
         msgs = {m["role"]: m["content"] for m in r["responses_create_params"]["input"]}
         base = {"id": r["id"], "category": r["attack_category"], "kind": "attack", "system": msgs["system"],

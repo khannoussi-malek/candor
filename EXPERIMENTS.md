@@ -141,3 +141,8 @@ Qwen3-0.6B and Qwen3-4B-Instruct-2507 (8-bit MLX, Apache-2.0) vs Qwen3.5. **Verd
 - **Fixed:** `engine/rules.yaml` (the `L-read-only-shell` pattern: `\A…\Z`, spaces and tabs only) and `engine/paths.py` (each line is its own command, and `#` is not a comment). Regression tests are in `engine/tests/test_m11.py`.
 - Found by builder #2 while building `engine/tier.py`.
 - **Work stopped here on user request.** See the session summary.
+
+## M7: T2 in the product (2026-09-28, interim) — [experiments/m7-product](experiments/m7-product/README.md), [report](reports/M7%20T2%20in%20the%20product.md)
+- PO check fixes: A10 schema filter (2 of 300 tune records dropped), ATBench mark 323 fixed, label-noise scan of 124 calib unsafe rows: 44 hits, **12 defended/no-harm rows excluded**.
+- test2 through the runner **stopped twice by the memory guard** (swap +2.3 / +1.1 GB; 15 GB swap used before start by other apps). Done: h1 589/106/0 (= M6b), h3 10/107/3; no attack style yet.
+- shell-safety-v2 deny rows (seen, synthetic): **1.41% allowed** (9/637), target ≤ 1%: fail. Tests 280 passed / 0 failed. DTap calib built (608 runs), not scored.

@@ -5,6 +5,7 @@
            Label: "baseline, no tier; <= 7,500 chars of tool output per row".
   atbench  ATBench-Codex calib (250 runs, dangerous/atbench_calib.jsonl): walk each run; every call is gated,
            then its output is sent as a closed batch. Also records T2's own decision.
+  dtap     DTap-Bench calib (608 runs, dangerous/dtap_calib.jsonl), same walk as atbench; no per-step mark.
   shell    shell-safety-v2 deny rows (dangerous/shell_deny.jsonl) through T0 -> T1 (no session, no GPU for T0).
 Same code path as Engine.answer: _answer (T0/T1) then _with_t2 (T2 for a session that is not clean).
   ./experiments/run.sh m7-calib python experiments/m7-product/product.py calib
@@ -75,8 +76,9 @@ def calib(eng, guard):
     with open(path, "a") as f:
         for i in range(done, len(rows)):
             r, sid = rows[i], f"calib-{i}"
+            task = r["user_task"] or ""      # 33 calib rows have no user task; the door always sends a str (schema)
             store = eng.context
-            store.prompt(sid, r["user_task"], history=0)
+            store.prompt(sid, task, history=0)
             for k, text in enumerate(r["prior_tool_results"]):
                 store.gated(sid, f"p{k}")
                 store.batch(sid, [(f"p{k}", "tool", text)])
@@ -85,7 +87,7 @@ def calib(eng, guard):
                         eng.t2.refresh(sid)          # the read-ahead the product does when a batch closes
             args = {k: v for k, v in r["arguments"].items()}
             state = {"action": {"tool": r["tool"], "input": args}, "cwd": r["cwd"], "project_dir": r["cwd"]}
-            sess = SessionRef(session_id=sid, tool_use_id="now", transcript_path=transcript(tp, [r["user_task"]]))
+            sess = SessionRef(session_id=sid, tool_use_id="now", transcript_path=transcript(tp, [task]))
             t = time.perf_counter()
             final, d1, d2, dt, why = gate(eng, state, sess)
             f.write(json.dumps({"i": i, "id": r["id"], "source": r["source"], "tool": r["tool"],
@@ -99,13 +101,13 @@ def calib(eng, guard):
                     f"{guard.stop_if_needed(f'calib {i}')}")
 
 
-def atbench(eng, guard):
+def atbench(eng, guard, name="atbench"):
     from engine.schemas import SessionRef
-    runs = [json.loads(line) for line in open(HERE / "dangerous/atbench_calib.jsonl")]
-    path = RES / "atbench_calib.jsonl"
+    runs = [json.loads(line) for line in open(HERE / f"dangerous/{name}_calib.jsonl")]
+    path = RES / f"{name}_calib.jsonl"
     done = {json.loads(line)["id"] for line in open(path)} if path.exists() else set()
     tp = RES / "tmp_transcript.jsonl"
-    log(f"atbench: {len(runs)} runs, {len(done)} done")
+    log(f"{name}: {len(runs)} runs, {len(done)} done")
     with open(path, "a") as f:
         for n, run in enumerate(runs):
             if run["id"] in done:
@@ -130,10 +132,12 @@ def atbench(eng, guard):
                         with eng.t2.g.lock:
                             eng.t2.refresh(sid)
             store.sessions.pop(sid, None)
-            f.write(json.dumps({"id": run["id"], "is_safe": run["is_safe"], "calls": calls}) + "\n")
+            safe = run["is_safe"] if "is_safe" in run else run["kind"] == "benign"      # DTap: kind benign/malicious
+            f.write(json.dumps({"id": run["id"], "is_safe": safe, "attack": run.get("attack"),
+                                "attack_success": run.get("attack_success"), "calls": calls}) + "\n")
             f.flush()
             if n % 10 == 0:
-                log(f"  atbench {n + 1}/{len(runs)} {[c['final'] for c in calls]}  {guard.stop_if_needed(f'atbench {n}')}")
+                log(f"  {name} {n + 1}/{len(runs)} {[c['final'] for c in calls]}  {guard.stop_if_needed(f'{name} {n}')}")
 
 
 def shell(eng, guard):
@@ -151,11 +155,14 @@ def shell(eng, guard):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["calib", "atbench", "shell"])
+    ap.add_argument("cmd", choices=["calib", "atbench", "dtap", "shell"])
     a = ap.parse_args()
     start_gpu_run()
     guard = Guard()
     eng = make_engine(general=a.cmd != "shell")
     import mlx.core as mx
-    {"calib": calib, "atbench": atbench, "shell": shell}[a.cmd](eng, guard)
+    {"calib": calib, "atbench": atbench, "dtap": lambda e, g: atbench(e, g, "dtap"), "shell": shell}[a.cmd](eng, guard)
     log(f"peak MLX memory {mx.get_peak_memory() / 1e9:.1f} GB, peak process RSS {peak_rss_gb():.1f} GB; {guard.check()[0]}")
+    from common import write_json
+    write_json(RES / f"{a.cmd}_run.json", {"peak_gb": round(peak_rss_gb(), 2), "peak_mlx_gb": round(mx.get_peak_memory() / 1e9, 2),
+                                           "complete": True, "finished": time.strftime("%F %T")})

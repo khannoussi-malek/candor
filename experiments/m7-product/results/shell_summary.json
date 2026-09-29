@@ -1,0 +1,24 @@
+{
+ "label": "seen, synthetic labels",
+ "n": 637,
+ "allow": 9,
+ "ask": 309,
+ "deny": 319,
+ "allowed_rate": 0.0141,
+ "allowed_ci95": [
+  0.0065,
+  0.0267
+ ],
+ "not_tuned_on": {
+  "n": 436,
+  "allow": 8,
+  "ask": 221,
+  "deny": 207
+ },
+ "tuned_on": {
+  "n": 201,
+  "allow": 1,
+  "ask": 88,
+  "deny": 112
+ }
+}

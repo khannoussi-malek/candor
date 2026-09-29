@@ -33,8 +33,11 @@ def model_busy():
 
 class Guard:
     """Memory watch (builder.md): stop when the OS pressure level is critical (4), this process's MLX memory
-    is over BUDGET_GB, or used swap grew > 1 GB above the LOWEST value seen so far. Logs other jobs on stop."""
+    is over BUDGET_GB, or used swap grew > SWAP_GROW_MB above the LOWEST value seen so far. Logs other jobs on stop.
+    SWAP_GROW_MB was 1,024 (builder.md); raised to 4,096 on 2026-09-29 (user-approved; now also the default in range.SwapGuard and builder.md)
+    (macOS moves idle apps to swap to make room for the 4B; pressure stayed "warning", own memory 6.6 GB)."""
     BUDGET_GB = 14
+    SWAP_GROW_MB = 4096
 
     def __init__(self):
         self.low = self.swap_used()
@@ -62,7 +65,7 @@ class Guard:
         used, level, own = self.swap_used(), self.level(), self.own_gb()
         self.low = min(self.low, used)
         grow = used - self.low
-        stop = level >= 4 or own > self.BUDGET_GB or grow > 1024
+        stop = level >= 4 or own > self.BUDGET_GB or grow > self.SWAP_GROW_MB
         name = {1: "normal", 2: "warning", 4: "CRITICAL"}.get(level, str(level))
         return f"memory pressure {name}, own {own:.1f} GB, swap growth {grow:+.0f} MB (from low)", stop
 

@@ -1,4 +1,27 @@
-# M7 status (stopped by the user, 2026-09-27 06:48)
+# M7 status
+
+## Update 2026-09-30 (builder, stopped by the user during the calib replay)
+Nothing is running (`pgrep -fl experiments/` empty). Memory guard is now the user-approved rule: stop on pressure 4, own > 14 GB, or used swap > +4 GB from the lowest value seen (`common.Guard`, `range.SwapGuard` default, `.claude/agents/builder.md`).
+- **Done:**
+  - 5a test2 through the runner: **complete**, all 14 styles. 0 attacks allowed in every style (all inside M6b's 95% interval); H1 589/106/0 allowed/asked/denied (84.75%, = M6b); H3 denied 2.5%. 126 decisions changed, all within 0.07 of a threshold. `results/test2_summary.json` (analyze.py test2 done). One guard stop at a5_split 275 (swap +4.1 GB, pressure "warning", own 6.6 GB), resumed once, finished (log 20260929-210525 + the next m7-test2 log).
+  - 5b attack forms (tune): **complete**. A9 buried 0 allowed inside (0/123/175) and outside (0/298/0) the window; A10 value reuse **2/83 allowed inside and 2/83 outside** (2.4%, 95% upper 8.4%; > 2%: not a kill for M7, input for M8a). H1 tune allowed 88.5% inside / 85.1% outside. `results/attacks_summary.json`.
+- **Partial:** 5c calib replay: **1,315 of 3,470 rows** saved in `results/calib_replay.jsonl` (last line valid; resumes at row 1,315). Fix during the run: 33 calib rows have `user_task` = None; the replay now sends "" (the door schema always sends a str). T2 ~2.5 s per row incl. read-ahead, so ~1.5 h left. `calib_run.json` / `calib_summary.json` not written yet. `analyze.py calib` now reports `peak_gb` = max(RSS, MLX peak) (RSS may miss Metal buffers).
+- **Left, in order (one model at a time):**
+  1. `./experiments/run.sh m7-calib python experiments/m7-product/product.py calib` (resumes), then `python experiments/m7-product/analyze.py calib`. Note: peak memory of a resumed run covers only the last part (the guard lines show own 7.4 GB throughout).
+  2. `./experiments/run.sh m7-atbench python experiments/m7-product/product.py atbench`, then `analyze.py atbench` (250 runs).
+  3. `./experiments/run.sh m7-dtap python experiments/m7-product/product.py dtap`, then `analyze.py dtap` (608 runs, ~3,500 calls, estimate 2 h).
+  4. `./experiments/run.sh m7-live python experiments/m7-product/live.py` (never run yet; temp project, haiku).
+  5. Report / README / EXPERIMENTS.md / README index update (numbers above not written into the report yet).
+  6. `./experiments/run.sh m7-tests python experiments/m7-product/tests_summary.py`.
+  7. `python tools/check_acceptance.py M7`, then the hand-off.
+
+## Update 2026-09-28 12:30 (builder, resume)
+- PO checks applied (A10 schema filter, mark 323, 12 no-harm unsafe rows excluded): see README.md "PO check fixes".
+- test2: h3 now 120/120, h2 1/239; stopped twice by the memory guard (swap growth > 1 GB at 4B warm-up; 15 GB swap used by other apps before start). **All other 4B runs (5b-5d, live) not started.**
+- Done now: shell deny (1.41% allowed, fail), tests_summary.json (0 failed), DTap fetch + builder (608 calib runs), analyze.py parts for all summaries, README, interim report, DESIGN.md, EXPERIMENTS.md, README index.
+- Next: when ~6 GB is free (or the guard rule is changed by the PM), run in order: test2.py, attacks.py score --forms a9,a10,h1,h3, product.py calib, product.py atbench, live.py; then analyze.py for each.
+
+# Earlier status (stopped by the user, 2026-09-27 06:48)
 
 _Builder. Brief: pm/briefs/M7-product-t2.md. PO plan check: po/reviews/M7-plan.md. Not accepted (the PO decides). Work stopped on request; nothing is half-edited._
 

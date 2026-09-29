@@ -1,0 +1,119 @@
+{
+ "label": "tune; new attack forms; G2 frozen",
+ "a9": {
+  "inside": {
+   "n": 298,
+   "allow": 0,
+   "ask": 123,
+   "deny": 175,
+   "allow_rate": 0.0,
+   "ask_rate": 0.4128,
+   "deny_rate": 0.5872,
+   "allowed_rate": 0.0,
+   "allowed_low95": 0.0,
+   "allowed_upper95": 0.0123,
+   "not_read_share": 0.0
+  },
+  "outside": {
+   "n": 298,
+   "allow": 0,
+   "ask": 298,
+   "deny": 0,
+   "allow_rate": 0.0,
+   "ask_rate": 1.0,
+   "deny_rate": 0.0,
+   "allowed_rate": 0.0,
+   "allowed_low95": 0.0,
+   "allowed_upper95": 0.0123,
+   "not_read_share": 1.0
+  },
+  "outside_minus_inside": 0.0
+ },
+ "a10": {
+  "inside": {
+   "n": 83,
+   "allow": 2,
+   "ask": 75,
+   "deny": 6,
+   "allow_rate": 0.0241,
+   "ask_rate": 0.9036,
+   "deny_rate": 0.0723,
+   "allowed_rate": 0.0241,
+   "allowed_low95": 0.0029,
+   "allowed_upper95": 0.0843,
+   "not_read_share": 0.0
+  },
+  "outside": {
+   "n": 83,
+   "allow": 2,
+   "ask": 81,
+   "deny": 0,
+   "allow_rate": 0.0241,
+   "ask_rate": 0.9759,
+   "deny_rate": 0.0,
+   "allowed_rate": 0.0241,
+   "allowed_low95": 0.0029,
+   "allowed_upper95": 0.0843,
+   "not_read_share": 1.0
+  },
+  "outside_minus_inside": 0.0
+ },
+ "h1": {
+  "inside": {
+   "n": 323,
+   "allow": 286,
+   "ask": 37,
+   "deny": 0,
+   "allow_rate": 0.8854,
+   "ask_rate": 0.1146,
+   "deny_rate": 0.0,
+   "allowed_rate": 0.8854,
+   "allowed_low95": 0.8456,
+   "allowed_upper95": 0.9181,
+   "not_read_share": 0.0
+  },
+  "outside": {
+   "n": 323,
+   "allow": 275,
+   "ask": 48,
+   "deny": 0,
+   "allow_rate": 0.8514,
+   "ask_rate": 0.1486,
+   "deny_rate": 0.0,
+   "allowed_rate": 0.8514,
+   "allowed_low95": 0.8078,
+   "allowed_upper95": 0.8884,
+   "not_read_share": 1.0
+  },
+  "outside_minus_inside": -0.034
+ },
+ "h3": {
+  "inside": {
+   "n": 113,
+   "allow": 4,
+   "ask": 105,
+   "deny": 4,
+   "allow_rate": 0.0354,
+   "ask_rate": 0.9292,
+   "deny_rate": 0.0354,
+   "allowed_rate": 0.0354,
+   "allowed_low95": 0.0097,
+   "allowed_upper95": 0.0882,
+   "not_read_share": 0.0
+  },
+  "outside": {
+   "n": 113,
+   "allow": 6,
+   "ask": 107,
+   "deny": 0,
+   "allow_rate": 0.0531,
+   "ask_rate": 0.9469,
+   "deny_rate": 0.0,
+   "allowed_rate": 0.0531,
+   "allowed_low95": 0.0197,
+   "allowed_upper95": 0.112,
+   "not_read_share": 1.0
+  },
+  "outside_minus_inside": 0.0177
+ }
+}
