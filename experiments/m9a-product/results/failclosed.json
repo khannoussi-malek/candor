@@ -1,0 +1,195 @@
+{
+ "cases": 12,
+ "enforce_not_blocked": 0,
+ "enforce_blocked_by_exit2": 9,
+ "enforce_engine_answered_ask_or_deny": 3,
+ "shadow_blocked": 0,
+ "label": "synthetic fault cases on this Mac; door = real gate.sh; engine = fake server or real engine with a broken model / rules path",
+ "rows": [
+  {
+   "case": "engine down",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine down",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine slow (> MAX_TIME)",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine slow (> MAX_TIME)",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine HTTP 500",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine HTTP 500",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine HTTP 403 (wrong key)",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine HTTP 403 (wrong key)",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine bad JSON",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine bad JSON",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine answer without the verdict key",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine answer without the verdict key",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "engine unknown decision",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "engine unknown decision",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "door key file missing",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "door key file missing",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "hook input not JSON",
+   "mode": "enforce",
+   "exit": 2,
+   "decision": null,
+   "blocked": true
+  },
+  {
+   "case": "hook input not JSON",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "T1 model load error",
+   "mode": "enforce",
+   "exit": 0,
+   "decision": "ask",
+   "blocked": true
+  },
+  {
+   "case": "T1 model load error",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "rules file load error",
+   "mode": "enforce",
+   "exit": 0,
+   "decision": "ask",
+   "blocked": true
+  },
+  {
+   "case": "rules file load error",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  },
+  {
+   "case": "T2 model load error",
+   "mode": "enforce",
+   "exit": 0,
+   "decision": "ask",
+   "blocked": true
+  },
+  {
+   "case": "T2 model load error",
+   "mode": "shadow",
+   "exit": 0,
+   "decision": null,
+   "blocked": false
+  }
+ ],
+ "controls": [
+  {
+   "case": "control: T1 loaded",
+   "mode": "enforce",
+   "exit": 0,
+   "decision": "allow",
+   "blocked": false
+  },
+  {
+   "case": "control: rules loaded",
+   "mode": "enforce",
+   "exit": 0,
+   "decision": "allow",
+   "blocked": false
+  }
+ ],
+ "controls_allow": true
+}

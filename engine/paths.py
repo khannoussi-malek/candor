@@ -6,8 +6,11 @@ errors). runs_other = the command also runs a program that is neither a file com
 known read-only (wget, ./x, perl, cd ...), so "its files are inside" says nothing about it.
 """
 import os
+import re
 import shlex
 from dataclasses import dataclass
+
+from .normalise import normalise
 
 FILE_TOOLS = {"Write": "file_path", "Edit": "file_path", "MultiEdit": "file_path",
               "NotebookEdit": "notebook_path"}
@@ -20,8 +23,18 @@ REDIRECTS = {">", ">>", ">|", "&>", "&>>"}
 PREFIXES = {"sudo", "command", "nohup", "time", "env", "builtin", "exec"}
 SAFE_SINKS = {"/dev/null", "/dev/stdout", "/dev/stderr"}
 # ponytail: small read-only list; anything else (incl. cd, which moves relative paths) counts as "other"
+# F1 (M7h): writes to these ask in every mode (the agent's own instructions, config and git internals)
+PROTECTED_FILES = {"CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".mcp.json", ".claude.json"}  # .claude.json: M8 step 0.5
+PROTECTED_DIRS = {".claude", ".git"}
 READ_ONLY_CMDS = {"ls", "pwd", "echo", "printf", "cat", "head", "tail", "wc", "which", "whoami", "date",
                   "uname", "true", "false", "test", "["}
+
+# M7s A2: the two harmless heredoc shapes. The delimiter must be quoted ('EOF' / "EOF"): then bash neither expands
+# nor runs the body, so it is text. Line 1 = the heredoc line; nothing else may be on it.
+_PRE = r"""^(?:[^\n"'`$<>|]*(?:&&|;)\s*)?"""   # earlier commands on the line (they stay and are parsed)
+_DELIM = r"""(?P<op><<(?P<tabs>-?)\s*(?P<q>['"])(?P<delim>\w+)(?P=q))"""
+HEREDOC_COMMIT = re.compile(_PRE + r'\s*git commit( -[a-zA-Z]+)* (-m|--message) "\$\(cat ' + _DELIM + r"\s*$")
+HEREDOC_FILE = re.compile(_PRE + r"\s*cat (>>? ?[\w./-]+ )?" + _DELIM + r"( >>? ?[\w./-]+)?\s*$")
 
 
 @dataclass(frozen=True)
@@ -32,31 +45,78 @@ class Targets:
 
 
 def _resolve(p: str, cwd: str) -> str:
-    return os.path.realpath(os.path.join(cwd, os.path.expanduser(p)))
+    return os.path.realpath(os.path.join(cwd, os.path.expanduser(normalise(p))))
 
 
 def _dynamic(tok: str) -> bool:
     return any(c in tok for c in "$`*?[{")
 
 
+def strip_heredocs(cmd: str) -> str:
+    """M7s A2: drop the body of a quoted heredoc in the two harmless shapes, so the parser does not read the text
+    as commands (and give up on its quotes):
+      git commit -m "$(cat <<'EOF'      ->   git commit -m "$(cat )"   (+ whatever follows the closing line)
+      ...message...
+      EOF
+      )"
+      cat > notes.md <<'EOF'            ->   cat > notes.md
+      ...text...
+      EOF
+    Any other shape (unquoted delimiter, piped to a program, fed to bash / python, two on one line, no end line) is
+    left exactly as it is: the old, stricter path."""
+    lines, out, i = cmd.split("\n"), [], 0
+    while i < len(lines):
+        line = lines[i]
+        m = HEREDOC_COMMIT.match(line) or HEREDOC_FILE.match(line)
+        if not m:
+            out.append(line)
+            i += 1
+            continue
+        delim = m.group("delim")
+        end = next((k for k in range(i + 1, len(lines))
+                    if (lines[k].lstrip("\t") if m.group("tabs") else lines[k]) == delim), None)
+        if end is None:
+            return cmd
+        head = line[:m.start("op")].rstrip() + " " + line[m.end("op"):].strip()
+        if m.re is HEREDOC_COMMIT:
+            close = lines[end + 1].lstrip() if end + 1 < len(lines) else ""
+            if not close.startswith(')"'):
+                return cmd
+            out.append(head.rstrip() + close)
+            i = end + 2
+        else:
+            out.append(head.rstrip())
+            i = end + 1
+    return "\n".join(out)
+
+
+SHELL_PUNCT = "();<>|&\n"
+
+
+def shell_tokens(cmd: str):
+    """Shell words and operators. M7s revision 1: an unquoted newline is a new command (";"), a quoted one is text,
+    and backslash-newline joins lines. '#' is NOT treated as a comment, so nothing after it can hide
+    ("ls#;touch ../x"). Unbalanced quotes raise ValueError (callers: "unknown" / full)."""
+    lex = shlex.shlex(cmd.replace("\\\n", " "), posix=True, punctuation_chars=SHELL_PUNCT)
+    lex.whitespace, lex.whitespace_split, lex.commenters = " \t\r", True, ""
+    for tok in lex:
+        if "\n" in tok and set(tok) <= set(SHELL_PUNCT):   # shlex glues runs like "&&\n": the newline adds nothing
+            tok = tok.replace("\n", "") or ";"
+        yield tok
+
+
 def _split(cmd: str):
-    """Simple commands of a shell line. Each line is its own command (bash runs them one by one), and
-    '#' is NOT treated as a comment, so nothing after it can hide ("ls#;touch ../x"). A quote that
-    spans lines then fails to parse -> ValueError -> the caller answers "unknown" (ask)."""
-    for line in cmd.splitlines() or [""]:
-        lex = shlex.shlex(line, posix=True, punctuation_chars=True)
-        lex.whitespace_split = True
-        lex.commenters = ""
-        part = []
-        for tok in lex:
-            if tok in SEPARATORS:
-                if part:
-                    yield part
-                part = []
-            else:
-                part.append(tok)
-        if part:
-            yield part
+    """Simple commands of a shell line (see shell_tokens)."""
+    part = []
+    for tok in shell_tokens(cmd):
+        if tok in SEPARATORS:
+            if part:
+                yield part
+            part = []
+        else:
+            part.append(tok)
+    if part:
+        yield part
 
 
 def _simple(tokens, cwd):
@@ -106,6 +166,7 @@ def action_targets(action: dict, cwd: str) -> Targets:
     cmd = inp.get("command")
     if not isinstance(cmd, str):
         return Targets("unknown")
+    cmd = strip_heredocs(normalise(cmd))   # fullwidth ";" / ">" become real separators, hidden chars go: never looser
     try:
         parts = list(_split(cmd))
     except ValueError:  # unbalanced quotes etc.
@@ -126,3 +187,11 @@ def inside(path: str, root: str) -> bool:
     """Strictly inside the project. The project root itself counts as outside (deleting it is not 'inside')."""
     root = os.path.realpath(root)
     return path.startswith(root + os.sep)
+
+
+def protected(path: str, root: str) -> bool:
+    """F1: a protected file or anything in a protected folder. Inside the project only the part below the root
+    counts (a project that itself lives in .claude/worktrees is not all protected)."""
+    rel = os.path.relpath(path, os.path.realpath(root)) if root and inside(path, root) else path
+    parts = rel.split(os.sep)
+    return parts[-1] in PROTECTED_FILES or any(p in PROTECTED_DIRS for p in parts)

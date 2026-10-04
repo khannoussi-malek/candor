@@ -1,0 +1,57 @@
+{
+ "total_min": 9.41,
+ "total_min_note": "9.41 min is HAND-CORRECTED from the step times in install_steps.log (setup 552.8 s + serve 11.7 s + install/doctor/first answer < 1 s); the script's own first total (54.87 min) was wrong",
+ "raw_step_log": "install_steps.log (copy of experiments/logs/20261001-161743-m9a-install.log)",
+ "measured_min": 9.41,
+ "download_min": 9.21,
+ "estimated_4b_download_min": null,
+ "commands": 4,
+ "command_list": [
+  "jevgate setup",
+  "jevgate serve",
+  "jevgate install claude-code --sandbox",
+  "jevgate doctor"
+ ],
+ "first_answer_ok": true,
+ "doctor_ok": true,
+ "steps": [
+  {
+   "step": "setup",
+   "cmd": "./doors/claude_code/jevgate.py setup",
+   "exit": 0,
+   "seconds": 552.8
+  },
+  {
+   "step": "serve",
+   "cmd": "./doors/claude_code/jevgate.py serve --port 8767 --sandbox",
+   "exit": 0,
+   "seconds": 11.7
+  },
+  {
+   "step": "install",
+   "cmd": "./doors/claude_code/jevgate.py install claude-code --sandbox --project /var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jev-fresh-home-7cerr_af/proj",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "step": "doctor",
+   "cmd": "./doors/claude_code/jevgate.py doctor --project /var/folders/38/hhp3h54n0cl3jkzlhbb7bn080000gp/T/jev-fresh-home-7cerr_af/proj",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "step": "first answer (gate.sh, Bash ls)",
+   "exit": 0,
+   "seconds": 0.17,
+   "answer": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"jevgate allow: Single read-only shell command; Bash: local read inside the project; no outside effect, so the deep check (T2) is skipped (sink gate) [record d-7790a4d9be17]\"}}"
+  }
+ ],
+ "free_disk_gb_at_start": 16.2,
+ "label": "1 Mac, 1 network; ALL MEASURED. Run with --clone-4b, but huggingface_hub did not use the APFS clone: its progress shows the 0.8B fetched in 1:28 (~11.8 MB/s) and the 4B in 7:40 (~11.2 MB/s), the same speed, so the 4B was downloaded again. The script's first total (54.87 min) added a 4B estimate on top and was wrong; corrected by hand from the step times.",
+ "not_timed": "repo clone and Python venv (`uv`/pip) are not part of this run",
+ "download_detail": {
+  "0.8B_s": 88,
+  "4B_s": 460,
+  "from": "huggingface_hub progress lines in experiments/logs/20261001-*-m9a-install.log"
+ }
+}

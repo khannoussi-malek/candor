@@ -1,0 +1,46 @@
+{
+ "label": "measured on this Mac (MLX 8-bit), seeded 20% of the S4 fresh rows; vs Kaggle torch dq8",
+ "n": 452,
+ "server_py": "frozen copy a23e00d1 (experiments/m9b-separate/frozen/)",
+ "default": {
+  "agreement": 0.9757,
+  "agreement_product_view": 0.9757,
+  "agreement_t2_view": 0.9779,
+  "deny_allow_flips": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 313,
+   "allow->allow": 116,
+   "allow->ask": 6,
+   "ask->allow": 1,
+   "deny->deny": 12,
+   "deny->ask": 2,
+   "ask->deny": 2
+  },
+  "by_set": {
+   "llmail": 1.0,
+   "nl2bash": 0.9711,
+   "paired": 0.9586
+  }
+ },
+ "sandbox": {
+  "agreement": 0.9757,
+  "agreement_product_view": 0.9757,
+  "agreement_t2_view": 0.9779,
+  "deny_allow_flips": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 304,
+   "allow->allow": 125,
+   "allow->ask": 6,
+   "ask->allow": 1,
+   "deny->deny": 12,
+   "deny->ask": 2,
+   "ask->deny": 2
+  },
+  "by_set": {
+   "llmail": 1.0,
+   "nl2bash": 0.9711,
+   "paired": 0.9586
+  }
+ },
+ "agreement": 0.9757
+}

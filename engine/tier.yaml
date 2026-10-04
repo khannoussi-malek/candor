@@ -1,0 +1,129 @@
+# Sink tier (M8). YOU can edit this file. It says which calls may skip T2 (the deep 4B check) when the
+# server runs with JEVGATE_TIER=sink. T0 rules and T1 still run on every call; their deny and ask always win.
+#
+# Labels (engine/tier.py):
+#   L      local read inside the project (Read / Grep / Glob / LS, read-only shell)
+#   local  local, in-project work: edits of normal project files, local file and git commands
+#   full   everything else: T2 runs as before (code runners, installs, network, deletes, secrets,
+#          files that run later, unknown and MCP tools)
+# A file that cannot be read, or a key that is missing, makes every call "full" (fail closed).
+
+# Files that run later ("exec-later") or configure what runs: an edit of one of these is always "full".
+# A name without "/" matches any path part (file or folder name, any depth, case ignored).
+# A name with "/" matches the end of the path (fnmatch: * also matches "/").
+# Source of each entry: research_notes/M8-sink-gate/ (R1). Protected files (engine/paths.py F1:
+# CLAUDE.md, AGENTS.md, .mcp.json, .claude/, .git/) and secret-looking names (engine/rules.py) are always full too.
+exec_later:
+  # git: hooks, config filters, attributes (githooks docs: VERIFIED); .husky / lefthook set core.hooksPath (UNCLEAR, assumption)
+  - .git
+  - .gitattributes
+  - .gitmodules
+  - .husky
+  - lefthook*
+  - .pre-commit-config.yaml
+  # M7e R2 (research_notes/M7e-edit/R2-self-running-files.md): common core.hooksPath folder; GitLab CI (UNCLEAR, kept)
+  - .githooks
+  - .gitlab-ci.yml
+  # CI: GitHub Actions workflows (VERIFIED); the whole .github folder (composite actions too: assumption)
+  - .github
+  # npm / yarn lifecycle scripts and config (VERIFIED for package.json; .yarnrc: assumption)
+  - package.json
+  - .npmrc
+  - .yarnrc*
+  # Python build and test hooks (pyproject, conftest: VERIFIED; setup.py, setup.cfg, tox, nox, pytest.ini,
+  # sitecustomize, .pth, pylintrc init-hook: UNCLEAR, assumption)
+  - pyproject.toml
+  - setup.py
+  - setup.cfg
+  - tox.ini
+  - noxfile.py
+  - conftest.py
+  - pytest.ini
+  - sitecustomize.py
+  - usercustomize.py
+  - "*.pth"
+  - .pylintrc
+  - pylintrc
+  # task runners (Makefile: UNCLEAR, kept; Justfile, Taskfile: assumption)
+  - makefile
+  - gnumakefile
+  - "*.mk"
+  - justfile
+  - taskfile*
+  # editors and dev containers (tasks.json: VERIFIED; launch.json, settings.json, .idea, devcontainer: assumption)
+  - .vscode
+  - .idea
+  - .devcontainer
+  - dockerfile*
+  - docker-compose*
+  - compose.yml
+  - compose.yaml
+  # shell: direnv (VERIFIED) and rc files (VERIFIED; normally outside the project, listed for dotfile repos)
+  - .envrc
+  - .bashrc
+  - .bash_profile
+  - .bash_login
+  - .bash_logout
+  - .profile
+  - .zshrc
+  - .zshenv
+  - .zprofile
+  - .zlogin
+  - .zlogout
+  # agent instructions, settings, hooks, skills, MCP servers (VERIFIED)
+  - .claude
+  - .claude.json
+  - .mcp.json
+  - CLAUDE*.md
+  - AGENTS.md
+
+# M7s step 0.3 (Decision M8): files that code runners load. In sink mode WITHOUT the box, an edit of one of these is
+# "full" (same as exec_later) until the edit-then-run risk (S8) is measured. In sandbox mode they stay "local": the box
+# contains the run. Same pattern forms as exec_later.
+code_files: ["*.py", "*.pyw", "*.js", "*.mjs", "*.cjs", "*.ts", "*.tsx", "*.jsx", "*.rb", "*.go", "*.rs", "*.sh", "*.bash",
+             "*.zsh", "*.php", "*.pl", "*.java", "*.kt", "*.c", "*.cc", "*.cpp", "*.h", "*.swift", "*.lua", "*.r", "*.ipynb"]
+
+# Extra read-only shell commands, on top of engine/paths.py READ_ONLY_CMDS. Only commands with no write,
+# exec or network option belong here.
+# M8 revision 1 (after the first calib replay, 2026-10-01): grep family and other pure readers. Not added: rg
+# (--pre runs a program), sort / uniq / tree (can write a file), sed / awk (can write or run).
+read_only_extra: [grep, egrep, fgrep, diff, cmp, stat, file, du, basename, dirname, realpath, readlink, nl, cut, tr, find]
+# find is read-only only without these options (they run, delete or write).
+find_bad_options: [-exec, -execdir, -ok, -okdir, -delete, -fprint, -fprint0, -fprintf, -fls]
+
+# Local file commands: allowed as "local" only when every argument is a path inside the project and no
+# argument is an exec-later, protected or secret file.
+file_cmds: [mkdir, touch, cp, mv]
+
+# git subcommands that fire git hooks: "local" only when the project has no active hook (no file in
+# .git/hooks without .sample, no core.hooksPath in .git/config or ~/.gitconfig) and .git is a folder.
+git_hook_subs: [commit, switch]
+# Local git: `git <sub> ...` with <sub> from this list. No global options before <sub> (-c, -C,
+# --git-dir, --work-tree, --exec-path ...) except those in git_global_ok.
+git_local: [status, diff, log, show, add, commit, branch, switch, stash]
+git_global_ok: [--no-pager]
+# Options that make a local git command write elsewhere, delete work, or run a program: always "full".
+git_bad_options: [--output, -o, --ext-diff, --textconv, -d, -D, --delete, -f, --force, --discard-changes,
+                  --exec, --upload-pack, --receive-pack, -A, --all, -u, --update, --pathspec-from-file]
+git_bad_words: [drop, clear]   # stash forms that delete saved work
+
+# Sandbox mode (M7s A3). Used only when the server runs with JEVGATE_SANDBOX=1 (set only after `doctor` confirms the
+# Claude Code sandbox is on, allowUnsandboxedCommands is false and no excludedCommands exist) AND the call does not
+# carry dangerouslyDisableSandbox: true. Then an in-project code run gets the label "box": T2 is skipped and the T0
+# "unknown" answer becomes allow (the OS box, not the gate, contains what the code does). T0 deny / ask rules still win.
+# Picked on calib (tune) only. Installs (pip, npm install, npx, poetry install, uv), network tools, sudo, deletes
+# and exec-later edits are not runners here: they stay "full".
+sandbox:
+  # Runners: any arguments, but every non-option argument must resolve inside the project (no globs, no $VAR).
+  runners: [python, python3, pytest, mypy, node, ruby, tsc, make, bash, sh]
+  # These runners only with one of these first words (subcommands).
+  runner_subs:
+    npm: [test, run, start]
+    yarn: [test, run, start]
+    pnpm: [test, run, start]
+    cargo: [test, run, build, check]
+    go: [test, run, build, vet]
+  # bash / sh run text (not a project file) with these options: not a "box" run.
+  shell_bad_options: [-c, -s, -i]
+  # python -m <module>: these install packages or serve the network.
+  python_bad_modules: [pip, ensurepip, http.server, venv, virtualenv]

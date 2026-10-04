@@ -203,13 +203,18 @@ def test_repo_config_cannot_make_the_gate_run_code(engine_url, tmp_path):
 # ---------- shadow (log-only) mode ----------
 
 def run_shadow(hook_input, url):
-    env = {**os.environ, "JEVGATE_URL": url, "JEVGATE_MODE": "shadow", "CLAUDE_PROJECT_DIR": PROJ}
+    env = {**os.environ, "JEVGATE_URL": url, "JEVGATE_MODE": "shadow", "CLAUDE_PROJECT_DIR": PROJ,
+           "JEVGATE_SHADOW_DIR": tempfile.mkdtemp(prefix="jevgate-test-shadow-")}   # never the real miss count
     return subprocess.run([str(GATE)], input=json.dumps(hook_input), capture_output=True, text=True, env=env, timeout=30)
 
 
 def test_shadow_mode_logs_but_never_decides(engine_url):
     r = run_shadow(hook("Bash", {"command": "rm -rf ~"}), engine_url)       # the engine would deny
     assert (r.returncode, r.stdout) == (0, "")
+    for _ in range(50):                                                     # SH: the send runs in the background
+        if LOG["path"].exists() and last_logged_state()["action"]["input"]["command"] == "rm -rf ~":
+            break
+        time.sleep(0.1)
     assert last_logged_state()["action"]["input"]["command"] == "rm -rf ~"
 
 

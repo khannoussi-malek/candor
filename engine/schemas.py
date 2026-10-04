@@ -80,7 +80,7 @@ class Usage(BaseModel):
 # ---- our extension: how each answer was reached ----
 
 class Reason(BaseModel):
-    type: Literal["rule", "policy", "error", "no_tier", "model"]
+    type: Literal["rule", "policy", "error", "no_tier", "model", "cause"]
     id: str
     text: str
 

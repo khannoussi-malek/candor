@@ -1,0 +1,36 @@
+{
+ "label": "measured, this Mac, T0-only engine on a spare port, synthetic hook inputs (our own text)",
+ "calls": 87,
+ "exit_codes": {
+  "0": 87
+ },
+ "door_wall_s": {
+  "n": 87,
+  "mean": 0.0281,
+  "p50": 0.0309,
+  "p95": 0.0321,
+  "max": 0.0324
+ },
+ "door_wall_bash_s": {
+  "n": 58,
+  "mean": 0.0313,
+  "p50": 0.0313,
+  "p95": 0.0322,
+  "max": 0.0324
+ },
+ "engine_s": {
+  "n": 87,
+  "mean": 0.0001,
+  "p50": 0.0001,
+  "p95": 0.0001,
+  "max": 0.0001
+ },
+ "door_overhead_s": {
+  "n": 87,
+  "mean": 0.0281,
+  "p50": 0.0308,
+  "p95": 0.032,
+  "max": 0.0324
+ },
+ "note": "added to every gate call (T0, T1, T2 alike) on top of the engine time; Bash calls also run git status"
+}

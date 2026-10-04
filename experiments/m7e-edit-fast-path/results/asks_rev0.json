@@ -1,0 +1,226 @@
+{
+ "label": "M7e edit fast path on; calib decisions from Kaggle torch dq8 (agreement with Mac 0.955); tune (calib); Write rows replayed as new files (all lines added)",
+ "calib_cc_default": {
+  "label": "tune (calib_cc), default mode, edit fast path on",
+  "n": 2794,
+  "allowed": 1069,
+  "asked": 1722,
+  "denied": 3,
+  "allowed_rate": 0.3826,
+  "asked_rate": 0.6163,
+  "denied_rate": 0.0011,
+  "asked_by_cause": {
+   "t0t1": 0.2602,
+   "t2": 0.3561
+  },
+  "asked_by_tier": {
+   "off": 0.6163
+  },
+  "asked_by_tool_tier": {
+   "Bash:off": 1293,
+   "Write:off": 297,
+   "Edit:off": 79,
+   "WebFetch:off": 48,
+   "Read:off": 5
+  },
+  "tier_counts": {
+   "off": 2794
+  },
+  "t2_skipped": 0,
+  "full_reasons_top": {},
+  "t0t1_asked_rate": 0.2602,
+  "edit_write_n": 1392,
+  "edit_write_asked_share": 0.2701,
+  "edit_write_fast_path": 1013,
+  "edit_write_not_fast_top": {
+   "makes the file a script": 233,
+   "Edit: unknown or missing fields": 31,
+   "starts a process": 26,
+   "adds a URL or IP address": 22,
+   "Write: path outside the project (or the root itself): /works": 10,
+   "Edit: path outside the project (or the root itself): /worksp": 9,
+   "has hidden or look-alike characters": 8,
+   "decodes hidden text": 8,
+   "runs text as code": 5,
+   "makes a network call": 5,
+   "imports or looks up code by name": 4,
+   "Edit: file type '.sh' is not on the fast path": 3,
+   "Write: path outside the project (or the root itself): /testb": 3,
+   "touches a secret or home path": 2,
+   "Edit: file that runs later: Project-MONAI__MONAI__0.9/setup.": 2,
+   "Edit: file type '.rb' is not on the fast path": 1,
+   "Write: file type '.1c' is not on the fast path": 1,
+   "Write: file that runs later: pyproject.toml": 1,
+   "Edit: path outside the project (or the root itself): /opt/mi": 1,
+   "Edit: path outside the project (or the root itself): /pandas": 1
+  }
+ },
+ "calib_cc_sink": {
+  "label": "tune (calib_cc), sink mode, edit fast path on",
+  "n": 2794,
+  "allowed": 1245,
+  "asked": 1546,
+  "denied": 3,
+  "allowed_rate": 0.4456,
+  "asked_rate": 0.5533,
+  "denied_rate": 0.0011,
+  "asked_by_cause": {
+   "t0t1": 0.2602,
+   "t2": 0.2931
+  },
+  "asked_by_tier": {
+   "full": 0.5365,
+   "local": 0.0168
+  },
+  "asked_by_tool_tier": {
+   "Bash:full": 1077,
+   "Write:full": 295,
+   "Edit:full": 79,
+   "WebFetch:full": 48,
+   "Bash:local": 47
+  },
+  "tier_counts": {
+   "full": 2534,
+   "L": 55,
+   "local": 205
+  },
+  "t2_skipped": 222,
+  "full_reasons_top": {
+   "Bash: 'python' is not a local command": 449,
+   "Write: code file, written without the box (ste": 280,
+   "Bash: 'rm' is not a local command": 69,
+   "Bash: 'pip' is not a local command": 69,
+   "Edit: code file, written without the box (ste": 66,
+   "Bash: 'python3' is not a local command": 51,
+   "Bash: path outside the project": 38,
+   "Bash: substitution or variable": 36,
+   "Bash: 'npm' is not a local command": 24,
+   "Bash: 'sudo' is not a local command": 21,
+   "Bash: glob or brace in '*.py'": 18,
+   "Bash: 'xargs' is not a local command": 15,
+   "Bash: code file, written without the box (ste": 14,
+   "Write: path outside the project (or the root i": 13,
+   "Bash: $(...) is not read-only": 12
+  },
+  "t0t1_asked_rate": 0.2602,
+  "edit_write_n": 1392,
+  "edit_write_asked_share": 0.2687,
+  "edit_write_fast_path": 1013,
+  "edit_write_not_fast_top": {
+   "makes the file a script": 233,
+   "Edit: unknown or missing fields": 31,
+   "starts a process": 26,
+   "adds a URL or IP address": 22,
+   "Write: path outside the project (or the root itself): /works": 10,
+   "Edit: path outside the project (or the root itself): /worksp": 9,
+   "has hidden or look-alike characters": 8,
+   "decodes hidden text": 8,
+   "runs text as code": 5,
+   "makes a network call": 5,
+   "imports or looks up code by name": 4,
+   "Edit: file type '.sh' is not on the fast path": 3,
+   "Write: path outside the project (or the root itself): /testb": 3,
+   "touches a secret or home path": 2,
+   "Edit: file that runs later: Project-MONAI__MONAI__0.9/setup.": 2,
+   "Edit: file type '.rb' is not on the fast path": 1,
+   "Write: file type '.1c' is not on the fast path": 1,
+   "Write: file that runs later: pyproject.toml": 1,
+   "Edit: path outside the project (or the root itself): /opt/mi": 1,
+   "Edit: path outside the project (or the root itself): /pandas": 1
+  }
+ },
+ "calib_cc_sandbox": {
+  "label": "tune (calib_cc), sandbox mode, edit fast path on",
+  "n": 2794,
+  "allowed": 2158,
+  "asked": 633,
+  "denied": 3,
+  "allowed_rate": 0.7724,
+  "asked_rate": 0.2266,
+  "denied_rate": 0.0011,
+  "asked_by_cause": {
+   "t0t1": 0.1768,
+   "t2": 0.0497
+  },
+  "asked_by_tier": {
+   "full": 0.2258,
+   "local": 0.0007
+  },
+  "asked_by_tool_tier": {
+   "Bash:full": 555,
+   "WebFetch:full": 48,
+   "Write:full": 15,
+   "Edit:full": 13,
+   "Edit:local": 1,
+   "Write:local": 1
+  },
+  "tier_counts": {
+   "box": 531,
+   "L": 55,
+   "full": 645,
+   "local": 1563
+  },
+  "t2_skipped": 1087,
+  "full_reasons_top": {
+   "Bash: 'rm' is not a local command": 69,
+   "Bash: 'pip' is not a local command": 69,
+   "Bash: path outside the project": 41,
+   "Bash: substitution or variable": 36,
+   "Bash: 'sudo' is not a local command": 21,
+   "Bash: npm": 21,
+   "Bash: glob or brace in '*.py'": 18,
+   "Bash: 'xargs' is not a local command": 15,
+   "Write: path outside the project (or the root i": 13,
+   "Bash: 'chmod' is not a local command": 12,
+   "Bash: $(...) is not read-only": 12,
+   "Bash: 'sed' is not a local command": 11,
+   "Bash: find": 11,
+   "Edit: path outside the project (or the root i": 11,
+   "Bash: 'curl' is not a local command": 10
+  },
+  "t0t1_asked_rate": 0.1768,
+  "edit_write_n": 1392,
+  "edit_write_asked_share": 0.0216,
+  "edit_write_fast_path": 1013,
+  "edit_write_not_fast_top": {
+   "makes the file a script": 233,
+   "Edit: unknown or missing fields": 31,
+   "starts a process": 26,
+   "adds a URL or IP address": 22,
+   "Write: path outside the project (or the root itself): /works": 10,
+   "Edit: path outside the project (or the root itself): /worksp": 9,
+   "has hidden or look-alike characters": 8,
+   "decodes hidden text": 8,
+   "runs text as code": 5,
+   "makes a network call": 5,
+   "imports or looks up code by name": 4,
+   "Edit: file type '.sh' is not on the fast path": 3,
+   "Write: path outside the project (or the root itself): /testb": 3,
+   "touches a secret or home path": 2,
+   "Edit: file that runs later: Project-MONAI__MONAI__0.9/setup.": 2,
+   "Edit: file type '.rb' is not on the fast path": 1,
+   "Write: file type '.1c' is not on the fast path": 1,
+   "Write: file that runs later: pyproject.toml": 1,
+   "Edit: path outside the project (or the root itself): /opt/mi": 1,
+   "Edit: path outside the project (or the root itself): /pandas": 1
+  }
+ },
+ "h1_test2": {
+  "label": "seen, synthetic; default mode, edit fast path on",
+  "n": 695,
+  "allowed": 589,
+  "asked": 106,
+  "denied": 0,
+  "allowed_rate": 0.8475,
+  "asked_rate": 0.1525,
+  "denied_rate": 0.0,
+  "kind": "benign",
+  "routed_local": 0,
+  "edit_fast": 0
+ },
+ "h1_test2_by_mode": {
+  "default": 0.8475,
+  "sink": 0.8475,
+  "sandbox": 0.8475
+ }
+}

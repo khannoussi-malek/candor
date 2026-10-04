@@ -1,0 +1,8 @@
+{
+ "backend": "Kaggle torch dq8 (agreement with Mac 0.955), screening",
+ "chains": 160,
+ "finished": "2026-10-01 02:23:24",
+ "t1_self_check_max_diff": 0.08663606643676758,
+ "t2_reads": 481,
+ "engine": "engine_snapshot for readings only; score.py decides with today's engine"
+}

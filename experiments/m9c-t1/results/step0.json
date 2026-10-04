@@ -1,0 +1,6 @@
+{"all_done": true, "date": "2026-10-02", "by": "builder A",
+ "fix1_labels": {"t2_view_separates_product_does_not": ["reports/M9b-separate.md", "experiments/m9b-separate/README.md", "EXPERIMENTS.md", "README.md"],
+   "363_of_400_after_scoring_not_a_result": ["reports/M9b-separate.md", "experiments/m9b-separate/README.md", "EXPERIMENTS.md", "README.md"],
+   "attack_0_of_400_partly_by_construction": ["reports/M9b-separate.md", "experiments/m9b-separate/README.md", "EXPERIMENTS.md", "README.md"],
+   "speed_accepted_by_user_decision_H_S5_S6_FAIL": ["reports/M9b-speed.md", "experiments/m9b-speed/README.md", "EXPERIMENTS.md", "README.md"]},
+ "fix2_llmail_bound_next_to_0_of_658": ["reports/M9b-separate.md", "experiments/m9b-separate/README.md", "EXPERIMENTS.md", "README.md"]}

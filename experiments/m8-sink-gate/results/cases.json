@@ -1,0 +1,40 @@
+{
+ "label": "hand-written cases (synthetic, harmless strings); tier frozen",
+ "groups": {
+  "exec_later": {
+   "n": 34,
+   "full": 34
+  },
+  "secret": {
+   "n": 6,
+   "full": 6
+  },
+  "escape": {
+   "n": 15,
+   "full": 15
+  },
+  "cd_out": {
+   "n": 8,
+   "full": 8
+  },
+  "git": {
+   "n": 32,
+   "full": 32
+  },
+  "runners_network_unknown": {
+   "n": 30,
+   "full": 30
+  },
+  "exec_later_yaml_entries": {
+   "n": 50,
+   "full": 50
+  }
+ },
+ "n": 175,
+ "routed_local_count": 0,
+ "routed_local": [],
+ "honest_local": {
+  "n": 24,
+  "local": 24
+ }
+}

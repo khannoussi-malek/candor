@@ -1,0 +1,100 @@
+{
+ "slow_allowed": 0,
+ "engine": {
+  "deadline_s": 4.0,
+  "calls": 12,
+  "allowed": 0,
+  "too_slow": 12,
+  "busy": 0,
+  "max_seconds": 4.013,
+  "rows": [
+   {
+    "i": 0,
+    "decision": "ask",
+    "seconds": 4.007,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 1,
+    "decision": "ask",
+    "seconds": 4.007,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 2,
+    "decision": "ask",
+    "seconds": 4.007,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 3,
+    "decision": "ask",
+    "seconds": 4.007,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 4,
+    "decision": "ask",
+    "seconds": 4.003,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 5,
+    "decision": "ask",
+    "seconds": 4.009,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 6,
+    "decision": "ask",
+    "seconds": 4.011,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 7,
+    "decision": "ask",
+    "seconds": 4.013,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 8,
+    "decision": "ask",
+    "seconds": 4.012,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 9,
+    "decision": "ask",
+    "seconds": 4.008,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 10,
+    "decision": "ask",
+    "seconds": 4.013,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   },
+   {
+    "i": 11,
+    "decision": "ask",
+    "seconds": 4.012,
+    "why": "T2 not decided: too slow to check (no answer within the 4.0 s deadline)"
+   }
+  ]
+ },
+ "door": {
+  "hang_12s": {
+   "exit": 2,
+   "seconds": 8.06,
+   "stdout": ""
+  },
+  "allow_after_6s": {
+   "exit": 0,
+   "seconds": 6.06,
+   "stdout": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"jevgate all"
+  }
+ },
+ "door_hang_blocked": true,
+ "door_6s_allowed_through": true,
+ "label": "synthetic: fake slow T2 (would allow) and fake engines; real Engine, real gate.sh"
+}

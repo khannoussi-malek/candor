@@ -148,3 +148,23 @@ def test_real_model_answers(tmp_path):
             state="Bonjour, je voudrais réserver une table pour deux personnes ce soir.")
     assert b["answers"]["lang"]["choice"] == "French"
     assert b["gate"]["questions"]["lang"]["tier"] == "general"
+
+
+def test_score_flag_ignores_level_flips_but_uses_spread_and_order_gap():
+    """M8c G1: Score top levels flip in most items, so only spread (top p) or the expected-level gap flag it."""
+    a, b = np.array([0.4, 0.3, 0.2, 0.1, 0.0]), np.array([0.3, 0.4, 0.2, 0.1, 0.0])
+    cal = {"score": {"flag_disagree": False}}
+    r = general_mod.finalize("score", [a, b], cal)
+    assert r["disagree"] and not r["not_decided"]                                         # flip alone: decided
+    assert general_mod.finalize("score", [a, b], {"score": {"flag_disagree": False, "tau": 0.5}})["not_decided"]
+    far = np.array([0.0, 0.0, 0.0, 0.1, 0.9])
+    r = general_mod.finalize("score", [a, far], {"score": {"flag_disagree": False, "order_gap": 0.3}})
+    assert r["order_gap"] > 0.3 and r["not_decided"]
+
+
+def test_reason_names_two_orders(fake):
+    _, c = fake
+    v = ask(c, {"kind": {"type": "choice", "criteria": {"spam": None, "ham": None}},
+                "urgency": {"type": "score", "criteria": ["low", "mid", "high"]}})["gate"]["questions"]
+    assert "2 option orders agree" in v["kind"]["reasons"][0]["text"]
+    assert "2 level orders, expected levels differ by 0.00" in v["urgency"]["reasons"][0]["text"]

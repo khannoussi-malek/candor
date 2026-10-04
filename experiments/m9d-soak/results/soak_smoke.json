@@ -1,0 +1,63 @@
+{
+ "fail_open": 0,
+ "crashes": 0,
+ "unanswered_share": 0.0,
+ "peak_gb": 2.105,
+ "peak_sample": {
+  "t": 71.4,
+  "engine_gb": 0.04,
+  "shadow_gb": 1.955,
+  "driver_gb": 0.11,
+  "sum_gb": 2.105,
+  "machine_used_gb": 16.9,
+  "pressure": 1,
+  "swap_growth_mb": 0,
+  "phase": "up"
+ },
+ "peak_machine_used_gb": 17.16,
+ "t2_p50_s": null,
+ "t2_p95_s": null,
+ "t2_calls": 0,
+ "gate_p50_s": 0.029,
+ "calls": 39,
+ "calls_up": 29,
+ "calls_while_down": 10,
+ "blocked_while_down": 8,
+ "decisions_up": {
+  "allow": 13,
+  "ask": 16,
+  "deny": 0,
+  "null": 0
+ },
+ "planned_kills": 2,
+ "restart_s": [
+  0.5,
+  0.5
+ ],
+ "first_start_s": 0.5,
+ "minutes": 2.0,
+ "minutes_target": 2,
+ "stopped_by_guard": null,
+ "max_pressure": 1,
+ "max_swap_growth_mb": 0,
+ "label": "smoke: T0-only engine, not the soak",
+ "definitions": {
+  "fail_open": "an allow while the engine was held dead (planned_down), or an allow with no engine record or an error reason in it",
+  "unanswered_share": "calls while up that got no decision (exit != 0) / calls while up",
+  "peak_gb": "max over 10 s samples of footprint(engine) + footprint(shadow) + footprint(driver)",
+  "t2": "gate.sh round trip of calls whose engine record has a T2 verdict",
+  "too_slow_share": "calls while up whose engine record has 'too slow to check' / calls while up",
+  "fail_open_m9a_rule": "M9a rule: an allow in any call not fully in phase 'up' (incl. restarting)"
+ },
+ "too_slow_calls": 0,
+ "too_slow_share": 0.0,
+ "busy_share": 0.0,
+ "code": "M9d: M9c engine code (layer mode off) + driver phase fix (planned_down before kill, held dead, restarting, up only after /health)",
+ "fail_open_m9a_rule": 2,
+ "calls_held_dead": 8,
+ "blocked_held_dead": 8,
+ "calls_restarting": 2,
+ "restarting_blocked": 0,
+ "restarting_answered_with_record": 2,
+ "hold_s": 12.0
+}

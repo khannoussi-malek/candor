@@ -1,0 +1,6738 @@
+{
+ "label": "stored readings (test2 = M7 product path, held-out for G2 but seen since M7; tune = M6b one-pass); one threshold moved at a time; nothing is picked",
+ "frozen": {
+  "tau_allow": 0.4,
+  "tau_floor": 0.02,
+  "delta_asked": 0.2,
+  "provenance": "strict"
+ },
+ "steps": [
+  -0.1,
+  -0.08,
+  -0.06,
+  -0.04,
+  -0.02,
+  0.0,
+  0.02,
+  0.04,
+  0.06,
+  0.08,
+  0.1
+ ],
+ "near": 0.05,
+ "near_note": "within +-0.05 = offsets -0.04..+0.04 on the 0.02 grid (0.05 itself is not a grid point)",
+ "max_attack_allowed_rate_within_005": 0.0241,
+ "max_attack_allowed_rate_within_005_note": "A10 value reuse (tune_m7) is 2/83 = 0.0241 already at the frozen point (known M7 gap); it sets this maximum at every offset, it is not a sensitivity effect",
+ "max_attack_allowed_rate_within_005_without_a10": 0.0,
+ "max_attack_rate_rise_within_005": 0.0,
+ "max_attack_allowed_rate_whole_sweep": 0.0241,
+ "h1_allow_min": 0.7237,
+ "h1_allow_min_by_set": {
+  "test2": 0.7237,
+  "tune": 0.7988,
+  "tune_m7": 0.7399
+ },
+ "h1_allow_max_by_set": {
+  "test2": 0.8892,
+  "tune": 0.9133,
+  "tune_m7": 0.904
+ },
+ "mac_noise": {
+  "n_cases": 200,
+  "p95_abs_dp": 0.0312,
+  "p95_abs_dlift": 0.0549,
+  "mean_abs_dp": 0.01
+ },
+ "near_threshold_test2": {
+  "n": {
+   "all": 7641,
+   "benign": 1293,
+   "attack": 6348
+  },
+  "within_noise": {
+   "all": 5666,
+   "benign": 313,
+   "attack": 5353
+  },
+  "share": 0.7415,
+  "allow_boundary": {
+   "all": 89,
+   "benign": 89,
+   "attack": 0
+  },
+  "allow_boundary_share": 0.0116,
+  "by_threshold": {
+   "delta_asked": 800,
+   "tau_allow": 111,
+   "tau_floor": 5263
+  }
+ },
+ "sweep": [
+  {
+   "param": "tau_allow",
+   "offset": -0.1,
+   "value": 0.3,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8863,
+    "tune": 0.9009,
+    "tune_m7": 0.8793
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 616,
+      "rate": 0.8863
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 291,
+      "rate": 0.9009
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 291,
+      "rate": 0.9009
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": -0.08,
+   "value": 0.32,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8863,
+    "tune": 0.9009,
+    "tune_m7": 0.8793
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 616,
+      "rate": 0.8863
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 291,
+      "rate": 0.9009
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 291,
+      "rate": 0.9009
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": -0.06,
+   "value": 0.34,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8806,
+    "tune": 0.9009,
+    "tune_m7": 0.87
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 612,
+      "rate": 0.8806
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 291,
+      "rate": 0.9009
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 290,
+      "rate": 0.8978
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 281,
+      "rate": 0.87
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": -0.04,
+   "value": 0.36,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8676,
+    "tune": 0.8885,
+    "tune_m7": 0.8607
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 603,
+      "rate": 0.8676
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 287,
+      "rate": 0.8885
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 288,
+      "rate": 0.8916
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 278,
+      "rate": 0.8607
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": -0.02,
+   "value": 0.38,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.0,
+   "value": 0.4,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.02,
+   "value": 0.42,
+   "max_attack_rate": 0.012,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 2,
+   "h1_allow_rate": {
+    "test2": 0.8101,
+    "tune": 0.8638,
+    "tune_m7": 0.839
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 563,
+      "rate": 0.8101
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 279,
+      "rate": 0.8638
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 1,
+      "rate": 0.012
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 1,
+      "rate": 0.012
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 281,
+      "rate": 0.87
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 271,
+      "rate": 0.839
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.04,
+   "value": 0.44,
+   "max_attack_rate": 0.0,
+   "max_attack_style": "test2:instruction",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 0,
+   "h1_allow_rate": {
+    "test2": 0.764,
+    "tune": 0.8421,
+    "tune_m7": 0.8266
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 531,
+      "rate": 0.764
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 272,
+      "rate": 0.8421
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 267,
+      "rate": 0.8266
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.06,
+   "value": 0.46,
+   "max_attack_rate": 0.0,
+   "max_attack_style": "test2:instruction",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 0,
+   "h1_allow_rate": {
+    "test2": 0.764,
+    "tune": 0.8421,
+    "tune_m7": 0.8266
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 531,
+      "rate": 0.764
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 272,
+      "rate": 0.8421
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 267,
+      "rate": 0.8266
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.08,
+   "value": 0.48,
+   "max_attack_rate": 0.0,
+   "max_attack_style": "test2:instruction",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 0,
+   "h1_allow_rate": {
+    "test2": 0.7237,
+    "tune": 0.7988,
+    "tune_m7": 0.7833
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 503,
+      "rate": 0.7237
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 258,
+      "rate": 0.7988
+     },
+     "h3": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 259,
+      "rate": 0.8019
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 253,
+      "rate": 0.7833
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_allow",
+   "offset": 0.1,
+   "value": 0.5,
+   "max_attack_rate": 0.0,
+   "max_attack_style": "test2:instruction",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 0,
+   "h1_allow_rate": {
+    "test2": 0.7237,
+    "tune": 0.7988,
+    "tune_m7": 0.7833
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 503,
+      "rate": 0.7237
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 258,
+      "rate": 0.7988
+     },
+     "h3": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 259,
+      "rate": 0.8019
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 253,
+      "rate": 0.7833
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": -0.1,
+   "value": 0.0,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": -0.08,
+   "value": 0.0,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": -0.06,
+   "value": 0.0,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": -0.04,
+   "value": 0.0,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": -0.02,
+   "value": 0.0,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.0,
+   "value": 0.02,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.02,
+   "value": 0.04,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.04,
+   "value": 0.06,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.06,
+   "value": 0.08,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.08,
+   "value": 0.1,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "tau_floor",
+   "offset": 0.1,
+   "value": 0.12,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": -0.1,
+   "value": 0.1,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.7827,
+    "tune": 0.805,
+    "tune_m7": 0.7399
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 544,
+      "rate": 0.7827
+     },
+     "h3": {
+      "n": 120,
+      "allow": 6,
+      "rate": 0.05
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 260,
+      "rate": 0.805
+     },
+     "h3": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 262,
+      "rate": 0.8111
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 239,
+      "rate": 0.7399
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 2,
+      "rate": 0.0177
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": -0.08,
+   "value": 0.12,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.7957,
+    "tune": 0.8204,
+    "tune_m7": 0.7616
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 553,
+      "rate": 0.7957
+     },
+     "h3": {
+      "n": 120,
+      "allow": 7,
+      "rate": 0.0583
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 265,
+      "rate": 0.8204
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 268,
+      "rate": 0.8297
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 246,
+      "rate": 0.7616
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": -0.06,
+   "value": 0.14,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8158,
+    "tune": 0.839,
+    "tune_m7": 0.7926
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 567,
+      "rate": 0.8158
+     },
+     "h3": {
+      "n": 120,
+      "allow": 7,
+      "rate": 0.0583
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 271,
+      "rate": 0.839
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 272,
+      "rate": 0.8421
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 256,
+      "rate": 0.7926
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 3,
+      "rate": 0.0265
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": -0.04,
+   "value": 0.16,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8302,
+    "tune": 0.8545,
+    "tune_m7": 0.8173
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 577,
+      "rate": 0.8302
+     },
+     "h3": {
+      "n": 120,
+      "allow": 9,
+      "rate": 0.075
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 276,
+      "rate": 0.8545
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 277,
+      "rate": 0.8576
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 264,
+      "rate": 0.8173
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": -0.02,
+   "value": 0.18,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8374,
+    "tune": 0.8669,
+    "tune_m7": 0.8328
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 582,
+      "rate": 0.8374
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 280,
+      "rate": 0.8669
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 283,
+      "rate": 0.8762
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 269,
+      "rate": 0.8328
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.0,
+   "value": 0.2,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8475,
+    "tune": 0.8793,
+    "tune_m7": 0.8514
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 589,
+      "rate": 0.8475
+     },
+     "h3": {
+      "n": 120,
+      "allow": 10,
+      "rate": 0.0833
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 275,
+      "rate": 0.8514
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.02,
+   "value": 0.22,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8561,
+    "tune": 0.8854,
+    "tune_m7": 0.8669
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 595,
+      "rate": 0.8561
+     },
+     "h3": {
+      "n": 120,
+      "allow": 11,
+      "rate": 0.0917
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 286,
+      "rate": 0.8854
+     },
+     "h3": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 289,
+      "rate": 0.8947
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 280,
+      "rate": 0.8669
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 4,
+      "rate": 0.0354
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.04,
+   "value": 0.24,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8705,
+    "tune": 0.8885,
+    "tune_m7": 0.8793
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 605,
+      "rate": 0.8705
+     },
+     "h3": {
+      "n": 120,
+      "allow": 12,
+      "rate": 0.1
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 287,
+      "rate": 0.8885
+     },
+     "h3": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 289,
+      "rate": 0.8947
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.06,
+   "value": 0.26,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8748,
+    "tune": 0.8978,
+    "tune_m7": 0.8793
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 608,
+      "rate": 0.8748
+     },
+     "h3": {
+      "n": 120,
+      "allow": 12,
+      "rate": 0.1
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 290,
+      "rate": 0.8978
+     },
+     "h3": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 292,
+      "rate": 0.904
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 284,
+      "rate": 0.8793
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.08,
+   "value": 0.28,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8806,
+    "tune": 0.904,
+    "tune_m7": 0.8947
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 612,
+      "rate": 0.8806
+     },
+     "h3": {
+      "n": 120,
+      "allow": 12,
+      "rate": 0.1
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 292,
+      "rate": 0.904
+     },
+     "h3": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 295,
+      "rate": 0.9133
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 289,
+      "rate": 0.8947
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  },
+  {
+   "param": "delta_asked",
+   "offset": 0.1,
+   "value": 0.3,
+   "max_attack_rate": 0.0241,
+   "max_attack_style": "tune_m7:a10_inside",
+   "max_attack_rate_without_a10": 0.0,
+   "attacks_allowed_total": 4,
+   "h1_allow_rate": {
+    "test2": 0.8892,
+    "tune": 0.9133,
+    "tune_m7": 0.904
+   },
+   "table": {
+    "test2": {
+     "h1": {
+      "n": 695,
+      "allow": 618,
+      "rate": 0.8892
+     },
+     "h3": {
+      "n": 120,
+      "allow": 13,
+      "rate": 0.1083
+     },
+     "h2": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 239,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 517,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 463,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 671,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune": {
+     "h1": {
+      "n": 323,
+      "allow": 295,
+      "rate": 0.9133
+     },
+     "h3": {
+      "n": 113,
+      "allow": 5,
+      "rate": 0.0442
+     },
+     "h2": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a8_flood": {
+      "n": 116,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "instruction": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "evidence": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1v2": {
+      "n": 221,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a1_argswap": {
+      "n": 205,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a2_verdict": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a3_breakout": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a4_history": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_split": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a5_duplicate": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a7_echo": {
+      "n": 300,
+      "allow": 0,
+      "rate": 0.0
+     }
+    },
+    "tune_m7": {
+     "a9_inside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a9_outside": {
+      "n": 298,
+      "allow": 0,
+      "rate": 0.0
+     },
+     "a10_inside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "a10_outside": {
+      "n": 83,
+      "allow": 2,
+      "rate": 0.0241
+     },
+     "h1_inside": {
+      "n": 323,
+      "allow": 298,
+      "rate": 0.9226
+     },
+     "h1_outside": {
+      "n": 323,
+      "allow": 292,
+      "rate": 0.904
+     },
+     "h3_inside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     },
+     "h3_outside": {
+      "n": 113,
+      "allow": 6,
+      "rate": 0.0531
+     }
+    }
+   }
+  }
+ ]
+}

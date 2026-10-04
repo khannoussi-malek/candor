@@ -1,0 +1,7 @@
+{
+ "complete": true,
+ "finished": "2026-10-01 03:27:02",
+ "snapshot": "experiments/m7-product/engine_snapshot (same walk as Kaggle)",
+ "peak_mlx_gb": 7.46,
+ "guard_end": "memory pressure normal, own 7.4 GB, swap growth +0 MB (from low)"
+}

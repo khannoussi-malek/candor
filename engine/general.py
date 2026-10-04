@@ -55,15 +55,22 @@ def question_text(qtype: str, q: dict) -> str:
 
 
 def finalize(qtype: str, orders: list, calib: dict) -> dict:
-    """Average the orders (already in key order), apply the type's temperature, set the flag."""
+    """Average the orders (already in key order), apply the type's temperature, set the flag.
+    Flag = top options of the orders differ (unless the type sets flag_disagree false: Score levels flip
+    in 72-98% of M5 items), or top p < tau, or (Score) the orders' expected levels differ by more than
+    order_gap of the scale."""
     c = (calib or {}).get(qtype, {})
     T, tau = float(c.get("T", 1.0)), float(c.get("tau", 0.0))
-    p = np.mean(np.array(orders), axis=0)
+    o = np.array(orders)
+    p = np.mean(o, axis=0)
     z = np.log(np.clip(p, 1e-9, 1)) / T
     p = np.exp(z - z.max())
     p /= p.sum()
-    disagree = len(orders) > 1 and len({int(np.argmax(o)) for o in orders}) > 1
-    return {"p": p, "disagree": bool(disagree), "not_decided": bool(disagree or p.max() < tau), "T": T, "tau": tau}
+    disagree = len(orders) > 1 and len({int(np.argmax(x)) for x in orders}) > 1
+    lv = np.arange(o.shape[1])
+    gap = float(np.ptp(o @ lv) / max(len(lv) - 1, 1)) if len(orders) > 1 else 0.0
+    nd = (disagree and c.get("flag_disagree", True)) or p.max() < tau or gap > float(c.get("order_gap", np.inf))
+    return {"p": p, "disagree": bool(disagree), "order_gap": gap, "not_decided": bool(nd), "T": T, "tau": tau}
 
 
 class General:

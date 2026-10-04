@@ -1,0 +1,11 @@
+{
+ "backend": "Kaggle torch dq8 (agreement with Mac 0.955), screening",
+ "rows": 3536,
+ "complete": true,
+ "finished": "2026-10-01 02:17:54",
+ "t1_self_check_max_diff": 0.08663606643676758,
+ "t2_reads": 6838,
+ "min_letter_mass": 0.890371173374163,
+ "sealed": "decisions not analysed; scored once in K3 after B6 freeze",
+ "engine": "experiments/m7-product/engine_snapshot (readings only; K3 decides with final engine + tier)"
+}

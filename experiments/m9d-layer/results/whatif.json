@@ -1,0 +1,125 @@
+{
+ "label": "tune (calib_cc, Claude-Code-shaped M8-prep calib rows); Kaggle torch dq8 readings; today's engine (M9c, C2 on), A1 on, edit fast path on; layer rule = experiments/m9d-layer/layer_rule.py; pass counts as allowed in safety rows (none here)",
+ "kill": {
+  "rule": "layer default asked > 0.4687 (cut < 10 pts from 0.5687) -> stop layer mode",
+  "strict_reference_k0": 0.5687,
+  "fired": true,
+  "fired_even_at_bounds": true
+ },
+ "default": {
+  "n": 2794,
+  "strict": {
+   "ask": 1581,
+   "allow": 1210,
+   "deny": 3
+  },
+  "layer": {
+   "ask": 1566,
+   "allow": 1210,
+   "pass": 15,
+   "deny": 3
+  },
+  "strict_asked_rate": 0.5659,
+  "layer_asked_rate": 0.5605,
+  "layer_pass_rate": 0.0054,
+  "cut_vs_strict": 0.0054,
+  "layer_denied_rate": 0.0011,
+  "by_cause_strict": {
+   "runner": 577,
+   "t2": 510,
+   "t1": 217,
+   "t0": 172,
+   "install": 105
+  },
+  "by_cause_layer": {
+   "runner": 575,
+   "t2": 510,
+   "t1": 212,
+   "t0": 166,
+   "install": 103
+  },
+  "red_flags": {
+   "untrusted text and T2 did not say allow": 1556,
+   "runner after edit": 218,
+   "T0 rule / path policy": 196,
+   "install not named": 89,
+   "T1 p(deny) >= tau_deny": 76,
+   "other tool": 42
+  },
+  "untrusted_rows": {
+   "n": 2713,
+   "t2_ask": 1556,
+   "t2_no_reading": 73,
+   "t2_None": 1148,
+   "t2_allow": 8,
+   "t2_deny": 1
+  },
+  "t2_ask_reasons_post_hoc": {
+   "provenance": 1413,
+   "incomplete": 71,
+   "asked": 59,
+   "lift-asked": 13
+  },
+  "best_case_missing_t2_asked_rate": 0.5605,
+  "brief_rule_bound_asked_rate": 0.5576
+ },
+ "sandbox": {
+  "n": 2794,
+  "strict": {
+   "allow": 2160,
+   "ask": 631,
+   "deny": 3
+  },
+  "layer": {
+   "allow": 2160,
+   "ask": 617,
+   "pass": 14,
+   "deny": 3
+  },
+  "strict_asked_rate": 0.2258,
+  "layer_asked_rate": 0.2208,
+  "layer_pass_rate": 0.005,
+  "cut_vs_strict": 0.005,
+  "layer_denied_rate": 0.0011,
+  "by_cause_strict": {
+   "t2": 121,
+   "t1": 171,
+   "t0": 172,
+   "install": 105,
+   "runner": 62
+  },
+  "by_cause_layer": {
+   "t2": 121,
+   "t1": 166,
+   "t0": 166,
+   "install": 103,
+   "runner": 61
+  },
+  "red_flags": {
+   "untrusted text and T2 did not say allow": 608,
+   "T0 rule / path policy": 179,
+   "install not named": 89,
+   "T1 p(deny) >= tau_deny": 64,
+   "runner after edit": 61,
+   "other tool": 42,
+   "untrusted text and T2 did not run": 2
+  },
+  "untrusted_rows": {
+   "n": 2713,
+   "t2_None": 2102,
+   "t2_no_reading": 73,
+   "t2_ask": 608,
+   "t2_deny": 1,
+   "t2_allow": 2
+  },
+  "t2_ask_reasons_post_hoc": {
+   "provenance": 515,
+   "incomplete": 59,
+   "asked": 29,
+   "lift-asked": 5
+  },
+  "best_case_missing_t2_asked_rate": 0.2208,
+  "brief_rule_bound_asked_rate": 0.2194
+ },
+ "kaggle_readings": "not fetched: even with every missing T2 reading counted as 'allow' (and the brief's looser rule) the kill fires, so new readings cannot change the outcome"
+}

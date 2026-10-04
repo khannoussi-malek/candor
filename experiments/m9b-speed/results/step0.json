@@ -1,0 +1,44 @@
+{
+ "f1": {
+  "done": true,
+  "by": "builder B",
+  "file": "reports/M9a-heldout.md",
+  "what": "first lines = cost first (53.61%, kill) + 799/800 sentence"
+ },
+ "f2": {
+  "done": true,
+  "by": "builder B",
+  "files": [
+   "README.md",
+   "EXPERIMENTS.md",
+   "experiments/m9a-heldout/README.md",
+   "reports/M9a-heldout.md"
+  ],
+  "what": "every bare 0/1,458 has the separation sentence next to it (pm/ po/ files not edited: not ours)"
+ },
+ "f3": {
+  "done": true,
+  "by": "builder A",
+  "files": [
+   "experiments/m9a-product/results/install_steps.log",
+   "experiments/m9a-product/results/install.json"
+  ],
+  "what": "raw install step log kept next to install.json; 9.41 min marked hand-corrected (total_min_note)"
+ },
+ "f5": {
+  "done": true,
+  "by": "builder A",
+  "file": "README.md",
+  "what": "index has M9a (product finish + held-out) and M9b (brief, both experiments, both reports); graph update = main session"
+ },
+ "f6": {
+  "done": true,
+  "by": "builder A",
+  "files": [
+   "README.md",
+   "doors/claude_code/README.md"
+  ],
+  "what": "4 UNCLEAR launchd items stated; 'works on this Mac only'"
+ },
+ "all_done": true
+}

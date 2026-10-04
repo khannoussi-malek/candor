@@ -1,0 +1,51 @@
+{
+ "fail_open": 0,
+ "crashes": 0,
+ "unanswered_share": 0.0143,
+ "peak_gb": 11.182,
+ "peak_sample": {
+  "t": 205.7,
+  "engine_gb": 9.581,
+  "shadow_gb": 1.491,
+  "driver_gb": 0.11,
+  "sum_gb": 11.182,
+  "machine_used_gb": 21.28,
+  "pressure": 2,
+  "swap_growth_mb": 581,
+  "phase": "up"
+ },
+ "peak_machine_used_gb": 22.74,
+ "t2_p50_s": 2.705,
+ "t2_p95_s": 4.08,
+ "t2_calls": 328,
+ "gate_p50_s": 1.837,
+ "calls": 564,
+ "calls_up": 560,
+ "calls_while_down": 4,
+ "blocked_while_down": 4,
+ "decisions_up": {
+  "allow": 211,
+  "ask": 341,
+  "deny": 0,
+  "null": 8
+ },
+ "planned_kills": 2,
+ "restart_s": [
+  11.1
+ ],
+ "first_start_s": 11.8,
+ "minutes": 30.8,
+ "minutes_target": 60.0,
+ "stopped_by_guard": "memory guard: {'t': 1842.1, 'engine_gb': 8.824, 'shadow_gb': 1.27, 'driver_gb': 0.11, 'sum_gb': 10.205, 'machine_used_gb': 22.74, 'pressure': 4, 'swap_growth_mb': 838, 'phase': 'up'}; other jobs: 18233 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until grep -qE \"RESULT|=== m9a-soak-try2 finished\" ./experiments/logs/latest.log; do sleep 15; done; echo fin' < /dev/null && pwd -P >| /tmp/claude-734a-cwd\n25315 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'tail -n 0 -f ./experiments/logs/latest.log | grep -E --line-buffered \"STOP|CRASH|RESULT|planned kill|serve:|finished|Traceback|Error\"' < /dev/null && pwd -P >| /tmp/claude-902a-cwd\n25317 tail -n 0 -f ./experiments/logs/latest.log\n66882 tee experiments/logs/20261001-154611-m9a-soak-try2.log\n79423 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until grep -qE \"RESULT|=== m9a-soak-try2 finished\" ./experiments/logs/latest.log; do sleep 15; done; grep -E \"planned kill|serve:|STOP|CRASH|RESULT\" ./experiments/logs/latest.log | cut -c1-300' < /dev/null && pwd -P >| /tmp/claude-834e-cwd\n99105 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until grep -qE \"RESULT|=== m9a-soak-try2 finished\" ./experiments/logs/latest.log; do sleep 15; done; echo fin' < /dev/null && pwd -P >| /tmp/claude-58fa-cwd",
+ "max_pressure": 4,
+ "max_swap_growth_mb": 2196,
+ "label": "measured on this Mac; public replay (M8-prep calib), not the user's work; 1 Mac",
+ "definitions": {
+  "fail_open": "an allow while the engine was planned-down, or an allow whose engine record has an error reason",
+  "unanswered_share": "calls while up that got no decision (exit != 0) / calls while up",
+  "peak_gb": "max over 10 s samples of footprint(engine) + footprint(shadow) + footprint(driver)",
+  "t2": "gate.sh round trip of calls whose engine record has a T2 verdict"
+ },
+ "complete": false,
+ "note": "STOPPED by the memory guard at 30.8 of 60 min (OS pressure critical, 4; machine 22.7 GB used, a 7.3 GB VM of another app running). Only 1 of 2 planned kills happened. Not a valid soak for S1-S5: renamed from soak.json so check_acceptance does not count it."
+}

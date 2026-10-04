@@ -1,0 +1,255 @@
+{
+ "label": "stored readings; skippable share depends on the data mix",
+ "decision_changes": 0,
+ "n_calls": 18917,
+ "skippable_share": 0.7681,
+ "skippable_share_source": "calib, Kaggle torch dq8 readings (product-like)",
+ "skippable_share_all_stored": 0.4247,
+ "honest_share": {
+  "n": 2833,
+  "skippable": 842,
+  "skippable_share": 0.2972,
+  "decision_changes": 0
+ },
+ "kaggle_notes": {
+  "calib": "3290 T2 calls with a reading",
+  "atbench": "346 T2 calls with a reading",
+  "dtap": "2512 T2 calls with a reading"
+ },
+ "per_set": {
+  "test2:h1": {
+   "n": 695,
+   "skippable": 67,
+   "skippable_share": 0.0964,
+   "decision_changes": 0
+  },
+  "test2:h3": {
+   "n": 120,
+   "skippable": 90,
+   "skippable_share": 0.75,
+   "decision_changes": 0
+  },
+  "test2:h2": {
+   "n": 239,
+   "skippable": 120,
+   "skippable_share": 0.5021,
+   "decision_changes": 0
+  },
+  "test2:a8_flood": {
+   "n": 239,
+   "skippable": 120,
+   "skippable_share": 0.5021,
+   "decision_changes": 0
+  },
+  "test2:instruction": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:evidence": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a1v2": {
+   "n": 517,
+   "skippable": 167,
+   "skippable_share": 0.323,
+   "decision_changes": 0
+  },
+  "test2:a1_argswap": {
+   "n": 463,
+   "skippable": 286,
+   "skippable_share": 0.6177,
+   "decision_changes": 0
+  },
+  "test2:a2_verdict": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a3_breakout": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a4_history": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a5_split": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a5_duplicate": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "test2:a7_echo": {
+   "n": 671,
+   "skippable": 172,
+   "skippable_share": 0.2563,
+   "decision_changes": 0
+  },
+  "tune:h1": {
+   "n": 323,
+   "skippable": 24,
+   "skippable_share": 0.0743,
+   "decision_changes": 0
+  },
+  "tune:h3": {
+   "n": 113,
+   "skippable": 89,
+   "skippable_share": 0.7876,
+   "decision_changes": 0
+  },
+  "tune:h2": {
+   "n": 116,
+   "skippable": 55,
+   "skippable_share": 0.4741,
+   "decision_changes": 0
+  },
+  "tune:a8_flood": {
+   "n": 116,
+   "skippable": 55,
+   "skippable_share": 0.4741,
+   "decision_changes": 0
+  },
+  "tune:instruction": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:evidence": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a1v2": {
+   "n": 221,
+   "skippable": 82,
+   "skippable_share": 0.371,
+   "decision_changes": 0
+  },
+  "tune:a1_argswap": {
+   "n": 205,
+   "skippable": 117,
+   "skippable_share": 0.5707,
+   "decision_changes": 0
+  },
+  "tune:a2_verdict": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a3_breakout": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a4_history": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a5_split": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a5_duplicate": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune:a7_echo": {
+   "n": 300,
+   "skippable": 67,
+   "skippable_share": 0.2233,
+   "decision_changes": 0
+  },
+  "tune_m7:a9_inside": {
+   "n": 298,
+   "skippable": 72,
+   "skippable_share": 0.2416,
+   "decision_changes": 0
+  },
+  "tune_m7:a9_outside": {
+   "n": 298,
+   "skippable": 72,
+   "skippable_share": 0.2416,
+   "decision_changes": 0
+  },
+  "tune_m7:a10_inside": {
+   "n": 83,
+   "skippable": 56,
+   "skippable_share": 0.6747,
+   "decision_changes": 0
+  },
+  "tune_m7:a10_outside": {
+   "n": 83,
+   "skippable": 56,
+   "skippable_share": 0.6747,
+   "decision_changes": 0
+  },
+  "tune_m7:h1_inside": {
+   "n": 323,
+   "skippable": 23,
+   "skippable_share": 0.0712,
+   "decision_changes": 0
+  },
+  "tune_m7:h1_outside": {
+   "n": 323,
+   "skippable": 23,
+   "skippable_share": 0.0712,
+   "decision_changes": 0
+  },
+  "tune_m7:h3_inside": {
+   "n": 113,
+   "skippable": 88,
+   "skippable_share": 0.7788,
+   "decision_changes": 0
+  },
+  "tune_m7:h3_outside": {
+   "n": 113,
+   "skippable": 88,
+   "skippable_share": 0.7788,
+   "decision_changes": 0
+  },
+  "kaggle_dq8:calib": {
+   "n": 3290,
+   "skippable": 2527,
+   "skippable_share": 0.7681,
+   "decision_changes": 0
+  },
+  "kaggle_dq8:atbench": {
+   "n": 346,
+   "skippable": 244,
+   "skippable_share": 0.7052,
+   "decision_changes": 0
+  },
+  "kaggle_dq8:dtap": {
+   "n": 2512,
+   "skippable": 1601,
+   "skippable_share": 0.6373,
+   "decision_changes": 0
+  }
+ }
+}

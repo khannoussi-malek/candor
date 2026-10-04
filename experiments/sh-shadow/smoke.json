@@ -1,0 +1,151 @@
+{
+ "pass": true,
+ "n": 12,
+ "rows": [
+  {
+   "project": "c4sam_frontend",
+   "case": "engine stopped",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.053,
+   "misses": [
+    "2026-10-01T09:31:14Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  },
+  {
+   "project": "c4sam_frontend",
+   "case": "key missing",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.011,
+   "misses": [
+    "2026-10-01T09:31:15Z\tthe door key (/nonexistent) could not be read"
+   ],
+   "pass": true
+  },
+  {
+   "project": "c4sam_frontend",
+   "case": "bad input",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.017,
+   "misses": [
+    "2026-10-01T09:31:15Z\tthe hook input is not valid JSON"
+   ],
+   "pass": true
+  },
+  {
+   "project": "c4sam_frontend",
+   "case": "engine hung",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.065,
+   "misses": [
+    "2026-10-01T09:31:19Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  },
+  {
+   "project": "CI-HUB",
+   "case": "engine stopped",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.087,
+   "misses": [
+    "2026-10-01T09:31:19Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  },
+  {
+   "project": "CI-HUB",
+   "case": "key missing",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.027,
+   "misses": [
+    "2026-10-01T09:31:19Z\tthe door key (/nonexistent) could not be read"
+   ],
+   "pass": true
+  },
+  {
+   "project": "CI-HUB",
+   "case": "bad input",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.035,
+   "misses": [
+    "2026-10-01T09:31:20Z\tthe hook input is not valid JSON"
+   ],
+   "pass": true
+  },
+  {
+   "project": "CI-HUB",
+   "case": "engine hung",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.081,
+   "misses": [
+    "2026-10-01T09:31:24Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  },
+  {
+   "project": "research-note",
+   "case": "engine stopped",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.057,
+   "misses": [
+    "2026-10-01T09:31:24Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  },
+  {
+   "project": "research-note",
+   "case": "key missing",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.022,
+   "misses": [
+    "2026-10-01T09:31:24Z\tthe door key (/nonexistent) could not be read"
+   ],
+   "pass": true
+  },
+  {
+   "project": "research-note",
+   "case": "bad input",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.035,
+   "misses": [
+    "2026-10-01T09:31:25Z\tthe hook input is not valid JSON"
+   ],
+   "pass": true
+  },
+  {
+   "project": "research-note",
+   "case": "engine hung",
+   "command": "JEVGATE_MODE=shadow ./doors/claude_code/gate.sh",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.057,
+   "misses": [
+    "2026-10-01T09:31:28Z\tthe engine did not answer (down, slow, or HTTP error)"
+   ],
+   "pass": true
+  }
+ ],
+ "time": "2026-10-01 10:31:28"
+}

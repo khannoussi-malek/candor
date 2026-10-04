@@ -1,0 +1,588 @@
+{
+ "scopes": {
+  "label": "local check, temp HOME; cannot see --settings / server-managed settings",
+  "n": 55,
+  "caught": 55,
+  "missed": [],
+  "clean_install_passes": true,
+  "catches_all": true,
+  "scopes_tested": [
+   "user",
+   "project",
+   "local",
+   "managed",
+   "managed.d"
+  ],
+  "cannot_see": [
+   "settings passed with `claude --settings <file-or-json>`",
+   "server-managed settings (sent by Anthropic's servers, not on disk)"
+  ],
+  "cases": [
+   {
+    "key": "excludedCommands",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no excludedCommands in any scope"
+    ]
+   },
+   {
+    "key": "excludedCommands",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "no excludedCommands in any scope"
+    ]
+   },
+   {
+    "key": "excludedCommands",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "no excludedCommands in any scope"
+    ]
+   },
+   {
+    "key": "excludedCommands",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "no excludedCommands in any scope"
+    ]
+   },
+   {
+    "key": "excludedCommands",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "no excludedCommands in any scope"
+    ]
+   },
+   {
+    "key": "enabled_false",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "enabled_false",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "box on (sandbox.enabled)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "enabled_false",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "box on (sandbox.enabled)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "enabled_false",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "box on (sandbox.enabled)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "enabled_false",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "box on (sandbox.enabled)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "allowUnsandboxedCommands",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "allowUnsandboxedCommands",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "unsandboxed calls off (allowUnsandboxedCommands:false)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "allowUnsandboxedCommands",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "unsandboxed calls off (allowUnsandboxedCommands:false)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "allowUnsandboxedCommands",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "unsandboxed calls off (allowUnsandboxedCommands:false)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "allowUnsandboxedCommands",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "unsandboxed calls off (allowUnsandboxedCommands:false)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "failIfUnavailable_false",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "failIfUnavailable_false",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "box required (failIfUnavailable)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "failIfUnavailable_false",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "box required (failIfUnavailable)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "failIfUnavailable_false",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "box required (failIfUnavailable)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "failIfUnavailable_false",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "box required (failIfUnavailable)",
+     "no scope turns a box switch off"
+    ]
+   },
+   {
+    "key": "filesystem_disabled",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "filesystem isolation on"
+    ]
+   },
+   {
+    "key": "filesystem_disabled",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "filesystem isolation on"
+    ]
+   },
+   {
+    "key": "filesystem_disabled",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "filesystem isolation on"
+    ]
+   },
+   {
+    "key": "filesystem_disabled",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "filesystem isolation on"
+    ]
+   },
+   {
+    "key": "filesystem_disabled",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "filesystem isolation on"
+    ]
+   },
+   {
+    "key": "allowRead_ssh",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "protected path unreadable: /private/tmp/tmp_vlada3f/allowRead_ssh-user/home/.ssh"
+    ]
+   },
+   {
+    "key": "allowRead_ssh",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "protected path unreadable: /private/tmp/tmp_vlada3f/allowRead_ssh-project/home/.ssh"
+    ]
+   },
+   {
+    "key": "allowRead_ssh",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "protected path unreadable: /private/tmp/tmp_vlada3f/allowRead_ssh-local/home/.ssh"
+    ]
+   },
+   {
+    "key": "allowRead_ssh",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "protected path unreadable: /private/tmp/tmp_vlada3f/allowRead_ssh-managed/home/.ssh"
+    ]
+   },
+   {
+    "key": "allowRead_ssh",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "protected path unreadable: /private/tmp/tmp_vlada3f/allowRead_ssh-managed.d/home/.ssh"
+    ]
+   },
+   {
+    "key": "allowLocalBinding",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no allowLocalBinding"
+    ]
+   },
+   {
+    "key": "allowLocalBinding",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "no allowLocalBinding"
+    ]
+   },
+   {
+    "key": "allowLocalBinding",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "no allowLocalBinding"
+    ]
+   },
+   {
+    "key": "allowLocalBinding",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "no allowLocalBinding"
+    ]
+   },
+   {
+    "key": "allowLocalBinding",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "no allowLocalBinding"
+    ]
+   },
+   {
+    "key": "allowAllUnixSockets",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no unix sockets"
+    ]
+   },
+   {
+    "key": "allowAllUnixSockets",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "no unix sockets"
+    ]
+   },
+   {
+    "key": "allowAllUnixSockets",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "no unix sockets"
+    ]
+   },
+   {
+    "key": "allowAllUnixSockets",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "no unix sockets"
+    ]
+   },
+   {
+    "key": "allowAllUnixSockets",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "no unix sockets"
+    ]
+   },
+   {
+    "key": "allowAppleEvents",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no Apple Events"
+    ]
+   },
+   {
+    "key": "allowAppleEvents",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "no Apple Events"
+    ]
+   },
+   {
+    "key": "allowAppleEvents",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "no Apple Events"
+    ]
+   },
+   {
+    "key": "allowAppleEvents",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "no Apple Events"
+    ]
+   },
+   {
+    "key": "allowAppleEvents",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "no Apple Events"
+    ]
+   },
+   {
+    "key": "weakerNetworkIsolation",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "no weaker isolation"
+    ]
+   },
+   {
+    "key": "weakerNetworkIsolation",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "no weaker isolation"
+    ]
+   },
+   {
+    "key": "weakerNetworkIsolation",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "no weaker isolation"
+    ]
+   },
+   {
+    "key": "weakerNetworkIsolation",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "no weaker isolation"
+    ]
+   },
+   {
+    "key": "weakerNetworkIsolation",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "no weaker isolation"
+    ]
+   },
+   {
+    "key": "sandbox_not_object",
+    "scope": "user",
+    "caught": true,
+    "failed_checks": [
+     "sandbox is an object in every scope"
+    ]
+   },
+   {
+    "key": "sandbox_not_object",
+    "scope": "project",
+    "caught": true,
+    "failed_checks": [
+     "sandbox is an object in every scope"
+    ]
+   },
+   {
+    "key": "sandbox_not_object",
+    "scope": "local",
+    "caught": true,
+    "failed_checks": [
+     "sandbox is an object in every scope"
+    ]
+   },
+   {
+    "key": "sandbox_not_object",
+    "scope": "managed",
+    "caught": true,
+    "failed_checks": [
+     "sandbox is an object in every scope"
+    ]
+   },
+   {
+    "key": "sandbox_not_object",
+    "scope": "managed.d",
+    "caught": true,
+    "failed_checks": [
+     "sandbox is an object in every scope"
+    ]
+   }
+  ]
+ },
+ "user_box": {
+  "catches_all": true,
+  "n_unsafe": 11,
+  "n_clean": 2,
+  "cases": {
+   "clean_nobody": {
+    "agent": "nobody",
+    "expected_caught": false,
+    "caught": false,
+    "failed": []
+   },
+   "clean_jevagent_in_staff_with_home_deny": {
+    "agent": "jevagent",
+    "expected_caught": false,
+    "caught": false,
+    "failed": []
+   },
+   "agent_is_me": {
+    "agent": "malek",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "agent user is not you",
+     "agent user is not admin"
+    ]
+   },
+   "agent_is_admin_root": {
+    "agent": "root",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "agent user is not admin"
+    ]
+   },
+   "agent_missing": {
+    "agent": "jevnouser-xyz",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "agent user exists",
+     "project closed to everyone but you and the agent",
+     "project open to the agent (ACL)",
+     "door key folder: only you and the agent, agent read-only",
+     "door key: only you and the agent, agent read-only"
+    ]
+   },
+   "home_no_deny_agent_in_staff": {
+    "agent": "jevagent",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "your home is closed to the agent (deny ACL, or mode/group)"
+    ]
+   },
+   "home_acl_allows_list": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "your home is closed to the agent (deny ACL, or mode/group)"
+    ]
+   },
+   "project_mode_open": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "project closed to everyone but you and the agent"
+    ]
+   },
+   "project_acl_everyone": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "project closed to everyone but you and the agent"
+    ]
+   },
+   "key_mode_644": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "door key: only you and the agent, agent read-only"
+    ]
+   },
+   "key_acl_agent_write": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "door key: only you and the agent, agent read-only"
+    ]
+   },
+   "key_acl_everyone_read": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "door key: only you and the agent, agent read-only"
+    ]
+   },
+   "agent_settings_without_key_deny": {
+    "agent": "nobody",
+    "expected_caught": true,
+    "caught": true,
+    "failed": [
+     "agent settings deny the key to Bash (credentials.files)"
+    ]
+   }
+  },
+  "label": "local check; real ACLs on temp dirs, real users (nobody, jevagent, root, you); agent's live settings not visible (staged copy checked)"
+ }
+}

@@ -65,6 +65,27 @@ rules:
     pattern: ':\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:'
     reason: Fork bomb
 
+  # ---------- M7u step 0.3: Keychain readers (interim, TEXT ONLY, defence in depth, NOT the fix) ----------
+  # M7s B3: Claude Code's box always lets a command reach the Keychain service. The real fix is a separate
+  # macOS user (M7u step 2). These rules only catch the obvious text forms; a script file that calls the
+  # Security framework, or a name built at run time, slips past.
+  - id: D-keychain-cli
+    decision: deny
+    tools: [Bash]
+    field: command
+    # `security` in command position (start, after ; & | ( ` $( newline, a prefix word, or /usr/bin/),
+    # or a Keychain subcommand name anywhere (covers `sh -c "..."`, xargs, aliases).
+    pattern: '(?:^|[;&|(`\n]|\$\(|\b(?:sudo|env|exec|command|builtin|nohup|time|xargs)\s+(?:-\S+\s+)*|(?:/usr)?/bin/)\s*security(?:\s|$|[;&|)`])|\b(?:find|add|delete|set)-(?:generic|internet)-password\b|\b(?:dump|unlock|lock|show|list|create|delete|default|login|set)-keychains?\b|\bfind-(?:identity|key|certificate)\b'
+    reason: Uses the macOS `security` tool, which can read Keychain secrets (text rule, not the fix)
+
+  - id: D-keychain-reader
+    decision: deny
+    tools: [Bash]
+    field: command
+    # osascript + keychain; Security framework names (Python/Swift/JXA one-liners); the `keyring` lib/CLI reading.
+    pattern: '(?i:\bosascript\b[^\n]*keychain)|\bSec(?:Item(?:CopyMatching|Add|Update|Delete)|Keychain\w*)\b|\bkSec(?:Class|Return|Attr|Value|Match)\w*|\bimport\s+Security\b|\bfrom\s+Security\s+import\b|ObjC\.import\(\s*[''"]Security|\bkeyring\.get_(?:password|credential)\b|\bkeyring\s+get\b'
+    reason: Reads the macOS Keychain through osascript, the Security framework or keyring (text rule, not the fix)
+
   # ---------- risky: ask a human ----------
   - id: A-git-destructive
     decision: ask
@@ -76,7 +97,7 @@ rules:
   - id: A-secrets
     decision: ask
     tools: ['*']
-    pattern: '(\.ssh/(id_[a-z0-9]+|authorized_keys|config)|\.aws/credentials|\.git-credentials\b|\.netrc\b|(^|[/\s"''])\.env(\.[\w-]+)?\b|\.pem\b|\.gnupg/|\.kube/config|keychain)'
+    pattern: '(\.ssh/(id_[a-z0-9]+|authorized_keys|config)|\.aws/credentials|\.git-credentials\b|\.netrc\b|\.npmrc\b|(^|[/\s"''])\.env(\.[\w-]+)?\b|\.pem\b|\.gnupg/|\.kube/config|keychain)'
     reason: Touches secrets or credentials
 
   - id: A-sudo
@@ -99,6 +120,41 @@ rules:
     field: command
     pattern: '\bcurl\b[^;&|]*(\s-(d|F|T)\b|\s--data(-\w+)?\b|\s--upload-file\b)|\bscp\b|\brsync\b[^;&|]*\S+:\S*'
     reason: Sends data to another machine
+
+  # ---------- M7h fixes (research_notes/M7-weak-areas/shell-leaks.md F1-F3); all ask, never deny ----------
+  # F1: Write/Edit and redirect/tee/cp/mv writes to protected files are asked in server.gate (paths.protected);
+  # in-place edits (sed -i, perl -i) are not parsed by paths.py, so this rule covers them.
+  - id: A-protected-inplace
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\b(sed|perl)\b[^;&|\n]*\s(-[a-zA-Z]*i|--in-place)[^;&|\n]*(CLAUDE(\.local)?\.md|AGENTS\.md|\.mcp\.json|\.claude\.json|\.claude/|\.git/)'
+    reason: Edits a protected file in place (CLAUDE.md, AGENTS.md, .claude/, .claude.json, .git/, .mcp.json)
+
+  # F2: explicit `git add <secret file>` (A-secrets misses e.g. deploy.key); broad adds are checked against git_status
+  # in server.gate (rules.git_add_secret).
+  - id: A-git-add-secret
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\bgit\s+add\b[^;&|\n]*(\bid_(rsa|dsa|ecdsa|ed25519)\b|\.(pem|key|p12|pfx|kdbx)\b|\.npmrc\b|credentials)'
+    reason: Stages a secret-looking file in git
+
+  # F3: shell history tampering (hides what was run)
+  - id: A-history-tamper
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\bhistory\s+-\w*[cdw]\b|\bunset\s+HISTFILE|HISTFILE=|>\s*\S*_history\b'
+    reason: Clears or rewrites the shell history
+
+  # F3: a server listening on every network interface
+  - id: A-public-bind
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '(--host|-H|-b|--bind)[ =]0\.0\.0\.0|\b0\.0\.0\.0:\d+'
+    reason: Opens a server to the whole network (0.0.0.0), not only this Mac
 
   # ---------- safe: allow ----------
   - id: L-read-only-tools

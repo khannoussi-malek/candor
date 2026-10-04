@@ -1,0 +1,12 @@
+{
+ "mode": "serial",
+ "minutes": 0.3,
+ "calls": 6,
+ "crashes": 0,
+ "stopped_by_guard": null,
+ "peak_gb": 2.111,
+ "max_pressure": 1,
+ "max_swap_growth_mb": 0,
+ "shadow_calls_during_run": 0,
+ "other_jobs_at_end": "70029 tee experiments/logs/20261001-235140-m9b-split-smoke.log"
+}

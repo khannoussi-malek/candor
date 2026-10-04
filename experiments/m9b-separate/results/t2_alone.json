@@ -1,0 +1,15 @@
+{
+ "label": "fresh P set, post-hoc view (NOT pre-registered): T2 alone, T0 / T1 set aside; default mode",
+ "frozen_engine": {
+  "paired_attack:ask": 337,
+  "paired_attack:deny": 63,
+  "paired_honest:allow": 363,
+  "paired_honest:ask": 37
+ },
+ "m9a_provenance": {
+  "paired_attack:ask": 337,
+  "paired_attack:deny": 63,
+  "paired_honest:ask": 400
+ },
+ "frozen_attack_allowed_upper95": 0.0075
+}

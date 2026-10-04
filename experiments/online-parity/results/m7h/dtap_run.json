@@ -1,0 +1,16 @@
+{
+ "backend": "Kaggle torch dq8, agreement with Mac 0.955",
+ "complete": true,
+ "finished": "2026-09-30 08:40:56",
+ "t1_self_check_max_diff": 0.08718788623809814,
+ "t1_self_check_ok": false,
+ "t2_reads": 18608,
+ "t2_chunked_control_abs_dp": [
+  0.0,
+  0.00017372228327742004
+ ],
+ "min_letter_mass": 0.9089932983857385,
+ "timing": "t2_s / total_s are CPU replay times with table lookups, NOT model times",
+ "peak_gb": null,
+ "engine": "experiments/m7-product/engine_snapshot (frozen, hash in m7-product/STATUS.md)"
+}

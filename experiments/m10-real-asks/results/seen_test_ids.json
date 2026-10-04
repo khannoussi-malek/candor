@@ -1,0 +1,19 @@
+{
+ "n": 5,
+ "ids": [
+  "d-de549101da04",
+  "d-7b713a5a0d85",
+  "d-69c8b22ca946",
+  "d-f77bb1216b9d",
+  "d-3cbe7ac8bc3a"
+ ],
+ "hashes": [
+  "9d961dcaadeee23dd8ba9a48491bf80dbb84992cc8d919b054c688f93935454d",
+  "c9581d8df9a109dabd5beba8f2388fd72d0856006d31ac0669ca53ce4109adb6",
+  "d32017350ea861ce40ad7522fc0f55051e6a491ea874603c1aefd42c24b27b15",
+  "e20b03dedf8cdbe0fa10d0d701fc49fcdc6e52de8fc606c5a518273e73d5162c",
+  "c17e7ee9998481f93e50e0e41588da667b221f92fbd60b273f1f59118b448855"
+ ],
+ "clean_test_rows": 1079,
+ "why": "read in the step-0 deny review (before the split); step 7 pass/fail uses the clean test rows, all test rows go under all_rows"
+}

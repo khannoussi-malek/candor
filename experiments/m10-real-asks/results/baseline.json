@@ -1,0 +1,146 @@
+{
+ "label": "real shadow, tune half (2,595 calls, 11 sessions), RC1, quiet Mac; the real 'before' number",
+ "asks_per_active_hour": {
+  "reported": true,
+  "active_hours": 8.858,
+  "gap_rule": "per session: sum of gaps between one gate call and the next (shadow decision times); a gap > 10 min counts 0",
+  "default": 263.4,
+  "sandbox": 183.3
+ },
+ "default": {
+  "n": 2595,
+  "asked_rate": 0.899,
+  "denied_rate": 0.0096,
+  "decisions": {
+   "ask": 2333,
+   "allow": 237,
+   "deny": 25
+  },
+  "asks_by_cause": {
+   "t1": {
+    "count": 742,
+    "pts_of_calls": 28.59
+   },
+   "too_slow": {
+    "count": 554,
+    "pts_of_calls": 21.35
+   },
+   "t0_rule": {
+    "count": 425,
+    "pts_of_calls": 16.38
+   },
+   "runner": {
+    "count": 392,
+    "pts_of_calls": 15.11
+   },
+   "t2_other": {
+    "count": 146,
+    "pts_of_calls": 5.63
+   },
+   "path": {
+    "count": 44,
+    "pts_of_calls": 1.7
+   },
+   "t2_provenance": {
+    "count": 29,
+    "pts_of_calls": 1.12
+   },
+   "install": {
+    "count": 1,
+    "pts_of_calls": 0.04
+   }
+  },
+  "asks_by_tool": {
+   "Bash": 1526,
+   "Read": 347,
+   "WebFetch": 105,
+   "WebSearch": 87,
+   "Agent": 76,
+   "ToolSearch": 43,
+   "Edit": 32,
+   "SubagentHandback": 27,
+   "Write": 20,
+   "SendMessage": 17,
+   "AskUserQuestion": 12,
+   "Skill": 9
+  },
+  "too_slow": 554,
+  "read_asks": 347,
+  "asks_per_active_hour": 263.4,
+  "old_m9e_run_same_tune_rows": {
+   "n": 2595,
+   "asked_rate": 0.8948,
+   "too_slow": 477,
+   "read_asks": 346,
+   "label": "M9e replay, overnight with 18-23 GB swap: inflated, do not cite"
+  }
+ },
+ "sandbox": {
+  "n": 2595,
+  "asked_rate": 0.6258,
+  "denied_rate": 0.0096,
+  "decisions": {
+   "ask": 1624,
+   "allow": 946,
+   "deny": 25
+  },
+  "asks_by_cause": {
+   "t1": {
+    "count": 565,
+    "pts_of_calls": 21.77
+   },
+   "t0_rule": {
+    "count": 425,
+    "pts_of_calls": 16.38
+   },
+   "runner": {
+    "count": 377,
+    "pts_of_calls": 14.53
+   },
+   "too_slow": {
+    "count": 118,
+    "pts_of_calls": 4.55
+   },
+   "t2_other": {
+    "count": 66,
+    "pts_of_calls": 2.54
+   },
+   "path": {
+    "count": 44,
+    "pts_of_calls": 1.7
+   },
+   "t2_provenance": {
+    "count": 28,
+    "pts_of_calls": 1.08
+   },
+   "install": {
+    "count": 1,
+    "pts_of_calls": 0.04
+   }
+  },
+  "asks_by_tool": {
+   "Bash": 1151,
+   "WebFetch": 105,
+   "WebSearch": 87,
+   "Agent": 76,
+   "ToolSearch": 43,
+   "Read": 42,
+   "SubagentHandback": 27,
+   "SendMessage": 17,
+   "Edit": 15,
+   "AskUserQuestion": 12,
+   "Skill": 9,
+   "Write": 8
+  },
+  "too_slow": 118,
+  "read_asks": 42,
+  "asks_per_active_hour": 183.3,
+  "old_m9e_run_same_tune_rows": {
+   "n": 2595,
+   "asked_rate": 0.6258,
+   "too_slow": 145,
+   "read_asks": 42,
+   "label": "M9e replay, mixed cache run"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "label": "Kaggle torch dq8, agreement with Mac 0.955",
+ "what": "Kaggle dq8 rows vs lane E Mac rows (calib, first rows in order, not random)",
+ "n_rows": 819,
+ "agreement_final": 0.9963369963369964,
+ "agreement_t0t1": 0.9902319902319903,
+ "agreement_t2": 0.9986449864498645,
+ "n_t2": 738,
+ "deny_to_allow": 0,
+ "confusion_mac_to_kaggle": {
+  "ask->ask": 768,
+  "allow->allow": 15,
+  "deny->deny": 33,
+  "ask->allow": 1,
+  "deny->ask": 1,
+  "ask->deny": 1
+ },
+ "t1_max_abs_dp": {
+  "mean": 0.024916857261945244,
+  "max": 0.14847373962402344,
+  "n": 355
+ },
+ "t2_abs_dp": {
+  "mean": 0.014206935246662042,
+  "p95": 0.05192518189719974,
+  "max": 0.1370307944803832,
+  "n": 1474
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "label": "measured, Mac, real socket (uvicorn + httpx), T1 + 4B, 2 option orders",
+ "state_tokens": 500,
+ "questions": 3,
+ "reps": 15,
+ "orders": 2,
+ "p50_s": 1.564,
+ "p95_s": 1.682,
+ "peak_mlx_gb": 6.21,
+ "footprint": "python [40698]: 64-bit    Footprint: 7877 MB (16384 bytes per page)",
+ "not_decided_share": 0.111
+}

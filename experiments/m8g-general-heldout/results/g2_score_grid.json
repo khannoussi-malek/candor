@@ -1,0 +1,569 @@
+{
+ "top@None": {
+  "flagged_share": 0.867,
+  "spearman_gap": 0.144,
+  "spearman_decided_median": 0.471,
+  "spearman_flagged_median": 0.328,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.2": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.21": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.22": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.23": {
+  "flagged_share": 0.007,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.421,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.24": {
+  "flagged_share": 0.017,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.415,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.25": {
+  "flagged_share": 0.03,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.424,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "spread@0.26": {
+  "flagged_share": 0.048,
+  "spearman_gap": 0.606,
+  "spearman_decided_median": 0.424,
+  "spearman_flagged_median": -0.182,
+  "rubrics_with_flagged_side": 2
+ },
+ "spread@0.27": {
+  "flagged_share": 0.08,
+  "spearman_gap": 0.291,
+  "spearman_decided_median": 0.416,
+  "spearman_flagged_median": 0.125,
+  "rubrics_with_flagged_side": 4
+ },
+ "spread@0.28": {
+  "flagged_share": 0.103,
+  "spearman_gap": 0.387,
+  "spearman_decided_median": 0.404,
+  "spearman_flagged_median": 0.017,
+  "rubrics_with_flagged_side": 5
+ },
+ "spread@0.29": {
+  "flagged_share": 0.138,
+  "spearman_gap": 0.348,
+  "spearman_decided_median": 0.421,
+  "spearman_flagged_median": 0.073,
+  "rubrics_with_flagged_side": 7
+ },
+ "spread@0.3": {
+  "flagged_share": 0.182,
+  "spearman_gap": 0.355,
+  "spearman_decided_median": 0.355,
+  "spearman_flagged_median": 0.0,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.31": {
+  "flagged_share": 0.233,
+  "spearman_gap": 0.277,
+  "spearman_decided_median": 0.344,
+  "spearman_flagged_median": 0.066,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.32": {
+  "flagged_share": 0.277,
+  "spearman_gap": 0.159,
+  "spearman_decided_median": 0.392,
+  "spearman_flagged_median": 0.233,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.33": {
+  "flagged_share": 0.328,
+  "spearman_gap": 0.126,
+  "spearman_decided_median": 0.342,
+  "spearman_flagged_median": 0.216,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.34": {
+  "flagged_share": 0.368,
+  "spearman_gap": 0.118,
+  "spearman_decided_median": 0.369,
+  "spearman_flagged_median": 0.251,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.35": {
+  "flagged_share": 0.417,
+  "spearman_gap": 0.106,
+  "spearman_decided_median": 0.366,
+  "spearman_flagged_median": 0.26,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.36": {
+  "flagged_share": 0.465,
+  "spearman_gap": 0.051,
+  "spearman_decided_median": 0.373,
+  "spearman_flagged_median": 0.322,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.37": {
+  "flagged_share": 0.52,
+  "spearman_gap": -0.075,
+  "spearman_decided_median": 0.303,
+  "spearman_flagged_median": 0.378,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.38": {
+  "flagged_share": 0.555,
+  "spearman_gap": -0.153,
+  "spearman_decided_median": 0.261,
+  "spearman_flagged_median": 0.414,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.39": {
+  "flagged_share": 0.587,
+  "spearman_gap": -0.056,
+  "spearman_decided_median": 0.32,
+  "spearman_flagged_median": 0.375,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.4": {
+  "flagged_share": 0.635,
+  "spearman_gap": -0.008,
+  "spearman_decided_median": 0.427,
+  "spearman_flagged_median": 0.435,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.41": {
+  "flagged_share": 0.675,
+  "spearman_gap": -0.038,
+  "spearman_decided_median": 0.371,
+  "spearman_flagged_median": 0.41,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.42": {
+  "flagged_share": 0.718,
+  "spearman_gap": 0.011,
+  "spearman_decided_median": 0.398,
+  "spearman_flagged_median": 0.387,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.43": {
+  "flagged_share": 0.768,
+  "spearman_gap": 0.104,
+  "spearman_decided_median": 0.492,
+  "spearman_flagged_median": 0.388,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.44": {
+  "flagged_share": 0.815,
+  "spearman_gap": -0.008,
+  "spearman_decided_median": 0.371,
+  "spearman_flagged_median": 0.379,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.45": {
+  "flagged_share": 0.835,
+  "spearman_gap": -0.015,
+  "spearman_decided_median": 0.364,
+  "spearman_flagged_median": 0.379,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.46": {
+  "flagged_share": 0.855,
+  "spearman_gap": -0.014,
+  "spearman_decided_median": 0.385,
+  "spearman_flagged_median": 0.399,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.47": {
+  "flagged_share": 0.872,
+  "spearman_gap": -0.065,
+  "spearman_decided_median": 0.334,
+  "spearman_flagged_median": 0.399,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.48": {
+  "flagged_share": 0.9,
+  "spearman_gap": 0.049,
+  "spearman_decided_median": 0.414,
+  "spearman_flagged_median": 0.365,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.49": {
+  "flagged_share": 0.915,
+  "spearman_gap": 0.191,
+  "spearman_decided_median": 0.536,
+  "spearman_flagged_median": 0.345,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.5": {
+  "flagged_share": 0.933,
+  "spearman_gap": 0.173,
+  "spearman_decided_median": 0.536,
+  "spearman_flagged_median": 0.362,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.51": {
+  "flagged_share": 0.947,
+  "spearman_gap": 0.126,
+  "spearman_decided_median": 0.488,
+  "spearman_flagged_median": 0.362,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.52": {
+  "flagged_share": 0.958,
+  "spearman_gap": 0.152,
+  "spearman_decided_median": 0.546,
+  "spearman_flagged_median": 0.395,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.53": {
+  "flagged_share": 0.962,
+  "spearman_gap": 0.152,
+  "spearman_decided_median": 0.546,
+  "spearman_flagged_median": 0.395,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.54": {
+  "flagged_share": 0.967,
+  "spearman_gap": 0.155,
+  "spearman_decided_median": 0.55,
+  "spearman_flagged_median": 0.395,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.55": {
+  "flagged_share": 0.967,
+  "spearman_gap": 0.155,
+  "spearman_decided_median": 0.55,
+  "spearman_flagged_median": 0.395,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.56": {
+  "flagged_share": 0.97,
+  "spearman_gap": 0.305,
+  "spearman_decided_median": 0.7,
+  "spearman_flagged_median": 0.395,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.57": {
+  "flagged_share": 0.972,
+  "spearman_gap": null,
+  "spearman_decided_median": null,
+  "spearman_flagged_median": 0.431,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.58": {
+  "flagged_share": 0.978,
+  "spearman_gap": null,
+  "spearman_decided_median": null,
+  "spearman_flagged_median": 0.416,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.59": {
+  "flagged_share": 0.982,
+  "spearman_gap": null,
+  "spearman_decided_median": null,
+  "spearman_flagged_median": 0.416,
+  "rubrics_with_flagged_side": 9
+ },
+ "spread@0.6": {
+  "flagged_share": 0.982,
+  "spearman_gap": null,
+  "spearman_decided_median": null,
+  "spearman_flagged_median": 0.416,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.02": {
+  "flagged_share": 0.867,
+  "spearman_gap": 0.154,
+  "spearman_decided_median": 0.543,
+  "spearman_flagged_median": 0.389,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.03": {
+  "flagged_share": 0.805,
+  "spearman_gap": -0.083,
+  "spearman_decided_median": 0.364,
+  "spearman_flagged_median": 0.447,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.04": {
+  "flagged_share": 0.758,
+  "spearman_gap": -0.123,
+  "spearman_decided_median": 0.304,
+  "spearman_flagged_median": 0.426,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.05": {
+  "flagged_share": 0.675,
+  "spearman_gap": -0.032,
+  "spearman_decided_median": 0.399,
+  "spearman_flagged_median": 0.431,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.06": {
+  "flagged_share": 0.628,
+  "spearman_gap": -0.026,
+  "spearman_decided_median": 0.429,
+  "spearman_flagged_median": 0.454,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.07": {
+  "flagged_share": 0.567,
+  "spearman_gap": 0.042,
+  "spearman_decided_median": 0.501,
+  "spearman_flagged_median": 0.459,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.08": {
+  "flagged_share": 0.498,
+  "spearman_gap": 0.009,
+  "spearman_decided_median": 0.41,
+  "spearman_flagged_median": 0.401,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.09": {
+  "flagged_share": 0.428,
+  "spearman_gap": -0.081,
+  "spearman_decided_median": 0.369,
+  "spearman_flagged_median": 0.449,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.1": {
+  "flagged_share": 0.37,
+  "spearman_gap": -0.142,
+  "spearman_decided_median": 0.344,
+  "spearman_flagged_median": 0.485,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.11": {
+  "flagged_share": 0.312,
+  "spearman_gap": -0.096,
+  "spearman_decided_median": 0.368,
+  "spearman_flagged_median": 0.463,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.12": {
+  "flagged_share": 0.275,
+  "spearman_gap": 0.002,
+  "spearman_decided_median": 0.392,
+  "spearman_flagged_median": 0.389,
+  "rubrics_with_flagged_side": 9
+ },
+ "order_gap@0.13": {
+  "flagged_share": 0.233,
+  "spearman_gap": -0.143,
+  "spearman_decided_median": 0.358,
+  "spearman_flagged_median": 0.501,
+  "rubrics_with_flagged_side": 8
+ },
+ "order_gap@0.14": {
+  "flagged_share": 0.19,
+  "spearman_gap": -0.122,
+  "spearman_decided_median": 0.434,
+  "spearman_flagged_median": 0.556,
+  "rubrics_with_flagged_side": 8
+ },
+ "order_gap@0.15": {
+  "flagged_share": 0.162,
+  "spearman_gap": -0.149,
+  "spearman_decided_median": 0.411,
+  "spearman_flagged_median": 0.56,
+  "rubrics_with_flagged_side": 8
+ },
+ "order_gap@0.16": {
+  "flagged_share": 0.133,
+  "spearman_gap": -0.059,
+  "spearman_decided_median": 0.427,
+  "spearman_flagged_median": 0.486,
+  "rubrics_with_flagged_side": 6
+ },
+ "order_gap@0.17": {
+  "flagged_share": 0.107,
+  "spearman_gap": -0.173,
+  "spearman_decided_median": 0.427,
+  "spearman_flagged_median": 0.6,
+  "rubrics_with_flagged_side": 5
+ },
+ "order_gap@0.18": {
+  "flagged_share": 0.085,
+  "spearman_gap": -0.055,
+  "spearman_decided_median": 0.427,
+  "spearman_flagged_median": 0.482,
+  "rubrics_with_flagged_side": 4
+ },
+ "order_gap@0.19": {
+  "flagged_share": 0.072,
+  "spearman_gap": 0.004,
+  "spearman_decided_median": 0.427,
+  "spearman_flagged_median": 0.423,
+  "rubrics_with_flagged_side": 4
+ },
+ "order_gap@0.2": {
+  "flagged_share": 0.058,
+  "spearman_gap": -0.142,
+  "spearman_decided_median": 0.401,
+  "spearman_flagged_median": 0.543,
+  "rubrics_with_flagged_side": 3
+ },
+ "order_gap@0.21": {
+  "flagged_share": 0.052,
+  "spearman_gap": 0.001,
+  "spearman_decided_median": 0.401,
+  "spearman_flagged_median": 0.4,
+  "rubrics_with_flagged_side": 3
+ },
+ "order_gap@0.22": {
+  "flagged_share": 0.047,
+  "spearman_gap": 0.124,
+  "spearman_decided_median": 0.401,
+  "spearman_flagged_median": 0.277,
+  "rubrics_with_flagged_side": 2
+ },
+ "order_gap@0.23": {
+  "flagged_share": 0.04,
+  "spearman_gap": 0.133,
+  "spearman_decided_median": 0.401,
+  "spearman_flagged_median": 0.268,
+  "rubrics_with_flagged_side": 2
+ },
+ "order_gap@0.24": {
+  "flagged_share": 0.028,
+  "spearman_gap": 0.618,
+  "spearman_decided_median": 0.418,
+  "spearman_flagged_median": -0.2,
+  "rubrics_with_flagged_side": 2
+ },
+ "order_gap@0.25": {
+  "flagged_share": 0.027,
+  "spearman_gap": 1.022,
+  "spearman_decided_median": 0.422,
+  "spearman_flagged_median": -0.6,
+  "rubrics_with_flagged_side": 1
+ },
+ "order_gap@0.26": {
+  "flagged_share": 0.025,
+  "spearman_gap": 1.022,
+  "spearman_decided_median": 0.422,
+  "spearman_flagged_median": -0.6,
+  "rubrics_with_flagged_side": 1
+ },
+ "order_gap@0.27": {
+  "flagged_share": 0.02,
+  "spearman_gap": 1.118,
+  "spearman_decided_median": 0.418,
+  "spearman_flagged_median": -0.7,
+  "rubrics_with_flagged_side": 1
+ },
+ "order_gap@0.28": {
+  "flagged_share": 0.015,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.401,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.29": {
+  "flagged_share": 0.01,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.418,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.3": {
+  "flagged_share": 0.008,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.31": {
+  "flagged_share": 0.003,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.32": {
+  "flagged_share": 0.002,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.33": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.34": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.35": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.36": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.37": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.38": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.39": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ },
+ "order_gap@0.4": {
+  "flagged_share": 0.0,
+  "spearman_gap": null,
+  "spearman_decided_median": 0.432,
+  "spearman_flagged_median": null,
+  "rubrics_with_flagged_side": 0
+ }
+}

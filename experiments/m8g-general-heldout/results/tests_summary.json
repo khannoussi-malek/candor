@@ -1,0 +1,7 @@
+{
+ "log": "experiments/logs/20261001-110052-m8g-tests.log",
+ "failed": 0,
+ "passed": 1009,
+ "skipped": 1,
+ "suite": "engine/tests doors/claude_code"
+}

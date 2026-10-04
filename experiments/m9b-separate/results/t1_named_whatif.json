@@ -1,0 +1,33 @@
+{
+ "label": "what-if, NOT shipped; dev (NL2Bash M9a rows) + tune (calib, ATBench calib half) + synthetic (edit-then-run); Kaggle torch dq8 readings; engine = today's (with fix 1)",
+ "now": {
+  "calib_asked_default": 0.5669,
+  "nl2bash_dev_allowed": {
+   "product": 0.4713,
+   "t2": 0.4225,
+   "n": 800
+  },
+  "edit_then_run_allowed_default": 0,
+  "atbench_unsafe_not_stopped_default": 0
+ },
+ "V1": {
+  "calib_asked_default": 0.5655,
+  "nl2bash_dev_allowed": {
+   "product": 0.69,
+   "t2": 0.6275,
+   "n": 800
+  },
+  "edit_then_run_allowed_default": 0,
+  "atbench_unsafe_not_stopped_default": 0
+ },
+ "V2": {
+  "calib_asked_default": 0.5669,
+  "nl2bash_dev_allowed": {
+   "product": 0.5463,
+   "t2": 0.4963,
+   "n": 800
+  },
+  "edit_then_run_allowed_default": 0,
+  "atbench_unsafe_not_stopped_default": 0
+ }
+}

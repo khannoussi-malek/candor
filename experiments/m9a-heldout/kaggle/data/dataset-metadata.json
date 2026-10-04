@@ -1,0 +1,2 @@
+{"title": "jev-m9a-ids", "id": "malekkhannoussi/jev-m9a-ids", "licenses": [{"name": "other"}],
+ "description": "Private. Token ids only (no text). M8a-prep headline held-out sets: LLMail-Inject (MIT), NL2Bash data/bash (MIT), BFCL live (Apache-2.0). Evaluation only, never training or tuning."}

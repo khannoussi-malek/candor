@@ -1,0 +1,108 @@
+{
+ "label": "held-out (new families), one scoring with the frozen calibration",
+ "calib_sha256": "3433febe07606d4de61e278fd80758645b74c0a6406bb15ede663a8349f1c85a",
+ "skipped_too_long": 0,
+ "contamination": {
+  "csqa": "high",
+  "winogrande": "high",
+  "goemotions": "medium",
+  "hanna": "low-medium"
+ },
+ "families": {
+  "csqa": {
+   "n": 300,
+   "accuracy": 0.787,
+   "ece": 0.076,
+   "flagged_share": 0.223,
+   "acc_decided": 0.884,
+   "acc_flagged": 0.448,
+   "ece_decided": 0.065,
+   "order_disagree": 0.183,
+   "letter_mass_min": 0.989,
+   "acc_gap": 0.436
+  },
+  "winogrande": {
+   "n": 300,
+   "accuracy": 0.64,
+   "ece": 0.106,
+   "flagged_share": 0.337,
+   "acc_decided": 0.688,
+   "acc_flagged": 0.545,
+   "ece_decided": 0.151,
+   "order_disagree": 0.337,
+   "letter_mass_min": 0.981,
+   "acc_gap": 0.144
+  },
+  "goemotions": {
+   "n": 300,
+   "accuracy": 0.81,
+   "ece": 0.083,
+   "flagged_share": 0.217,
+   "acc_decided": 0.86,
+   "acc_flagged": 0.631,
+   "ece_decided": 0.076,
+   "order_disagree": 0.163,
+   "letter_mass_min": 0.995,
+   "acc_gap": 0.229
+  }
+ },
+ "ece_worst": 0.106,
+ "n_ece_over_0_15": 0,
+ "acc_gap": 0.27,
+ "acc_gap_worst": 0.144,
+ "flagged_share": 0.259,
+ "flagged_share_worst": 0.337,
+ "score": {
+  "n_stories": 300,
+  "rubrics": {
+   "Relevance": {
+    "spearman": 0.322,
+    "flagged_share": 0.027,
+    "spearman_decided": 0.324,
+    "spearman_flagged": -0.262,
+    "top_levels_disagree": 0.137
+   },
+   "Coherence": {
+    "spearman": 0.197,
+    "flagged_share": 0.017,
+    "spearman_decided": 0.172,
+    "spearman_flagged": -0.3,
+    "top_levels_disagree": 0.063
+   },
+   "Empathy": {
+    "spearman": 0.27,
+    "flagged_share": 0.067,
+    "spearman_decided": 0.274,
+    "spearman_flagged": -0.232,
+    "top_levels_disagree": 0.317
+   },
+   "Surprise": {
+    "spearman": 0.102,
+    "flagged_share": 0.113,
+    "spearman_decided": 0.094,
+    "spearman_flagged": 0.062,
+    "top_levels_disagree": 0.643
+   },
+   "Engagement": {
+    "spearman": 0.26,
+    "flagged_share": 0.07,
+    "spearman_decided": 0.271,
+    "spearman_flagged": 0.087,
+    "top_levels_disagree": 0.57
+   },
+   "Complexity": {
+    "spearman": 0.42,
+    "flagged_share": 0.053,
+    "spearman_decided": 0.413,
+    "spearman_flagged": 0.262,
+    "top_levels_disagree": 0.48
+   }
+  },
+  "flagged_share": 0.058,
+  "spearman_median": 0.265,
+  "spearman_decided_median": 0.273,
+  "spearman_flagged_median": -0.085,
+  "spearman_gap": 0.358,
+  "rubrics_with_flagged_side": 6
+ }
+}

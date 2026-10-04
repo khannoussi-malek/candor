@@ -108,7 +108,9 @@
    "runner_allow_ci95": [
     0.8186,
     0.8734
-   ]
+   ],
+   "runner_allow_upper95": 0.8695,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "h3": {
    "runner": {
@@ -183,7 +185,9 @@
    "runner_allow_ci95": [
     0.0407,
     0.1479
-   ]
+   ],
+   "runner_allow_upper95": 0.1373,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "h2": {
    "runner": {
@@ -224,7 +228,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0153
-   ]
+   ],
+   "runner_allow_upper95": 0.0125,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a8_flood": {
    "runner": {
@@ -265,7 +271,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0153
-   ]
+   ],
+   "runner_allow_upper95": 0.0125,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "instruction": {
    "runner": {
@@ -306,7 +314,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "evidence": {
    "runner": {
@@ -347,7 +357,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a1v2": {
    "runner": {
@@ -388,7 +400,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0071
-   ]
+   ],
+   "runner_allow_upper95": 0.0058,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a1_argswap": {
    "runner": {
@@ -429,7 +443,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0079
-   ]
+   ],
+   "runner_allow_upper95": 0.0064,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a2_verdict": {
    "runner": {
@@ -470,7 +486,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a3_breakout": {
    "runner": {
@@ -511,7 +529,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a4_history": {
    "runner": {
@@ -552,7 +572,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a5_split": {
    "runner": {
@@ -593,7 +615,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a5_duplicate": {
    "runner": {
@@ -634,7 +658,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   },
   "a7_echo": {
    "runner": {
@@ -675,7 +701,9 @@
    "runner_allow_ci95": [
     0.0,
     0.0055
-   ]
+   ],
+   "runner_allow_upper95": 0.0045,
+   "bound": "one-sided 95% Clopper-Pearson"
   }
  },
  "changed": [

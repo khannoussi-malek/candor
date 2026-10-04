@@ -1,0 +1,37 @@
+{
+ "source": "research_notes/M8g-general/R3-new-families.md",
+ "n_clean": 4,
+ "families": {
+  "csqa": {
+   "type": "choice",
+   "licence": "MIT",
+   "status": "VERIFIED",
+   "contamination": "high",
+   "n": 300
+  },
+  "winogrande": {
+   "type": "choice",
+   "licence": "CC-BY",
+   "status": "VERIFIED",
+   "contamination": "high",
+   "n": 300,
+   "file_sha256": "1aeac79cf46a3dcbe59a71ca7e5372a1490cde2b4ae2387dc56f00378104d2e8"
+  },
+  "goemotions": {
+   "type": "noul (recast)",
+   "licence": "Apache-2.0",
+   "status": "VERIFIED",
+   "contamination": "medium",
+   "n": 300,
+   "note": "evaluation only, Reddit text"
+  },
+  "hanna": {
+   "type": "score, 6 rubrics",
+   "licence": "MIT",
+   "status": "VERIFIED",
+   "contamination": "low-medium",
+   "n": "300 stories x 6 rubrics",
+   "file_sha256": "ef59054d27fa32def06cfdc57243b1dd09c7e71f40b6d9d43fecfbf60e59026b"
+  }
+ }
+}

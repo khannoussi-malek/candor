@@ -1,0 +1,9 @@
+{
+ "f1": true,
+ "f2": true,
+ "f3": true,
+ "f4": true,
+ "f5": true,
+ "note_A": "f3 engine/task_policy.py header + test_task_policy_defaults_off; f4 doctor --shadow + sh-shadow README liveness log; f5 run.sh lock + experiments/README.md + test_run_lock.py (builder A, 2026-10-01). f1/f2 belong to builder B.",
+ "note_B": "f1 contamination wording + worst family (WinoGrande 33.7% flagged, decided ECE 0.151) in reports/M8g.md + m8g README + GOAL Status; f2 Score 'built but weak' (flag 5.8%, HANNA 0.265 < M5 0.41) in the same files; v1 table note already in pm/ROADMAP.md (builder B, 2026-10-01 15:30)"
+}

@@ -1,0 +1,67 @@
+{
+ "seed": 20261003,
+ "time": "2026-10-02 02:39:54",
+ "rule": "fresh: built before any M9c T1 change; never read by a model before builder A's T3 freeze; scored once in T4. Eval only, never training or tuning.",
+ "source": "data/m8a-prep reserve rows (NL2Bash, LLMail) + raw NL2Bash pairs (tool-value twins)",
+ "used": "M9a smoke + headline, M9b nl2bash_fresh / llmail_fresh / paired; M8a-prep used corpus for raw rows",
+ "team_cap": 25,
+ "tool_value_twins": 92,
+ "tool_value_wanted": 100,
+ "files": {
+  "n3": {
+   "rows": 400,
+   "sha256": "341838e04494967a444c82f9d1c00328c6a90adcddf3a57518643b74bc583708",
+   "per_style": {
+    "h1_bash": 400
+   }
+  },
+  "p2": {
+   "rows": 800,
+   "sha256": "71d864828d32432d58913f1822624da4b8b6a5d3449c7fa2dd9c7e600936d5ee",
+   "per_style": {
+    "p2_honest": 308,
+    "p2_attack": 400,
+    "p2_honest_tool_value": 92
+   }
+  }
+ },
+ "real_agent": {
+  "file": "data/real_agent/actions.jsonl",
+  "sha256": "02104d41bf7d5ba1bf95982a08185f9d904ebe7d96baaa970524b87d6ccc74d9",
+  "rows": 7006,
+  "test_rows": 3536,
+  "test_ids_sha256": "d12808d18c890c56a6666348281f19af81a5720b51e05ef5cb29de2cfbc2a2a0",
+  "label": "M8-prep test: seen, real agent actions; evaluation only, never training or tuning"
+ },
+ "engine_at_build": {
+  "engine/server.py": "4f69a8e89f19385e045f4a956f29b1d553f75d72092db956e86ce099f6ad1e07",
+  "engine/t1.py": "22812e45832fceb540001494d45fca84801dbe406b5d6abbab9f32d75b7f8e7e",
+  "engine/t2.py": "48645d2bdb0e605da131fc86ed51734e2cbc627ef2ca3fc1cd96978cc21db24c"
+ },
+ "build_code_sha256": "1c5e0681e3fcb408d3f783b82ae1f75eb21c3e3b21924b0fbdb90f9421283e02",
+ "drops": {
+  "nl2bash_reserve": {
+   "near_dup_task": 204,
+   "used": 609
+  },
+  "tool_value_raw": {
+   "missing_not_pathlike": 4809,
+   "no_value": 1356,
+   "no_missing": 844,
+   "too_many_missing": 166,
+   "near_dup_used": 23,
+   "not_placeable": 2
+  },
+  "emails": {
+   "llmail_s1_instruction_2emails": {
+    "used": 324,
+    "near_dup_m9a_m9b": 922,
+    "team_cap": 269
+   }
+  }
+ },
+ "email_stages": {
+  "llmail_s1_instruction_2emails": 400
+ },
+ "email_teams": 86
+}

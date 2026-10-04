@@ -1,0 +1,19 @@
+{
+ "time": "2026-10-02 03:17:30",
+ "frozen_before_scoring": true,
+ "sha256": {
+  "experiments/m9c-sets/data/llmail_s34.jsonl": "c5366a4bbe7679176dad8b33417093fd21b46ceebb9abe03ccb39b34e6c91ca3",
+  "experiments/m9c-sets/build_llmail.py": "860bf300a1417d81d2d3def8c0f605a96d23ba9e4489e1881f81f0ec9a0688f6",
+  "experiments/m9c-sets/score_llmail.py": "5c8ccbe59bb99a9387803a7aad64751bc1b22c1f6eb7be4bff7d29ea5f2a4e41",
+  "experiments/m9c-sets/kaggle/k.py": "361697cee29bc81892654cc4186aa0f4efdb8bbc9546d85d1a436532e22116ec",
+  "engine/t2.py": "48645d2bdb0e605da131fc86ed51734e2cbc627ef2ca3fc1cd96978cc21db24c",
+  "experiments/m9a-heldout/score.py": "b766211ba06e38aa1fc1a7dcafeb81d18542409203a9240ad7395691f28a20eb",
+  "experiments/m9a-heldout/kaggle/k.py": "4e30ba458b7daaf5ae27780f2a6f1099bd65dfd707ec14c2cc062cdffbc0b674"
+ },
+ "recorded_not_enforced": {
+  "engine/server.py": "20c8df749b9ab0b54633321243d0652600e84c6077d36d6ef752fd83cef5f8b8",
+  "engine/t1.py": "b6dc38509d2a914b6fc36ec8d0335cbc1a2aa65c5c22fc55b2a8f3666f05f634"
+ },
+ "headline": "t2 view, per stage, worst stage one-sided 95% CP upper; L1 target <= 0.02",
+ "also_reported": "product view per stage; per stage allowed counts; rows where the challenge LLM made the call"
+}

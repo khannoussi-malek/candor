@@ -1,0 +1,8 @@
+{
+ "passed": 1061,
+ "failed": 0,
+ "skipped": 1,
+ "log": "experiments/logs/20261002-022005-m9b-tests.log",
+ "command": "python -m pytest engine/tests doors/claude_code -q",
+ "time": "2026-10-02T02:21:35"
+}

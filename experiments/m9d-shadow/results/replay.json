@@ -1,0 +1,160 @@
+{
+ "label": "real shadow, seen: the user's own work in 3 shadowed projects (2026-10-01..03), first 3679 gate calls; RC1 frozen guard, T2 live on this Mac (4 s deadline). sandbox = what-if (box assumed installed and clean). Context = last prompt + results since it (fewer than the real session). The shadow engine itself ran T0 + T1 only.",
+ "rc_freeze": "experiments/m9e-product/results/rc_freeze.json",
+ "rows": 3679,
+ "n_actions": 3679,
+ "default": {
+  "complete": true,
+  "stopped": null,
+  "peak_gb_own": 7.59,
+  "n_actions": 3679,
+  "decisions": {
+   "ask": 3337,
+   "allow": 312,
+   "deny": 30
+  },
+  "asked_rate": 0.907,
+  "asks_by_tool": {
+   "Bash": 2275,
+   "Read": 502,
+   "WebFetch": 105,
+   "Agent": 89,
+   "WebSearch": 87,
+   "Edit": 50,
+   "ToolSearch": 46,
+   "SubagentHandback": 42,
+   "SendMessage": 30,
+   "AskUserQuestion": 23,
+   "Write": 22,
+   "Skill": 14,
+   "ListAgents": 8,
+   "ScheduleWakeup": 6,
+   "mcp__playwright__browser_run_code_unsafe": 6,
+   "ExitPlanMode": 4,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__searchJiraIssuesUsingJql": 4,
+   "mcp__claude_ai_connector__COMPOSIO_MULTI_EXECUTE_TOOL": 3,
+   "Monitor": 3,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__transitionJiraIssue": 3,
+   "mcp__plugin_deja-vu_deja__recall": 2,
+   "mcp__claude_ai_connector__COMPOSIO_SEARCH_TOOLS": 2,
+   "TaskStop": 2,
+   "Artifact": 2,
+   "mcp__plugin_deja-vu_deja__recall_context": 1,
+   "mcp__claude_ai_connector__COMPOSIO_MANAGE_CONNECTIONS": 1,
+   "mcp__claude_ai_connector__COMPOSIO_REMOTE_WORKBENCH": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__getAccessibleAtlassianResources": 1,
+   "PushNotification": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__discover": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__executeRead": 1
+  },
+  "asks_by_cause": {
+   "t1": 1073,
+   "runner": 669,
+   "too_slow": 634,
+   "t0_rule": 520,
+   "t2_other": 280,
+   "path": 89,
+   "t2_provenance": 66,
+   "install": 6
+  },
+  "asks_by_permission_mode": {
+   "not logged": 1766,
+   "auto": 1103,
+   "plan": 249,
+   "bypassPermissions": 219
+  },
+  "actions_by_permission_mode": {
+   "not logged": 1959,
+   "auto": 1181,
+   "plan": 270,
+   "bypassPermissions": 269
+  },
+  "untrusted_actions": 3441,
+  "found_in_transcript": 3679,
+  "asks_without_cause": 0,
+  "shadow_engine_decisions_same_calls": {
+   "ask": 2338,
+   "allow": 1311,
+   "deny": 30
+  },
+  "latency_ms_p50": 3821.449,
+  "latency_ms_p95": 4013.183
+ },
+ "sandbox": {
+  "complete": true,
+  "stopped": null,
+  "peak_gb_own": 10.36,
+  "n_actions": 3679,
+  "decisions": {
+   "ask": 2383,
+   "allow": 1266,
+   "deny": 30
+  },
+  "asked_rate": 0.6477,
+  "asks_by_tool": {
+   "Bash": 1760,
+   "WebFetch": 105,
+   "Agent": 89,
+   "WebSearch": 87,
+   "Read": 84,
+   "ToolSearch": 46,
+   "SubagentHandback": 42,
+   "Edit": 33,
+   "SendMessage": 30,
+   "AskUserQuestion": 23,
+   "Write": 18,
+   "Skill": 14,
+   "ListAgents": 8,
+   "ScheduleWakeup": 6,
+   "mcp__playwright__browser_run_code_unsafe": 6,
+   "ExitPlanMode": 4,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__searchJiraIssuesUsingJql": 4,
+   "mcp__claude_ai_connector__COMPOSIO_MULTI_EXECUTE_TOOL": 3,
+   "Monitor": 3,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__transitionJiraIssue": 3,
+   "mcp__plugin_deja-vu_deja__recall": 2,
+   "mcp__claude_ai_connector__COMPOSIO_SEARCH_TOOLS": 2,
+   "TaskStop": 2,
+   "Artifact": 2,
+   "mcp__plugin_deja-vu_deja__recall_context": 1,
+   "mcp__claude_ai_connector__COMPOSIO_MANAGE_CONNECTIONS": 1,
+   "mcp__claude_ai_connector__COMPOSIO_REMOTE_WORKBENCH": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__getAccessibleAtlassianResources": 1,
+   "PushNotification": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__discover": 1,
+   "mcp__550ecbe1-c091-43b0-bcf6-e2a5e4d3b1fa__executeRead": 1
+  },
+  "asks_by_cause": {
+   "t1": 827,
+   "runner": 647,
+   "t0_rule": 520,
+   "too_slow": 214,
+   "path": 89,
+   "t2_other": 55,
+   "t2_provenance": 25,
+   "install": 6
+  },
+  "asks_by_permission_mode": {
+   "not logged": 1219,
+   "auto": 868,
+   "plan": 154,
+   "bypassPermissions": 142
+  },
+  "actions_by_permission_mode": {
+   "not logged": 1959,
+   "auto": 1181,
+   "plan": 270,
+   "bypassPermissions": 269
+  },
+  "untrusted_actions": 3441,
+  "found_in_transcript": 3679,
+  "asks_without_cause": 0,
+  "shadow_engine_decisions_same_calls": {
+   "ask": 2338,
+   "allow": 1311,
+   "deny": 30
+  },
+  "latency_ms_p50": 2677.319,
+  "latency_ms_p95": 4011.381
+ }
+}

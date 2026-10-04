@@ -1,0 +1,32 @@
+{
+ "complete": false,
+ "note": "STOPPED BY THE USER at ~25.5 of 60 min (they needed the Mac), after 1 of 2 planned kills. Quiet Mac (pressure normal, swap +0). Partial, NOT counted for S1-S5; the full 60-min soak must be re-run in a quiet window. Memory from the progress log lines (the driver's 10 s samples were not saved: it was stopped by TERM).",
+ "fail_open": 0,
+ "crashes": 0,
+ "unanswered_share": 0.0,
+ "unanswered": 0,
+ "t2_p50_s": 2.353,
+ "t2_p95_s": 3.546,
+ "t2_calls": 293,
+ "calls": 488,
+ "calls_up": 484,
+ "calls_while_down": 4,
+ "blocked_while_down": 4,
+ "decisions_up": {
+  "allow": 181,
+  "ask": 303,
+  "deny": 0,
+  "None": 0
+ },
+ "peak_from_log_gb": {
+  "engine": 9.566,
+  "shadow": 1.954,
+  "sum": 11.52,
+  "machine_used": 19.08,
+  "pressure_max": 1,
+  "swap_growth_mb": 0
+ },
+ "restart_s": "~10 (21:25:32 kill -> 21:25:42 up)",
+ "log": "experiments/logs/20261001-210521-m9a-soak-final.log",
+ "label": "PARTIAL, public replay, quiet Mac"
+}

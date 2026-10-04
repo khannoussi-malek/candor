@@ -1,19 +1,20 @@
 {
  "model": "mlx-community/Qwen3.5-4B-MLX-8bit",
- "arm": "pooled T (LOTO), 1 order",
- "orders": 1,
- "fit_date": "2026-09-26",
+ "orders": 2,
+ "fit_date": "2026-10-01",
+ "arm": "pooled T per type, 2 orders; tau / Score rule picked on M5 tasks only (M8c G2)",
  "data": "experiments/m5-general/results/raw_4b-8.jsonl",
  "choice": {
-  "T": 1.428,
-  "tau": 0.65
+  "T": 1.22,
+  "tau": 0.5
  },
  "noul": {
-  "T": 2.201,
-  "tau": 0.65
+  "T": 2.116,
+  "tau": 0.6
  },
  "score": {
-  "T": 2.159,
-  "tau": 0.0
+  "T": 1.294,
+  "flag_disagree": false,
+  "tau": 0.28
  }
 }

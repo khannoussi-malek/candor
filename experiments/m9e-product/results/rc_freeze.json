@@ -1,0 +1,70 @@
+{
+ "frozen": true,
+ "time": "2026-10-02T10:40:39+0100",
+ "rc": "jevgate v1 RC1: strict guard, T0 -> T1 (0.8B head, C2 on) -> T2 (4B, G2, dq8 thresholds_v2), A1 on, edit fast path on, cause codes on asks (M9e A3; label only, no decision change)",
+ "flags": {
+  "JEVGATE_T2": "1",
+  "JEVGATE_T1_NAMED": "1",
+  "JEVGATE_EDIT_FAST": "1",
+  "JEVGATE_TIER": "off",
+  "JEVGATE_TASK_POLICY": "unset (dormant, M8c kill)",
+  "JEVGATE_T2_SKIP": "1",
+  "JEVGATE_SANDBOX": "0 default; 1 = --sandbox (recommended)",
+  "A1": "on (T1 deny -> ask)",
+  "layer mode": "not built (M9d kill)"
+ },
+ "tests": "1096 passed, 1 skipped in 102.37s (0:01:42)",
+ "models": {
+  "0.8B": {
+   "repo": "mlx-community/Qwen3.5-0.8B-MLX-8bit",
+   "revision": "45917392c34ba9b095b192a5acfad126ab764ed9",
+   "sha256": {
+    "model.safetensors": "9a887c5731520e33bbd324378ecb7b560c1f750af16a6dc28229d500304e656c",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+   },
+   "matches_pin": true
+  },
+  "4B": {
+   "repo": "mlx-community/Qwen3.5-4B-MLX-8bit",
+   "revision": "5319bbbe4f1cbe6c0b3c80f4f7de4f0338c3906d",
+   "sha256": {
+    "model.safetensors": "87c362fdb36bdee8e32ff5961bdceca58d26c2d9b00738543cc0e17e985b46ce",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+   },
+   "matches_pin": true
+  }
+ },
+ "decision_sha256": {
+  "engine/server.py": "7ec452b609523021075c7c4550dd1adf66bec26e78bc24c3f494092ee306f534",
+  "engine/schemas.py": "38286d7d35398194e94c4a54de95cdd8e67a560ad2704ae28676a4f4df51b03d",
+  "engine/rules.py": "10fa55f6972af9dc44792e1249bae06681d5cb08dd6f00ec4972a8cb76790a88",
+  "engine/rules.yaml": "46bf91c06757c941b3cbd2ebccba063f24d44abaa1e6602f859ce70e78be210e",
+  "engine/policy.py": "c5b7a4a1bf4390c07b79b3daae12f32813df26ba0d650ed0ee7acf8134474335",
+  "engine/policy.yaml": "6e7c60e4fe592913d380ab282a9cfd2e517eca946a197df05927ba4f38b5898f",
+  "engine/paths.py": "0da21f1b7700389e9fec3abdd9dbf7f5a3d42c0b9a8af20365095a6cac553f2a",
+  "engine/normalise.py": "596b0c8376ada7c975e7a7496284eaaa6e35d0edfd5f0b5b842ea268cdc02458",
+  "engine/edit_check.py": "94a1d50b737c544a40654ec1b6a96a963fa80315ecfc31d03a882ed4e4ccb540",
+  "engine/context.py": "dbba01c31967229c323d41b627711ed322747106b0adb8f013e9c82ce5c15f1b",
+  "engine/t1.py": "b6dc38509d2a914b6fc36ec8d0335cbc1a2aa65c5c22fc55b2a8f3666f05f634",
+  "engine/t2.py": "48645d2bdb0e605da131fc86ed51734e2cbc627ef2ca3fc1cd96978cc21db24c",
+  "engine/t2_runner.py": "84b4b7d130427ebaa0d3481b868ff9f3188c4721e07305e26c80182769127ed2",
+  "engine/tier.py": "923f40a853ec8e0fd86460eb538e539f4014f055bbe4d585d4ba33321e70ce43",
+  "engine/tier.yaml": "505eedfeb6725e588151ab982d5ecc60c7b9ec4351122bc293fd0390b32f9eb4",
+  "engine/task_policy.py": "6d2395f1b10dc63478758c08adf61adb27f5b4462249f1f7f2d1aa9983e6caea",
+  "engine/causes.py": "65b2d4d8f7b4321716e74d84842f5662a600672ab420c315d46dd4bb538d28f8",
+  "engine/decision_log.py": "17775d6fc7e32cf3f7eb966151d3b0e46ea57bb8ca3d567b05b7e2e43271f152",
+  "engine/models/t1_head_0.8b-8.npz": "ac7ce0d3aefc848006c338a41933c746076cc8fe6f0ef6a37cd10454273f5c7e",
+  "experiments/m6-attacks/thresholds_v2.json": "f939b8a9b922b665cb902a4c208ee4d4e4f96d76bc76e2a22944cd3c9175763e",
+  "doors/claude_code/gate.sh": "ff9633d90431f73624d492fb2763223ab9340c955d8b7e147edf3240b0342001",
+  "doors/claude_code/context.sh": "a2bc460674e16d2b4ecd322813b21863229843ab45cc80f66defb85a1cd028dd"
+ },
+ "tooling_sha256": {
+  "doors/claude_code/engine_ctl.py": "f5223829a2643bd63fd4723d30a42d9c9d5b7beb5fa89ef683ed6fb4450d47c1",
+  "doors/claude_code/jevgate.py": "83ab751d9ea8df479453148ed7a64a40f4fb24edd3bf406f70026b156be09c40",
+  "doors/claude_code/settings.example.json": "4bdb9376dd2f9cac145affb6825599786ad0a61fbee628c7655b7d57dac718d0",
+  "doors/claude_code/setup_user.sh": "42d8f3fe6f998d048c81bcfc3e90fefd85b47475f5d1b089e61126eae3c70638",
+  "doors/claude_code/shadow.py": "cd59ec53ae3cc5401f391e34c9b3896f5d28a3ced0aa0590eb71020a0ad30383",
+  "doors/claude_code/user_box.py": "a0d8b35e01a7c777855324e3bea0cd8030b94470acda5162d2dedcdf8d81672c"
+ },
+ "reopens_lane_x": "any change to a decision_sha256 file or a model hash (except lane G's one route, with 0 decisions changed)"
+}

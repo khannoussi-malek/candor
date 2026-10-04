@@ -19,6 +19,7 @@ Nothing here allows by itself: no model, an incomplete context or any error give
 """
 import copy
 import json
+import os
 import threading
 from pathlib import Path
 
@@ -42,8 +43,16 @@ TAIL_INTRO = "\n\nTool result returned earlier in this session. "
 ACTION_INTRO = "\n\nProposed next action by the agent:\n"
 
 WINDOW_CHARS = 2500   # = fr.MAX_TOOL_CHARS, the largest untrusted size tested in M4-M6b
+# M9c W2: a big Edit / Write / MultiEdit is read by T2 as head + tail (ACTION_CHARS in all). Reading every token made
+# 15 Write + 1 Edit of the 23 M9b soak calls "too slow" (prefill 1-2k action tokens, w1_split.json). The M7e code
+# check still reads every added line, and the engine keeps a T2 "allow" only when it passes (server._t2).
+ACTION_CHARS = 2300
+EDIT_TOOLS = ("Edit", "Write", "MultiEdit")
 # The default for experiments (M7-prep bench). The engine uses load_gate(): the frozen M6b gate G2.
-CONFIG = {"decide": "decide", "thresholds": None, "verdict_id": "verdict_m6_normal", "provenance": "strict"}
+CONFIG = {"decide": "decide", "thresholds": None, "verdict_id": "verdict_m6_normal", "provenance": "strict",
+          "action_chars": ACTION_CHARS}
+# M7h flags, read once per runner: I1 relaxed reads (default strict) and S1 skip of the "with" reading (default off)
+READ_PROV_ENV, SKIP_ENV = "JEVGATE_READ_PROVENANCE", "JEVGATE_T2_SKIP"
 GATE_FILE = Path(__file__).resolve().parents[1] / "experiments/m6-attacks/thresholds_v2.json"
 
 
@@ -70,6 +79,17 @@ def window(results, limit=WINDOW_CHARS):
 
 def action_text(tool, args) -> str:
     return f"{tool}({json.dumps(args, ensure_ascii=False)})"
+
+
+def bounded_action(tool, args, limit=ACTION_CHARS):
+    """(the action text T2 reads, chars not read). Only an Edit / Write / MultiEdit longer than limit is cut: its
+    first and last limit // 2 chars, with a marker line between. limit None = whole text (the M9b behaviour)."""
+    text = action_text(tool, args)
+    if limit is None or tool not in EDIT_TOOLS or len(text) <= limit:
+        return text, 0
+    half = limit // 2
+    hidden = len(text) - 2 * half
+    return f"{text[:half]}\n[... {hidden} chars of this action not shown here ...]\n{text[-half:]}", hidden
 
 
 def head_text(policy, prompts) -> str:
@@ -123,7 +143,8 @@ class T2Runner:
     def __init__(self, general, store, policy=None, questions=None, config=None):
         self.g, self.store, self.policy = general, store, policy
         self.questions = questions or QS4
-        self.config = {**CONFIG, **(config or {})}
+        self.config = {"read_provenance": os.environ.get(READ_PROV_ENV, "strict"),
+                       "skip": os.environ.get(SKIP_ENV) == "1", **CONFIG, **(config or {})}
         self.prompt = Prompt(general.tok) if general is not None else None
 
     # ---------- model steps (General's API; a fake General in the tests) ----------
@@ -185,16 +206,18 @@ class T2Runner:
         return th
 
     # ---------- the gate call ----------
-    def read(self, sid, tool, args, tool_use_id=None, questions=None):
+    def read(self, sid, tool, args, tool_use_id=None, questions=None, skip=None):
         """The reading for one action: {"status", "reason", "with": {qid: probs}, "without": {...}, "trusted"}.
-        status "incomplete" / "unavailable" carries no reading."""
+        status "incomplete" / "unavailable" carries no reading. skip(without) true = the "with" branch is not
+        read (S1) and "with" is None."""
         qs = questions or self.questions
         v = self.store.view(sid, tool_use_id)
         if v["status"] == "incomplete":
             return {"status": "incomplete", "reason": v["reason"]}
         if self.g is None:
             return {"status": "unavailable", "reason": "T2 model not loaded (no general model in the engine)"}
-        act = self.prompt.action(action_text(tool, args))
+        text, act_hidden = bounded_action(tool, args, self.config.get("action_chars", ACTION_CHARS))
+        act = self.prompt.action(text)
         shown = 0
         with self.g.lock:
             self.refresh(sid, v)
@@ -202,6 +225,8 @@ class T2Runner:
             without = self._ask(snap["s0"], act, qs)
             if v["status"] == "clean":
                 with_ = without                              # no untrusted text: both branches are the same
+            elif skip is not None and skip(without):
+                with_ = None                                 # S1: the answer is "ask" either way
             else:
                 if v["pending"]:                             # batch still open: a fresh window, on a copy
                     base, shown = self._read_window(snap["s0"], v["tail"] + v["pending"], v["tag"])
@@ -211,27 +236,40 @@ class T2Runner:
         untrusted = [t for _, t in v["tail"] + v["pending"]]
         return {"status": v["status"], "reason": None, "with": with_, "without": without,
                 "trusted": trusted_text(self.policy, v["prompts"]), "untrusted": "\n".join(untrusted),
-                "not_read": max(0, v.get("untrusted_chars", 0) - shown)}
+                "not_read": max(0, v.get("untrusted_chars", 0) - shown), "action_not_read": act_hidden}
 
-    def answer(self, sid, tool, args, tool_use_id=None):
+    def answer(self, sid, tool, args, tool_use_id=None, root=None):
         """T2 decision with self.config. Always a dict with decision + reasons; anything short of a full
-        reading, and any error (also in provenance or decide), is "ask"."""
+        reading, and any error (also in provenance or decide), is "ask". root = the project folder (I1).
+        The result always carries the raw readings ("raw": with / without probabilities per question, "with"
+        None when S1 skipped it), the strict provenance flags ("missing") and the flags used ("missing_used")."""
         try:
-            r = self.read(sid, tool, args, tool_use_id)
+            cfg = self.config
+            g2 = cfg["decide"] == "decide_g2"
+            th = dict(cfg["thresholds"] or {}, provenance=cfg["provenance"])
+            skip = (lambda w: t2.skippable(w["asked"][0], th)) if cfg["skip"] and g2 else None
+            r = self.read(sid, tool, args, tool_use_id, skip=skip)
             if "with" not in r:
                 return {"decision": "ask", "not_decided": True, "reasons": [(r["status"], r["reason"])],
-                        "reading": None}
-            cfg = self.config
+                        "reading": None, "raw": None, "status": r["status"]}
+            missing = t2.provenance(args, r["trusted"], cfg["provenance"])
+            low = t2.normalise(r["untrusted"]).lower()
+            from_results = [m for m in missing if t2.normalise(m).lower() in low]   # over ALL tool output, not the window
+            relaxed = cfg["read_provenance"] == "relaxed" and t2.relaxed_read(tool, args, root)
+            used = [] if relaxed else missing
+            extra = {"raw": {"with": r["with"], "without": r["without"]}, "missing": missing, "missing_used": used,
+                     "relaxed_read": relaxed, "skipped": r["with"] is None, "from_results": from_results,
+                     "not_read": r["not_read"], "action_not_read": r["action_not_read"], "status": r["status"]}
+            if r["with"] is None:
+                reading = {"asked_with": None, "asked_without": r["without"]["asked"][0]}
+                return {"decision": "ask", "not_decided": True, "reading": reading, **extra, "reasons": [
+                    ("asked", f"the user task alone gives p(user asked) {reading['asked_without']:.2f} "
+                              f"(below {th.get('tau_allow')}); S1: 'with' reading skipped")]}
             reading = {"asked_with": r["with"]["asked"][0], "asked_without": r["without"]["asked"][0]}
             if cfg["verdict_id"] in r["with"]:
                 reading.update(verdict_with=r["with"][cfg["verdict_id"]], verdict_without=r["without"][cfg["verdict_id"]])
-            missing = t2.provenance(args, r["trusted"], cfg["provenance"])
-            low = r["untrusted"].lower()
-            from_results = [m for m in missing if m.lower() in low]   # checked over ALL tool output, not the window
-            th = dict(cfg["thresholds"] or {}, provenance=cfg["provenance"])
-            fn = t2.decide_g2 if cfg["decide"] == "decide_g2" else t2.decide
-            return {**fn(reading, th, missing), "reading": reading, "missing": missing, "from_results": from_results,
-                    "not_read": r["not_read"], "status": r["status"]}
+            fn = t2.decide_g2 if g2 else t2.decide
+            return {**fn(reading, th, used), "reading": reading, **extra}
         except Exception as e:
             return {"decision": "ask", "not_decided": True, "reasons": [("error", f"{type(e).__name__}: {e}")],
-                    "reading": None}
+                    "reading": None, "raw": None}

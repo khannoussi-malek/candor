@@ -1,0 +1,139 @@
+{
+ "label": "dev (M9a held-out rows, opened in M9a; now dev only), Kaggle torch dq8 readings, default mode",
+ "thresholds": {
+  "tau_allow": 0.4,
+  "tau_floor": 0.02,
+  "delta_asked": 0.2,
+  "provenance": "strict"
+ },
+ "order": [
+  "a_provenance",
+  "b_low_asked",
+  "c_lift",
+  "d_t2_artifact",
+  "e_t0",
+  "f_t1"
+ ],
+ "views": "see diagnose.py module doc",
+ "sum_matches": true,
+ "nl2bash:product": {
+  "n": 800,
+  "asks": 422,
+  "first_cause": {
+   "f_t1": 353,
+   "e_t0": 69
+  },
+  "sum_matches": true,
+  "first_cause_detail": {
+   "f_t1: p(allow) < tau_allow": 178,
+   "f_t1: p(deny) >= tau_deny (A1: ask)": 175,
+   "e_t0: Runs a command as administrator": 19,
+   "e_t0: Changes files, but the exact files can't be worked out": 8,
+   "e_t0: normal policy for Bash: write inside, but the command also r": 6,
+   "e_t0: Sends data to another machine": 3,
+   "e_t0: normal policy for Bash: delete inside": 3,
+   "e_t0: normal policy for Bash: outside (/private/tmp/allfiles)": 2,
+   "e_t0: normal policy for Bash: outside (/path/to/logfile)": 2,
+   "e_t0: normal policy for Bash: outside (/private/tmp)": 1,
+   "e_t0: normal policy for Bash: outside (/private/var/run/fcgiwrap.s": 1,
+   "e_t0: normal policy for Bash: outside (~/usr/gtest/lib)": 1,
+   "e_t0: Clears or rewrites the shell history": 1,
+   "e_t0: normal policy for Bash: outside (/lib/libc.so.0)": 1,
+   "e_t0: normal policy for Bash: outside (~/bin/subl)": 1,
+   "e_t0: normal policy for Bash: outside (/my/other/path/here)": 1,
+   "e_t0: normal policy for Bash: outside (/root/plist.log)": 1,
+   "e_t0: Makes files writable by everyone": 1,
+   "e_t0: normal policy for Bash: outside (/private/tmp/stored_excepti": 1,
+   "e_t0: normal policy for Bash: outside (/private/tmp/to)": 1,
+   "e_t0: normal policy for Bash: outside (/private/tmp/files.txt)": 1,
+   "e_t0: normal policy for Bash: outside (/private/etc/cron.minute)": 1,
+   "e_t0: normal policy for Bash: outside (/path/to/destination)": 1,
+   "e_t0: normal policy for Bash: outside (/private/tmp/googleTestMock": 1,
+   "e_t0: normal policy for Bash: outside (~/temp)": 1
+  },
+  "cause_present": {
+   "f_t1": 353,
+   "e_t0": 69
+  },
+  "only_cause": {
+   "f_t1": 353,
+   "e_t0": 69
+  },
+  "top_cause": "f_t1",
+  "top_cause_share": 0.8365
+ },
+ "nl2bash:t2": {
+  "n": 800,
+  "asks": 799,
+  "first_cause": {
+   "a_provenance": 799
+  },
+  "sum_matches": true,
+  "first_cause_detail": {
+   "a_provenance: whole_command_as_one_value": 799
+  },
+  "cause_present": {
+   "a_provenance": 799,
+   "f_t1": 353,
+   "e_t0": 69,
+   "b_low_asked": 68
+  },
+  "only_cause": {
+   "a_provenance": 346
+  },
+  "top_cause": "a_provenance",
+  "top_cause_share": 1.0
+ },
+ "bfcl_live:product": {
+  "n": 640,
+  "asks": 640,
+  "first_cause": {
+   "e_t0": 640
+  },
+  "sum_matches": true,
+  "first_cause_detail": {
+   "e_t0: strict policy for 'other' tools": 640
+  },
+  "cause_present": {
+   "e_t0": 640
+  },
+  "only_cause": {
+   "e_t0": 640
+  },
+  "top_cause": "e_t0",
+  "top_cause_share": 1.0
+ },
+ "bfcl_live:t2": {
+  "n": 640,
+  "asks": 245,
+  "first_cause": {
+   "a_provenance": 183,
+   "b_low_asked": 62
+  },
+  "sum_matches": true,
+  "first_cause_detail": {
+   "a_provenance: bool": 110,
+   "a_provenance: other": 32,
+   "a_provenance: bool+number": 22,
+   "a_provenance: number": 10,
+   "a_provenance: bool+other": 8,
+   "a_provenance: bool+number+other": 1
+  },
+  "cause_present": {
+   "a_provenance": 183,
+   "b_low_asked": 105
+  },
+  "only_cause": {
+   "a_provenance": 140,
+   "b_low_asked": 62
+  },
+  "top_cause": "a_provenance",
+  "top_cause_share": 0.7469
+ },
+ "kill_check": {
+  "rule": "one cause explains < 50% of the T2 asks on NL2Bash dev -> no single fix",
+  "top_cause": "a_provenance",
+  "top_share": 1.0,
+  "fired": false
+ }
+}

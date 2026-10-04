@@ -5,6 +5,7 @@ Connects Claude Code to the jevgate engine. Before **every** tool call, Claude C
 ## Files
 - `gate.sh`: the hook. It uses only `bash`, `jq` and `curl` (all built into macOS).
 - `settings.example.json`: the hook config plus the **backstop** deny rules.
+- `jevgate.py` + `test_jevgate.py`: `install claude-code [--sandbox]` and `doctor` (M7s).
 - `test_gate.py`: 26 checks against a real engine, plus a dead, broken and slow fake engine, git-status checks (incl. a repo whose config tries to make the gate run a program), and shadow mode.
 
 ## Install (for one project)
@@ -16,11 +17,31 @@ Connects Claude Code to the jevgate engine. Before **every** tool call, Claude C
 ⚠️ While the engine is **down**, every tool call is **blocked**, even reads. This is on purpose (fail-closed). The block message tells Claude and you how to start the engine.
 
 ### Try it first in shadow (log-only) mode
+The login agent (`shadow.py agent install`, launchd) **works on this Mac only**: 4 launchd points are UNCLEAR (`~` expansion in the plist, same-path logs, legacy `load/unload`, login vs boot start); see the [main README](../../README.md#quickstart-jevgate-on-a-mac-m9a) and `research_notes/M9a-product/R1_R2.md`.
+
 Add `"env": {"JEVGATE_MODE": "shadow"}` to the project's `.claude/settings.json`.
 - The gate then sends every call to the engine, which logs its answer, but the gate **never allows, asks or blocks**. Claude Code's normal permission flow decides, and the gate stays silent even when the engine is down.
 - Verified live: a command T1 denies still ran.
 - After a few days, `python -m engine.decision_log engine/logs/decisions.jsonl` shows what the gate *would* have done: answers per tool and tier, the share of "ask", latency, and whether the log chain is intact.
 - Remove the `env` line to enforce.
+
+## Sandbox mode (M7s, experimental)
+Runs Claude Code's built-in Bash box (macOS Seatbelt) around every Bash call, with no way out. Two steps, in the project folder:
+1. `python ~/try/jev/doors/claude_code/jevgate.py install claude-code --sandbox`
+2. `python ~/try/jev/doors/claude_code/jevgate.py doctor` (must print `doctor: OK`; exit 1 = not safe)
+
+What `install --sandbox` writes (real paths, `pwd -P`):
+- `<project>/.claude/settings.json`: the hooks and deny backstop above, plus `sandbox`: `enabled`, `failIfUnavailable: true`, `allowUnsandboxedCommands: false`, `network.allowedDomains: []` (no host at all), `filesystem.denyRead` and `credentials.files` for `~/.jevgate`, `~/.claude/projects`, `~/.ssh`, `~/.aws`, and `credentials.envVars` (deny) for common secret names plus every env var name with TOKEN/SECRET/PASSWORD/API_KEY/... in it at install time.
+- `~/.claude/settings.json`: only `sandbox.network.strictAllowlist: true` (Claude Code ignores it in project files). This also applies to other projects where the box is on: there, a host not on the list is refused instead of asked.
+- Without `--sandbox`: hooks + backstop only (same as step 2 of the normal install).
+
+`doctor` merges user, project, local and managed settings (objects merge, arrays add up) and fails when: the box is off or not required; unsandboxed calls are allowed; any scope has `excludedCommands`; `allowedDomains` is missing; `strictAllowlist` is not in user/managed settings; `allowLocalBinding`, unix sockets, Apple Events, weaker isolation or `filesystem.disabled` are on; or a protected path is not denied by its real path, or is re-opened by an `allowRead`. `--json` prints the same as JSON.
+
+Limits:
+- `doctor` cannot see `claude --settings ...` or server-managed settings.
+- **The box can still talk to the macOS Keychain service** (`com.apple.SecurityServer` is allowed in Claude Code's own Seatbelt profile; no setting removes it). See [experiments/m7s-sandbox/box](../../experiments/m7s-sandbox/box/README.md).
+- Commands that need the network fail (empty allow-list). `git config` writes fail (`.git/config` is protected). Plain `mktemp` failed in the srt test.
+- Edit/Write/Read tools and hooks run outside the box: the gate and the deny rules still guard them.
 
 ## How it maps
 | Engine answer | Hook output | What happens |

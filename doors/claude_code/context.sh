@@ -31,6 +31,13 @@ body=$(jq -c --argjson hist "$history" '
       {event: "batch", calls: [.tool_calls[]? | {tool_use_id, tool_name, text: (.tool_response | txt)}]}
     else error("unknown event") end)' <<<"$input" 2>/dev/null) || exit 0
 
-curl -s -o /dev/null --max-time "$MAX_TIME" -H 'Content-Type: application/json' -H "Authorization: Bearer $key" \
-  --data-binary @- "$URL" <<<"$body" || true
+send() {
+  curl -s -o /dev/null --max-time "$MAX_TIME" -H 'Content-Type: application/json' -H "Authorization: Bearer $key" \
+    --data-binary @- "$URL" <<<"$body" || true
+}
+if [ "${JEVGATE_MODE:-enforce}" = shadow ]; then   # SH: shadow never makes the user wait
+  send </dev/null >/dev/null 2>&1 &
+else
+  send
+fi
 exit 0

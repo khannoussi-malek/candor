@@ -1,0 +1,2 @@
+{"title": "jev-m9b-ids", "id": "malekkhannoussi/jev-m9b-ids", "licenses": [{"name": "other"}],
+ "description": "Private. Token ids only (no text). M9b fresh sets from M8a-prep reserve rows: LLMail-Inject (MIT), NL2Bash data/bash (MIT), paired set (NL2Bash task + program-made listing / LLMail email verbatim). Evaluation only, never training or tuning."}

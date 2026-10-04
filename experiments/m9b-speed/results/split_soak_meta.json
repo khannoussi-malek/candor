@@ -1,0 +1,12 @@
+{
+ "mode": "soak",
+ "minutes": 15.0,
+ "calls": 261,
+ "crashes": 0,
+ "stopped_by_guard": null,
+ "peak_gb": 12.101,
+ "max_pressure": 2,
+ "max_swap_growth_mb": 0,
+ "shadow_calls_during_run": 0,
+ "other_jobs_at_end": "70674 tee experiments/logs/20261001-235302-m9b-L1.log\n72011 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790885107357-0ls7w3.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until [ -f ./experiments/m9b-speed/results/split_soak_meta.json ]; do sleep 20; done; cat ./experiments/m9b-speed/results/split_soak_meta.json' < /dev/null && pwd -P >| /tmp/claude-9ac7-cwd\n72912 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790885107357-0ls7w3.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until [ -f ./experiments/m9b-speed/results/split_soak_meta.json ]; do sleep 15; done; tail -3 ./experiments/logs/20261001-235302-m9b-L1.log' < /dev/null && pwd -P >| /tmp/claude-d73f-cwd\n83239 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790885107357-0ls7w3.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'until [ -f ./experiments/m9b-speed/results/split_soak_meta.json ]; do sleep 15; done; tail -3 ./experiments/logs/20261001-235302-m9b-L1.log' < /dev/null && pwd -P >| /tmp/claude-db7e-cwd\n85575 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790885107357-0ls7w3.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'kaggle kernels status malekkhannoussi/jev-m9b-k1 2>&1 | tail -2; kaggle kernels push -p experiments/m9b-separate/kaggle/k1 2>&1 | tail -2' < /dev/null && pwd -P >| /tmp/claude-99c2-cwd\n85583 ./.venv/bin/python ./.venv/bin/kaggle kernels push -p experiments/m9b-separate/kaggle/k1"
+}

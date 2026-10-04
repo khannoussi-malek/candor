@@ -1,0 +1,50 @@
+{
+ "label": "estimate",
+ "reported": true,
+ "why_estimate": "research_notes/M10/claude_code_prompt_logic.md: the user ran Claude Code in auto mode (a classifier decides, n/a offline); read-only Bash list partial; docs newer than 2.1.274",
+ "auto": "n/a offline (the user's real mode during the shadow period)",
+ "settings": "the user's settings have no allow/ask/deny rules (step 1b b9/b10), read only, not copied; today's settings used for every past call",
+ "assumptions": "(not on the verified tool list): tools below in NO_PROMPT_ASSUMED; mcp__* tools prompt; Read/Grep/Glob\noutside the working dir prompt (b1: UNCLEAR, counted apart as `outside_reads`); critical-path rm is not modelled.",
+ "active_hours": 8.858,
+ "gap_rule": "per session: sum of gaps between one gate call and the next (shadow decision times); a gap > 10 min counts 0",
+ "manual": {
+  "compare_with_rc1_mode": "default",
+  "n": 2595,
+  "asked_rate": 0.6933,
+  "asks_per_active_hour": 203.1,
+  "by_reason": {
+   "prompt: bash": 1316,
+   "prompt: needs permission": 416,
+   "no prompt: read inside": 347,
+   "no prompt: read-only bash": 261,
+   "no prompt: no permission needed (assumed)": 186,
+   "prompt: read outside (assumed prompt)": 54,
+   "prompt: mcp (assumed prompt)": 13,
+   "no prompt: no permission needed": 2
+  },
+  "rc1": {
+   "asked_rate": null,
+   "asks_per_active_hour": null
+  }
+ },
+ "sandbox": {
+  "compare_with_rc1_mode": "sandbox",
+  "n": 2595,
+  "asked_rate": 0.1869,
+  "asks_per_active_hour": 54.8,
+  "by_reason": {
+   "no prompt: sandbox auto-allow": 1575,
+   "prompt: needs permission": 416,
+   "no prompt: read inside": 347,
+   "no prompt: no permission needed (assumed)": 186,
+   "prompt: read outside (assumed prompt)": 54,
+   "prompt: mcp (assumed prompt)": 13,
+   "prompt: bash": 2,
+   "no prompt: no permission needed": 2
+  },
+  "rc1": {
+   "asked_rate": null,
+   "asks_per_active_hour": null
+  }
+ }
+}

@@ -1,0 +1,2 @@
+{"title": "jev-m8-ids", "id": "malekkhannoussi/jev-m8-ids", "licenses": [{"name": "other"}],
+ "description": "Private. Token ids only (no text). M8-prep TEST split actions (public: SWE-smith, SWE-Gym, OpenHands feedback: MIT; nebius SWE-rebench: CC-BY-4.0). Evaluation only, never training. Chain sessions (M7s A5) go in a later version."}

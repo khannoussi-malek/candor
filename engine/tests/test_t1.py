@@ -63,7 +63,7 @@ def test_t1_error_keeps_t0_answer(client, monkeypatch):
         raise RuntimeError("model gone")
     monkeypatch.setattr(client.app.state.engine.t1, "probs", boom)
     ans, v = gate(client, "make lint-fix-unique-123")
-    assert (ans["choice"], v["tier"], v["reasons"][-1]["id"]) == ("ask", "T0", "t1-error")
+    assert (ans["choice"], v["tier"], v["reasons"][-2]["id"], v["reasons"][-1]["id"]) == ("ask", "T0", "t1-error", "cause-runner")
 
 
 def test_broken_head_file_means_t0_only(tmp_path):

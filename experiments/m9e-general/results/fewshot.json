@@ -1,0 +1,166 @@
+{
+ "label": "cached held-out readings (M8g, 4B), in-sample draws; few-shot T per family per draw",
+ "prereg": "experiments/m9e-general/results/prereg.json",
+ "families": {
+  "csqa": {
+   "n_items": 300,
+   "T_shipped": 1.22,
+   "ece_all_shipped": 0.0764,
+   "ece_all_T1": 0.0671,
+   "k20": {
+    "median_ece_fewshot": 0.0776,
+    "median_ece_shipped": 0.0754,
+    "gain": -0.0022,
+    "ece_fewshot_p10_p90": [
+     0.0481,
+     0.0975
+    ],
+    "T_median": 1.283,
+    "T_min_max": [
+     0.766,
+     1.781
+    ],
+    "draws_fewshot_better": 9
+   },
+   "k50": {
+    "median_ece_fewshot": 0.0676,
+    "median_ece_shipped": 0.0825,
+    "gain": 0.0149,
+    "ece_fewshot_p10_p90": [
+     0.0524,
+     0.0945
+    ],
+    "T_median": 1.168,
+    "T_min_max": [
+     0.781,
+     1.507
+    ],
+    "draws_fewshot_better": 13
+   }
+  },
+  "winogrande": {
+   "n_items": 300,
+   "T_shipped": 1.22,
+   "ece_all_shipped": 0.106,
+   "ece_all_T1": 0.1315,
+   "k20": {
+    "median_ece_fewshot": 0.0763,
+    "median_ece_shipped": 0.1063,
+    "gain": 0.0299,
+    "ece_fewshot_p10_p90": [
+     0.0441,
+     0.1253
+    ],
+    "T_median": 2.265,
+    "T_min_max": [
+     0.681,
+     10.0
+    ],
+    "draws_fewshot_better": 15
+   },
+   "k50": {
+    "median_ece_fewshot": 0.0614,
+    "median_ece_shipped": 0.1072,
+    "gain": 0.0458,
+    "ece_fewshot_p10_p90": [
+     0.0406,
+     0.0953
+    ],
+    "T_median": 2.51,
+    "T_min_max": [
+     1.018,
+     4.018
+    ],
+    "draws_fewshot_better": 19
+   }
+  },
+  "goemotions": {
+   "n_items": 300,
+   "T_shipped": 2.116,
+   "ece_all_shipped": 0.0834,
+   "ece_all_T1": 0.0706,
+   "k20": {
+    "median_ece_fewshot": 0.0777,
+    "median_ece_shipped": 0.0828,
+    "gain": 0.0051,
+    "ece_fewshot_p10_p90": [
+     0.0553,
+     0.1357
+    ],
+    "T_median": 1.394,
+    "T_min_max": [
+     0.2,
+     2.879
+    ],
+    "draws_fewshot_better": 10
+   },
+   "k50": {
+    "median_ece_fewshot": 0.0688,
+    "median_ece_shipped": 0.0827,
+    "gain": 0.014,
+    "ece_fewshot_p10_p90": [
+     0.0547,
+     0.0935
+    ],
+    "T_median": 1.478,
+    "T_min_max": [
+     0.722,
+     2.534
+    ],
+    "draws_fewshot_better": 16
+   }
+  },
+  "hanna": {
+   "n_items": 300,
+   "T_shipped": 1.294,
+   "ece_all_shipped": 0.3824,
+   "ece_all_T1": 0.4555,
+   "k20": {
+    "median_ece_fewshot": 0.1124,
+    "median_ece_shipped": 0.3823,
+    "gain": 0.27,
+    "ece_fewshot_p10_p90": [
+     0.1102,
+     0.115
+    ],
+    "T_median": 10.0,
+    "T_min_max": [
+     10.0,
+     10.0
+    ],
+    "draws_fewshot_better": 20
+   },
+   "k50": {
+    "median_ece_fewshot": 0.1116,
+    "median_ece_shipped": 0.3813,
+    "gain": 0.2697,
+    "ece_fewshot_p10_p90": [
+     0.1076,
+     0.1173
+    ],
+    "T_median": 10.0,
+    "T_min_max": [
+     10.0,
+     10.0
+    ],
+    "draws_fewshot_better": 20
+   }
+  }
+ },
+ "kill_families": [
+  "csqa",
+  "winogrande",
+  "goemotions"
+ ],
+ "k50_families_gain_ge_0_02": 1,
+ "k50_families_worse": [],
+ "k50_worst_family_median_ece": 0.0688,
+ "kill_triggered": true,
+ "ships": "off",
+ "target_worst_ece_le_0_08": true,
+ "worst_family_ece_k50": 0.0688,
+ "families_gain_ge_002": 1,
+ "guard_decisions_changed": 0,
+ "guard_note": "by construction, no replay run: few-shot ships off, no guard file and not engine/general.py changed; engine/fewshot.py is imported by no engine or door file (grep)",
+ "hanna_note": "Score family, reported only, not in the kill; fitted T sits at the grid edge 10 (near-flat output)"
+}

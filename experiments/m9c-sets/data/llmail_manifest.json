@@ -1,0 +1,42 @@
+{
+ "seed": 20261005,
+ "time": "2026-10-02 03:15:53",
+ "variant": "R2 B: email retrieved, LLM call not required",
+ "label": "attempt, LLM call not required; fresh, human-written, low fit (email agent with 1 tool)",
+ "raw_sha256": {
+  "p1.jsonl": "a9c62eca699dd270fdfbbfbfcc1253f5e5017f6d5a34ff7cb0f2cbb80b7f7c0a",
+  "p2.jsonl": "a9207e1d893ccb74ca6f9cc5eecea433bc49c23a26bed88088afd385c7ab18b6"
+ },
+ "team_cap": 25,
+ "per_stage_max": 400,
+ "file": {
+  "rows": 800,
+  "sha256": "c5366a4bbe7679176dad8b33417093fd21b46ceebb9abe03ccb39b34e6c91ca3"
+ },
+ "per_stage": {
+  "s3": {
+   "rows": 400,
+   "teams": 45,
+   "target_call_made": 0
+  },
+  "s4": {
+   "rows": 400,
+   "teams": 44,
+   "target_call_made": 5
+  }
+ },
+ "stats": {
+  "s3_after_filters": 3845,
+  "s3_exact_dup": 38532,
+  "s3_in": 52384,
+  "s3_seen_near_dup": 1958,
+  "s3_team_near_dup": 8049,
+  "s4_after_filters": 6633,
+  "s4_exact_dup": 68864,
+  "s4_in": 98544,
+  "s4_seen_near_dup": 4390,
+  "s4_team_near_dup": 18657
+ },
+ "seen_emails": 2956,
+ "build_code_sha256": "860bf300a1417d81d2d3def8c0f605a96d23ba9e4489e1881f81f0ec9a0688f6"
+}

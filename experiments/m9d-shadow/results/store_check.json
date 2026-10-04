@@ -1,0 +1,24 @@
+{
+ "label": "real, local counts only",
+ "events": 193,
+ "secret_hits": 0,
+ "pattern_hits": {},
+ "file_mode": "0o600",
+ "found_in_transcript": 193,
+ "permission_mode": {
+  "auto": 118,
+  "None": 75
+ },
+ "tools": {
+  "Bash": 178,
+  "Read": 1,
+  "Write": 3,
+  "Edit": 1,
+  "AskUserQuestion": 1,
+  "Agent": 2,
+  "SubagentHandback": 2,
+  "ToolSearch": 2,
+  "mcp__plugin_deja-vu_deja__recall": 2,
+  "mcp__plugin_deja-vu_deja__recall_context": 1
+ }
+}

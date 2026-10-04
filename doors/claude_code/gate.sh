@@ -3,15 +3,23 @@
 # Translates the hook input into a Jev gate question, asks the local engine, and turns the
 # answer into a hook decision. FAIL-CLOSED: Claude Code lets the tool run on a timeout, crash,
 # exit 1 or bad JSON, so every problem here ends in exit 2 (the only exit code that blocks).
+# SHADOW (JEVGATE_MODE=shadow, SH S0): log only. Never blocks, never waits: every problem exits 0 and is
+# counted in $JEVGATE_SHADOW_DIR/missed.tsv; the engine call runs in the background.
 set -o pipefail
 URL="${JEVGATE_URL:-http://127.0.0.1:8765}/v1/systemone"
-MAX_TIME="${JEVGATE_MAX_TIME:-5}"   # keep well under the hook "timeout" in settings (30 s)
+MAX_TIME="${JEVGATE_MAX_TIME:-8}"   # M9b L3: engine deadline 4 s + margin; well under the hook "timeout" (30 s, R1)
 KEY_FILE="${JEVGATE_KEY_FILE:-$HOME/.jevgate/door.key}"   # made by the engine at start (0600)
+SHADOW_DIR="${JEVGATE_SHADOW_DIR:-$HOME/.jevgate/shadow}"
 
 block() {
   echo "jevgate: blocked because $1. Start the engine: cd ~/try/jev && .venv/bin/uvicorn engine.server:app --port 8765" >&2
   exit 2
 }
+miss() {   # shadow: one line per hook call the engine did not answer (time, reason); never fails
+  { mkdir -p -m 700 "$SHADOW_DIR" && printf '%s\t%s\n' "$(date -u +%FT%TZ)" "$1" >>"$SHADOW_DIR/missed.tsv"; } 2>/dev/null
+  return 0
+}
+[ "${JEVGATE_MODE:-enforce}" = shadow ] && block() { miss "$1"; exit 0; }
 trap 'block "the gate script failed"' ERR
 
 input=$(cat) || block "the hook input could not be read"
@@ -43,9 +51,19 @@ req=$(jq -ce --arg pd "${CLAUDE_PROJECT_DIR:-}" --argjson gs "$git_status" '{
 }' <<<"$input") || block "the hook input is not valid JSON"
 
 if [ "${JEVGATE_MODE:-enforce}" = shadow ]; then
-  # log-only: the engine logs its answer, Claude Code's normal permission flow decides (no output = no decision)
-  curl -sf --max-time "$MAX_TIME" -H 'Content-Type: application/json' -H "Authorization: Bearer $key" \
-    --data-binary "$req" "$URL" >/dev/null || true
+  # log-only: the engine logs its answer, Claude Code's normal permission flow decides (no output = no decision).
+  # Sent in the background so a slow or hung engine never makes the user wait.
+  # .env guard (user rule, until S1 scrub lands): a call that names a .env file is logged without its text.
+  req=$(jq -c 'def envish: type == "string" and test("(^|[/\\s\"'"'"'])\\.env([./\\s\"'"'"']|$)");
+    if [.state.action.input | .. | select(envish)] | length > 0
+    then .state.action.input |= with_entries(if (.value | envish) and (.key | test("path$") | not)
+                                             then .value = "[REDACTED: names a .env file]" else . end)
+         | .state.action.input |= with_entries(if .key | test("^(content|old_string|new_string|edits|new_source)$")
+                                               then .value = "[REDACTED: .env text]" else . end)
+    else . end' <<<"$req") || block "the .env guard failed"
+  { curl -sf --max-time "$MAX_TIME" -H 'Content-Type: application/json' -H "Authorization: Bearer $key" \
+      --data-binary @- "$URL" <<<"$req" || miss "the engine did not answer (down, slow, or HTTP error)"; } \
+    </dev/null >/dev/null 2>&1 &
   exit 0
 fi
 

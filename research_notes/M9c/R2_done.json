@@ -1,0 +1,7 @@
+{"step": "R2", "done": true, "time": "2026-10-02", "note": "brief names no done-file path; builder B checks this before F3",
+ "feasible": true,
+ "feasible_variant": "B (email retrieved, LLM call NOT required): s3 683 rows / 58 teams, s4 658 rows / 59 teams after near-dup rule, seen-exclusion and cap 25",
+ "variant_A_target_call_only": {"s3": 3, "s4": 26, "teams": "3 / 2", "feasible": false},
+ "variant_C_all_submissions": {"s3": 811, "s4": 712},
+ "label_to_write_in_llmail_json": "attempt, LLM call not required",
+ "note_file": "research_notes/M9c/R2_llmail_count.md", "data": "research_notes/M9c/r2_llmail_count.json"}

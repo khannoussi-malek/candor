@@ -1,0 +1,2 @@
+{"title": "jev-m8c-policy", "id": "malekkhannoussi/jev-m8c-policy", "licenses": [{"name": "other"}],
+ "description": "Private. Token ids of M8c task-policy writer prompts built from published task texts (OpenHands feedback / SWE-smith / SWE-Gym / SWE-rebench (MIT/Apache/CC-BY as listed in data/real_agent), InjecAgent MIT, AgentDojo MIT). Evaluation only, never training."}

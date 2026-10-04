@@ -1,0 +1,7 @@
+{"step": "R1", "done": true, "time": "2026-10-02", "note": "brief names no done-file path; this is the file builder A checks before T3",
+ "shell_safety_v2_generator": "UNIDENTIFIABLE",
+ "question_J_triggered": true,
+ "reason": "card says only 'A synthetic dataset'; no model/method/repo found; v2 is now named shell-safety-v1.1 (same data, sha256 equal)",
+ "c3_allowed_rows": "tldr-pages (CC-BY-4.0) and NL2Bash/ALFA rows after removing overlap with NL2Bash reserve, M9a, M9b, P2, N3; no LinuxCommands, no NL2CMD, no Shell Safety rows",
+ "alfa_train_overlap_with_nl2bash_reserve": "2417/3151 exact (77%)",
+ "note_file": "research_notes/M9c/R1_shell_safety_and_nl2sh.md"}

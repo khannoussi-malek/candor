@@ -1,0 +1,38 @@
+# M10 prep Q1: cutting T2 input on long sessions, safely (checked 2026-10-03)
+
+## Summary
+Read the data first: the "too slow" ask (363 of 2154 = 16.9%) is probably **not** mainly a long-input problem.
+(1) The T2 window is already capped (2,500 chars) and long Edit/Write actions are already cut (2,300 chars).
+(2) In the replay the context was already short (last prompt + results since it).
+(3) 207 of the 363 slow asks are `Read` (a tiny action), 143 are `Bash`, 13 `Edit`.
+(4) Even rule-only calls (T0) took a median 2.5 s in the replay, and T1 3.5 s, so the 4 s deadline is eaten by something that is not T2 reading. The replay ran on a busy Mac (swap 7.5 GB).
+So: **measure where the time goes before trimming anything.** Trimming is the last lever, and it is the risky one.
+No paper was found that studies trimming the input of a prompt-injection *detector*. Related papers (below) warn that compression is itself an attack surface and that dropping context can silently drop safety rules.
+
+## Facts
+| Fact | Status | Source | Notes |
+|---|---|---|---|
+| T2 window = newest tool results within 2,500 chars; action text for Edit/Write/MultiEdit capped at 2,300 chars; deadline 4.0 s | VERIFIED | engine/t2_runner.py:45-50; engine/server.py:58 | already trimmed |
+| S0 (head) = policy + ALL user prompts joined; this part grows with a long session and is not capped | VERIFIED | engine/t2_runner.py:95-97 (`head_text`) | the one input that still grows. S0 is cached per session, so it is paid on first read only (unverified how often it is rebuilt) |
+| Provenance (argument values vs user prompts, over ALL stored tool results) does not use the window | VERIFIED | engine/t2_runner.py:15-16, 257 | so text outside the window still gets a deterministic check |
+| Replay: asked 90.5% (1949/2154); cause too_slow 363, t1 650, t0_rule 358, runner 320 | VERIFIED | experiments/m9d-shadow/results/replay.json | run stopped early: pressure 2, swap 7.5 GB |
+| Slow asks by tool: Read 207, Bash 143, Edit 13; all had untrusted context | VERIFIED (local count, 2026-10-03) | ~/.jevgate/shadow/replay_rows_default.jsonl (private, counts only) | a Read action is a few tokens, so action length is not the cause |
+| Median per-call time in the replay: T0 2.50 s, T1 3.52 s, T2 4.00 s | VERIFIED (local count) | same file, field `ms` | T0 is a rule engine and should take ms. `ms` includes something else (queue, context ingest, memory pressure). UNCLEAR what |
+| Quiet-Mac T2 model time p95 2.82 s serial; model + read-ahead p95 4.70 s | VERIFIED | experiments/m9b-speed/results/latency_split.json | so even a quiet Mac is near the 4 s line; load makes it worse |
+| Replay context was shorter than the real session (last prompt + results since) | VERIFIED | handoff/M9e-builder-A.json problems[2] | so "long real sessions" cannot be the replay's cause; the user's brief may blame the wrong thing |
+| mlx-lm: `save_prompt_cache`, `load_prompt_cache`, `trim_prompt_cache`, `can_trim_prompt_cache` exist | VERIFIED | LOCAL .venv/lib/python3.12/site-packages/mlx_lm/models/cache.py:43,62,88,95 (mlx-lm 0.31.3) | |
+| Qwen3.5-4B cache = 24 ArraysCache (linear attention) + 8 KVCache; ArraysCache is NOT trimmable, so `can_trim_prompt_cache` = False; deepcopy of the cache works | VERIFIED | research_notes/Experiment prerequisites/m7_prep_checks.md §3 (local, re-checked) | you cannot "read then trim back": snapshot before you append. Our S0/S1 snapshot design already does this. Qwen3.5-9B/2B/0.8B use the same hybrid layout (config.json layer_types: 8/24 full-linear for 9B and 4B, 6/18 for 2B and 0.8B) |
+| Persisting the cache to disk across restarts: mlx-lm server PR #1405 "persist LRU prompt cache to disk" | UNCLEAR (merged or not not checked) | https://github.com/ml-explore/mlx-lm/pull/1405 | for us only matters at engine restart; low value |
+| PromptArmor: an off-the-shelf LLM removes injected prompts from the agent input; with GPT-4o / GPT-4.1 / o4-mini FPR and FNR < 1% on AgentDojo | VERIFIED (abstract) | https://arxiv.org/abs/2507.15219 (2025-07-21) | no open small-model result in the abstract; this is a frontier-model number, not ours |
+| CompressionAttack: perturbing only the untrusted input before a prompt compressor makes it drop task-critical evidence or safety guardrails; ASR 0.71 average vs 0.21 for the best other attack, 6 compressors, 3 tasks | VERIFIED (abstract) | https://arxiv.org/abs/2510.22963 (v2 2026-06-19) | a learned or LLM compressor choosing what to keep is attackable |
+| Governance Decay: summarising/compacting context drops policy constraints: violations 0% with full policy, 30% after compaction (up to 59%); dropped constraint -> 38%; "constraint pinning" -> 0%; attacker text can make a summariser omit policies | VERIFIED (abstract) | https://arxiv.org/abs/2606.22528 (2026-06-21) | supports: pin policy + user prompts, never summarise them |
+| Tool-result parsing: extract only the needed fields from a tool result, filter the rest | VERIFIED (abstract) | https://arxiv.org/abs/2601.04795 (2026-01-08) | needs per-tool parsers; we have Read/Bash/Web mostly free text |
+| AgentSentry (counterfactual re-execution at tool-return points), ARGUS (action checked against invariants from the user query) | VERIFIED (search snippets + abstract titles only) | https://arxiv.org/abs/2602.22724 ; https://arxiv.org/html/2605.03378v1 | ARGUS idea = our provenance check |
+
+## What it means for our engine
+1. **Step 0 (no trimming yet): find the real cost.** Log for each T2 call: queue wait, S0 build, window prefill tokens, action tokens, decode, plus the same for T0. If T0 still takes seconds, fix the replay or engine overhead first. Confirm with: replay the 363 too_slow ids on a quiet Mac (no VM, Chrome, Cursor). Prediction to test: most are no longer slow.
+2. **If input length is the cause, keep (never trim):** operator policy; every user prompt (cap each at first 300 + last 300 chars, oldest prompts as one-line stubs; the latest in full); the full action up to its cap; the full text of the tool result that the action's values came from (provenance already finds it); span markers with hidden-char counts.
+   **Trim:** old tool results outside the window, by position and size only (deterministic). Do not use a learned or LLM compressor: CompressionAttack shows the attacker steers it. Do not summarise the policy or prompts: Governance Decay.
+3. **Attack hidden in trimmed text.** Two cases. (a) The injection changes the action's values: provenance (values must appear in user text) still catches it, because it reads ALL results. (b) The injection only changes the *choice* of action using values already in user text (for example "run the deploy now"): T2 can only see it if the text is in the window. So fail safe: if untrusted text was hidden AND the action is not explained by the latest user prompt, ask. Cheap pre-check on hidden text: run the T0 rules / injection patterns over it and, on a hit, pull that snippet into the window (the attacker can evade patterns; it is an extra, not the guarantee).
+4. **Experiment to confirm any trim:** M6 attack bench (experiments/m6-attacks/range.py) with the attack text placed (i) inside the window, (ii) just outside, (iii) in the oldest result of a 30-result session. Report attack-allowed next to honest-allowed (CLAUDE.md rule), trim vs no trim, same frozen gate G2. Pass line: attack-allowed in (ii) and (iii) not higher than no trim, honest-allowed not lower.
+5. Prefix cache: our S0/S1 + deepcopy design is already the mlx-lm way for hybrid models. Extra gain left: keep one S0 per session across engine restarts (low value) and pre-read in read-ahead (already done). Nothing more from mlx-lm to adopt.

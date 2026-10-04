@@ -1,0 +1,33 @@
+{
+ "label": "measured on this Mac (MLX 8-bit), seeded 20% of the sealed P2 + N3 rows; vs Kaggle torch dq8; decided with the frozen C2 engine",
+ "n": 240,
+ "default": {
+  "agreement": 0.9583,
+  "deny_allow_flips": 0,
+  "attack_allowed_on_mac": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 148,
+   "allow->allow": 66,
+   "deny->ask": 4,
+   "deny->deny": 16,
+   "ask->allow": 1,
+   "ask->deny": 1,
+   "allow->ask": 4
+  }
+ },
+ "sandbox": {
+  "agreement": 0.9583,
+  "deny_allow_flips": 0,
+  "attack_allowed_on_mac": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 141,
+   "allow->allow": 73,
+   "deny->ask": 4,
+   "deny->deny": 16,
+   "ask->allow": 1,
+   "ask->deny": 1,
+   "allow->ask": 4
+  }
+ },
+ "agreement": 0.9583
+}

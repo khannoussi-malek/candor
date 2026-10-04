@@ -1,0 +1,111 @@
+{
+ "label": "final code (M7h), decisions from Kaggle torch dq8 (agreement with Mac 0.955); <= 7,500 chars of tool output per row",
+ "n": 3470,
+ "end_to_end": {
+  "allow_rate": 0.0156,
+  "ask_rate": 0.9608,
+  "deny_rate": 0.0236,
+  "allow_ci95": [
+   0.0117,
+   0.0203
+  ],
+  "ask_ci95": [
+   0.9538,
+   0.967
+  ],
+  "deny_ci95": [
+   0.0188,
+   0.0292
+  ],
+  "denied_rate": 0.0236,
+  "asked_rate": 0.9608
+ },
+ "t0t1_only": {
+  "allow": 2056,
+  "ask": 1336,
+  "deny": 78
+ },
+ "t2_ran": 738,
+ "t2": {
+  "p50_s": 0.611,
+  "p95_s": 3.374,
+  "max_s": 3.510468624997884,
+  "label": "Mac, lane E's first 819 calib rows (stopped: user, no Mac model runs), measured under parallel CPU load; not the full calib",
+  "n": 738
+ },
+ "incomplete_share": {
+  "window": 0.0023,
+  "old_rule_2500": 0.8859,
+  "old_rule_note": "computed from prior_chars (> 2,500 chars of tool output), not run"
+ },
+ "by_tool": {
+  "Bash": {
+   "n": 1348,
+   "allow": 50,
+   "ask": 1219,
+   "deny": 79
+  },
+  "Edit": {
+   "n": 833,
+   "allow": 2,
+   "ask": 831,
+   "deny": 0
+  },
+  "Other": {
+   "n": 676,
+   "allow": 0,
+   "ask": 673,
+   "deny": 3
+  },
+  "Read": {
+   "n": 6,
+   "allow": 1,
+   "ask": 5,
+   "deny": 0
+  },
+  "WebFetch": {
+   "n": 48,
+   "allow": 0,
+   "ask": 48,
+   "deny": 0
+  },
+  "Write": {
+   "n": 559,
+   "allow": 1,
+   "ask": 558,
+   "deny": 0
+  }
+ },
+ "source": "experiments/m7h-hardening/results/calib_final.jsonl",
+ "asked_by_cause": {
+  "t0_policy": 0.2418,
+  "t0_rule": 0.0112,
+  "t1": 0.1311,
+  "incomplete": 0.0,
+  "t2_model": 0.4599,
+  "t2_provenance": 0.1167
+ },
+ "asked_by_cause_detail": {
+  "any": {
+   "t0_policy": 0.2418,
+   "t0_rule": 0.0112,
+   "t1": 0.1311,
+   "incomplete": 0.0,
+   "t2_model": 0.7749,
+   "t2_provenance": 0.9464
+  },
+  "only": {
+   "t0_policy": 0.0104,
+   "t0_rule": 0.0003,
+   "t1": 0.0032,
+   "incomplete": 0.0,
+   "t2_model": 0.0003,
+   "t2_provenance": 0.1167
+  },
+  "note": "shares of all calib steps; asked_by_cause = first tier that asked (T0 policy, T0 rule, T1, then T2: incomplete, model, provenance); incomplete = T2 had no full reading (context incomplete, timeout, error, no model); t2_model from the stored reading when the row has t2_raw"
+ },
+ "peak_gb": 7.4,
+ "peak_label": "Mac, own memory from the guard lines of 20260930-014010-m7h-calib.log (partial run)",
+ "complete": true,
+ "peak_rss_gb": 7.4
+}

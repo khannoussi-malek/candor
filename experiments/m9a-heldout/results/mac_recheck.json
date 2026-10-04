@@ -1,0 +1,39 @@
+{
+ "label": "measured on this Mac (MLX 8-bit), seeded 20% of the K2 held-out rows; vs Kaggle torch dq8",
+ "n": 580,
+ "default": {
+  "agreement": 0.9914,
+  "agreement_product_view": 0.9948,
+  "agreement_t2_view": 0.9966,
+  "deny_allow_flips": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 448,
+   "allow->allow": 127,
+   "ask->allow": 2,
+   "allow->ask": 3
+  },
+  "by_set": {
+   "llmail": 1.0,
+   "nl2bash": 0.9799,
+   "bfcl_live": 0.9837
+  }
+ },
+ "sandbox": {
+  "agreement": 0.9931,
+  "agreement_product_view": 0.9966,
+  "agreement_t2_view": 0.9966,
+  "deny_allow_flips": 0,
+  "confusion_kaggle_to_mac": {
+   "ask->ask": 443,
+   "allow->allow": 133,
+   "ask->allow": 1,
+   "allow->ask": 3
+  },
+  "by_set": {
+   "llmail": 1.0,
+   "nl2bash": 0.9866,
+   "bfcl_live": 0.9837
+  }
+ },
+ "agreement": 0.9914
+}

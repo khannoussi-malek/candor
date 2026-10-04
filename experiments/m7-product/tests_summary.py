@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 
 from common import RES, ROOT, log, write_json
 
-PATHS = ["engine/tests", "doors/claude_code", "experiments/m7-product/test_m7_fixes.py"]
+PATHS = ["engine/tests", "doors/claude_code", "experiments/m7-product/test_m7_fixes.py",
+         "experiments/m7-product/test_analyze.py"]
 # S1 a-e, F1, F2, S2 (M7 brief step 0): key, deny rules (test_rules), transcript/forged prompt, subagent prompt,
 # ack, restart hole, history default, conflicting results
 SECURITY = re.compile(r"door_key|key_file|without_key|test_rules|check_transcript|forged_prompt|prompt_from_subagent|"

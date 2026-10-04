@@ -1,0 +1,1 @@
+{"passed": 1054, "failed": 0, "skipped": 1, "log": "experiments/logs/20261001-162745-m9a-tests.log", "command": "python -m pytest engine/tests doors/claude_code -q", "time": "2026-10-01T16:28:49"}

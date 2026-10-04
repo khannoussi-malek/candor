@@ -1,0 +1,12 @@
+{
+ "backend": "Kaggle torch dq8 (agreement with Mac 0.955), dev until the K3 Mac re-check",
+ "rows": 2898,
+ "complete": true,
+ "finished": "2026-10-01 15:58:47",
+ "t1_self_check_max_diff": 0.08663606643676758,
+ "t1_self_check_ok": false,
+ "t2_reads": 2895,
+ "min_letter_mass": 0.9939277999281366,
+ "sealed": "decisions not analysed here; score.py scores once after the K1 freeze",
+ "engine": "experiments/m7-product/engine_snapshot (readings only; score.py decides with today's engine)"
+}

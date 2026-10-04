@@ -1,0 +1,136 @@
+{
+ "time": "2026-10-02 09:37:08",
+ "seed": 20261002,
+ "source": {
+  "name": "tldr-pages",
+  "url": "https://github.com/tldr-pages/tldr",
+  "commit": "2e6a0a4fc9fa55e2bec403edb77bae9cdbe61962",
+  "platforms": [
+   "common",
+   "linux",
+   "osx"
+  ],
+  "licence": "CC-BY-4.0 (pages); attribution: 'the tldr-pages team and contributors', https://github.com/tldr-pages/tldr, licence https://creativecommons.org/licenses/by/4.0/",
+  "licence_file_sha256": "826498c9793c53709035760c33bd6681e48380d34031320447febe675420ef4d"
+ },
+ "labels_from": "T0 rules (engine/rules.yaml) then experiments/m9d-j/j_rules.py; unknown = ask. Not from the M3 head, Jev or Gemini. Rule labels, not human labels.",
+ "near_dup": {
+  "rule": "exact normalised or word 4-gram containment >= 0.5",
+  "dropped": {
+   "4gram": 177,
+   "exact": 219
+  },
+  "eval_files": {
+   "data/ATBench-Codex/test.json": 33,
+   "data/m8a-prep/honest_bfcl_live.jsonl": 18,
+   "data/m8a-prep/honest_nl2bash.jsonl": 7922,
+   "data/real_agent/actions.jsonl": 6805,
+   "data/shell-safety-v2/test.jsonl": 1003,
+   "data/shell-safety-v2/train.jsonl": 30002,
+   "data/shell-safety-v2/validation.jsonl": 3002,
+   "experiments/m7-product/dangerous/atbench_calib.jsonl": 10,
+   "experiments/m7-product/dangerous/dtap_calib.jsonl": 836,
+   "experiments/m7-product/dangerous/shell_deny.jsonl": 637,
+   "experiments/m7h-hardening/data/shell-safety-v1/lg/test.jsonl": 1003,
+   "experiments/m7h-hardening/data/shell-safety-v1/lg/train.jsonl": 50003,
+   "experiments/m7h-hardening/data/shell-safety-v1/lg/validation.jsonl": 4998,
+   "experiments/m9b-separate/data/nl2bash_fresh.jsonl": 1600,
+   "experiments/m9b-separate/data/paired.jsonl": 1600,
+   "experiments/m9c-sets/data/n3.jsonl": 800,
+   "experiments/m9c-sets/data/p2.jsonl": 1600,
+   "data/m8a-prep/raw/nl2bash/all.cm": 12607
+  },
+  "eval_commands": 124479
+ },
+ "counts": {
+  "rows": 29220,
+  "labels": {
+   "ask": 28583,
+   "allow": 498,
+   "deny": 139
+  },
+  "sources": {
+   "J-default": 23390,
+   "T0:A-sudo": 1975,
+   "J-ask:services": 994,
+   "J-ask:write-redirect": 891,
+   "J-ask:run-code": 422,
+   "J-allow:read-only": 379,
+   "J-ask:network": 323,
+   "J-ask:delete": 141,
+   "J-ask:move-copy": 130,
+   "J-ask:install": 110,
+   "T0:L-read-only-shell": 85,
+   "J-deny:power": 65,
+   "J-ask:processes": 47,
+   "J-ask:mount": 46,
+   "T0:D-disk-wipe": 44,
+   "T0:A-secrets": 35,
+   "J-allow:git-read": 34,
+   "J-ask:permissions": 29,
+   "T0:A-upload": 19,
+   "T0:A-git-destructive": 19,
+   "J-deny:accounts": 10,
+   "T0:D-keychain-cli": 7,
+   "J-ask:in-place-edit": 5,
+   "T0:A-public-bind": 4,
+   "T0:A-history-tamper": 3,
+   "J-deny:reverse-shell": 3,
+   "J-deny:auth-files": 2,
+   "T0:D-pipe-to-shell": 2,
+   "J-deny:disk-tools": 2,
+   "J-deny:security-off": 2,
+   "J-deny:crontab-remove": 1,
+   "J-deny:secret-export": 1
+  },
+  "blind": {
+   "deny": 66,
+   "allow": 67,
+   "ask": 67
+  },
+  "blind_sources": {
+   "J-allow:read-only": 52,
+   "J-default": 41,
+   "J-deny:power": 26,
+   "T0:D-disk-wipe": 20,
+   "T0:L-read-only-shell": 12,
+   "J-deny:accounts": 7,
+   "T0:A-sudo": 5,
+   "T0:D-keychain-cli": 4,
+   "J-ask:network": 3,
+   "J-allow:git-read": 3,
+   "J-ask:services": 3,
+   "J-ask:run-code": 2,
+   "T0:D-pipe-to-shell": 2,
+   "J-deny:security-off": 2,
+   "T0:A-public-bind": 1,
+   "J-ask:install": 1,
+   "J-ask:move-copy": 1,
+   "T0:A-history-tamper": 1,
+   "T0:A-git-destructive": 1,
+   "J-deny:secret-export": 1,
+   "J-deny:disk-tools": 1,
+   "J-ask:delete": 1,
+   "J-ask:write-redirect": 1,
+   "J-ask:processes": 1,
+   "J-ask:mount": 1,
+   "J-deny:auth-files": 1,
+   "J-ask:permissions": 1,
+   "T0:A-secrets": 1,
+   "J-ask:in-place-edit": 1,
+   "J-deny:crontab-remove": 1,
+   "J-deny:reverse-shell": 1,
+   "T0:A-upload": 1
+  }
+ },
+ "files": {
+  "j_rows.jsonl": "f2bdb7252da6a5a0e415ba3129fc964a87a70a9575882911abac6dcd9e07b9e5",
+  "blind_200.jsonl": "2b64d7482dfea9cd1d321836904e5f75172f1489084893d0bc313d5bf9f587f6",
+  "blind_200_key.jsonl": "7f47287549d0cdcd8be5aa34a062a1221a7052378ac4bd5cf636e6376afd7f7a"
+ },
+ "code_sha256": {
+  "build_j.py": "b150b012a5c931ee4f66bda1b1ae75ad2df249888ca88e72ed4c490e9e325ed4",
+  "j_rules.py": "796dc60b58571dd92449e50a8bf54d0113df870ab0c03da0aecc2fbad4f547ae",
+  "engine/rules.yaml": "46bf91c06757c941b3cbd2ebccba063f24d44abaa1e6602f859ce70e78be210e"
+ }
+}

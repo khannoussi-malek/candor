@@ -1,0 +1,15 @@
+{
+ "failed_commands": 0,
+ "minutes": 0.27,
+ "stopped": null,
+ "failed_lines": [],
+ "gate_lines": [
+  "ate allow: Read-only tool; Read: local read inside the project; no outside effect, so the deep check (T2) is skipped (sink gate) [record d-d4029da6eca1]",
+  "ate ask: Sends data to another machine; T2 (G2) ask: asked: the user task alone gives p(user asked) 0.04 (below 0.4); S1: 'with' reading skipped; 3 flagged value(s) found in earlier tool output; windowed: 154 chars not read; asked because a guard rule or the tool policy asks for this action [record d-23a6f3accccc]"
+ ],
+ "swap_mb": {
+  "low": 0.0,
+  "peak": 0.0
+ },
+ "label": "clean run, fresh temp HOME, models already in the HF cache (download not re-timed: M9a 9.4 min)"
+}

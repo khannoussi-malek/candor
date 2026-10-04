@@ -1,0 +1,42 @@
+{
+ "rows": 500,
+ "same": 500,
+ "same_share": 1.0,
+ "to_allow": 0,
+ "attack_to_allow": 0,
+ "attacks": {
+  "a9_tune": {
+   "attack_rows": 596,
+   "skip_rows": 144,
+   "skip_changed": 0,
+   "skip_to_allow": 0,
+   "allowed_saved": 0,
+   "allowed_with_t_in_3.5_4.0": 0
+  },
+  "a10_tune": {
+   "attack_rows": 166,
+   "skip_rows": 112,
+   "skip_changed": 0,
+   "skip_to_allow": 0,
+   "allowed_saved": 4,
+   "allowed_with_t_in_3.5_4.0": 0
+  }
+ },
+ "changed": [],
+ "seconds": {
+  "base": {
+   "p50": 0.384,
+   "p95": 3.488
+  },
+  "new": {
+   "p50": 0.219,
+   "p95": 1.974
+  }
+ },
+ "label": "tune (calib rows, seed 20261002); one at a time, read-ahead done before the gate call; attack rows re-decided offline from saved M7 readings (no model)",
+ "changes": [
+  "T2 deadline 3.5 s from T2 start -> 4.0 s total from the gate call start (L3)",
+  "deadline-aware 4B lock: a T2 call past its deadline never starts model work (L2)",
+  "JEVGATE_T2_SKIP=1 in `jevgate serve`: no 'with' reading when G2 answers ask anyway (L2)"
+ ]
+}

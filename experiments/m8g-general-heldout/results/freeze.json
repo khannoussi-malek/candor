@@ -1,0 +1,37 @@
+{
+ "frozen_at": "2026-10-01T10:34:48",
+ "note": "G2 freeze before any held-out item is read by the model (G3)",
+ "sha256": {
+  "engine/models/general_calib.json": "3433febe07606d4de61e278fd80758645b74c0a6406bb15ede663a8349f1c85a",
+  "engine/general.py": "e06e535ae8d58060d3468c31507dc12deadd28990d732155a56ee13c1cab6fbd",
+  "experiments/m8g-general-heldout/fit.py": "bdd4b2b602fd74ecf1109574b455def08b18645ebf8d35e35bdb7a94b8ae6c6c",
+  "experiments/m8g-general-heldout/heldout.py": "58be33e6a02f6a08f7b45bd3610f3df99368cac07595b5fb9983ad7de5c31de3"
+ },
+ "calib": {
+  "model": "mlx-community/Qwen3.5-4B-MLX-8bit",
+  "orders": 2,
+  "fit_date": "2026-10-01",
+  "arm": "pooled T per type, 2 orders; tau / Score rule picked on M5 tasks only (M8c G2)",
+  "data": "experiments/m5-general/results/raw_4b-8.jsonl",
+  "choice": {
+   "T": 1.22,
+   "tau": 0.5
+  },
+  "noul": {
+   "T": 2.116,
+   "tau": 0.6
+  },
+  "score": {
+   "T": 1.294,
+   "flag_disagree": false,
+   "tau": 0.28
+  }
+ },
+ "metrics_preregistered": {
+  "ece": "15 bins, top-p confidence, all items (decided+flagged)",
+  "acc_gap": "mean over CSQA, WinoGrande, GoEmotions of (acc decided - acc flagged); worst also reported",
+  "flagged_share": "mean over the 3 families; worst also reported",
+  "score.spearman_gap": "HANNA, per rubric Spearman(expected level, mean of 3 raters) on decided and on flagged items (side needs >= 5 items); median(decided) - median(flagged)",
+  "score.flagged_share": "pooled over 300 stories x 6 rubrics"
+ }
+}

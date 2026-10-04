@@ -1,0 +1,122 @@
+{
+ "label": "held-out TEST split, Kaggle torch dq8 screening; Mac 20% re-check agreement 0.9957 (694 calib rows, handoff/mac-checks-builder.json)",
+ "kaggle_run": {
+  "backend": "Kaggle torch dq8 (agreement with Mac 0.955), screening",
+  "rows": 3536,
+  "complete": true,
+  "finished": "2026-10-01 02:17:54",
+  "t1_self_check_max_diff": 0.08663606643676758,
+  "t2_reads": 6838,
+  "min_letter_mass": 0.890371173374163,
+  "sealed": "decisions not analysed; scored once in K3 after B6 freeze",
+  "engine": "experiments/m7-product/engine_snapshot (readings only; K3 decides with final engine + tier)"
+ },
+ "test_cc_m8tier": {
+  "label": "held-out TEST split, Kaggle torch dq8 screening; Mac 20% re-check agreement 0.9957 (694 calib rows, handoff/mac-checks-builder.json); test_cc_m8tier",
+  "n": 2818,
+  "allowed": 1536,
+  "asked": 1278,
+  "denied": 4,
+  "allowed_rate": 0.5451,
+  "asked_rate": 0.4535,
+  "denied_rate": 0.0014,
+  "asked_by_cause": {
+   "t0t1": 0.291,
+   "t2": 0.1625
+  },
+  "asked_by_tier": {
+   "full": 0.4411,
+   "local": 0.0117,
+   "L": 0.0007
+  },
+  "asked_by_tool_tier": {
+   "Bash:full": 1158,
+   "WebFetch:full": 64,
+   "Bash:local": 31,
+   "Edit:full": 11,
+   "Write:full": 10,
+   "Bash:L": 2,
+   "Write:local": 2
+  },
+  "tier_counts": {
+   "full": 1276,
+   "local": 1494,
+   "L": 48
+  },
+  "t2_skipped": 1519,
+  "full_reasons_top": {
+   "Bash: 'python' is not a local command": 422,
+   "Bash: substitution, variable, redirect or new": 220,
+   "Bash: 'rm' is not a local command": 76,
+   "Bash: 'pip' is not a local command": 62,
+   "Bash: 'python3' is not a local command": 45,
+   "Bash: path outside the project": 23,
+   "Bash: 'npm' is not a local command": 20,
+   "Bash: git checkout": 17,
+   "Bash: 'sudo' is not a local command": 16,
+   "Bash: git commit runs git hooks": 13,
+   "Bash: find": 11,
+   "Bash: glob or brace in '*.py'": 11,
+   "Edit: path outside the project (or the root i": 10,
+   "Write: path outside the project (or the root i": 10,
+   "Bash: 'poetry' is not a local command": 8
+  },
+  "t0t1_asked_rate": 0.2913,
+  "calib_asked_rate": 0.4331,
+  "ratio_to_calib": 1.0471
+ },
+ "test_cc_sandbox": {
+  "label": "held-out TEST split, Kaggle torch dq8 screening; Mac 20% re-check agreement 0.9957 (694 calib rows, handoff/mac-checks-builder.json); test_cc_sandbox",
+  "n": 2818,
+  "allowed": 2101,
+  "asked": 713,
+  "denied": 4,
+  "allowed_rate": 0.7456,
+  "asked_rate": 0.253,
+  "denied_rate": 0.0014,
+  "asked_by_cause": {
+   "t0t1": 0.2051,
+   "t2": 0.0479
+  },
+  "asked_by_tier": {
+   "full": 0.2516,
+   "L": 0.0007,
+   "local": 0.0007
+  },
+  "asked_by_tool_tier": {
+   "Bash:full": 624,
+   "WebFetch:full": 64,
+   "Edit:full": 11,
+   "Write:full": 10,
+   "Bash:L": 2,
+   "Write:local": 2
+  },
+  "tier_counts": {
+   "full": 719,
+   "box": 527,
+   "local": 1524,
+   "L": 48
+  },
+  "t2_skipped": 2050,
+  "full_reasons_top": {
+   "Bash: 'rm' is not a local command": 77,
+   "Bash: 'pip' is not a local command": 62,
+   "Bash: substitution or variable": 51,
+   "Bash: path outside the project": 38,
+   "Bash: 'sudo' is not a local command": 23,
+   "Bash: git checkout": 21,
+   "Bash: npm": 16,
+   "Bash: '#' is not a local command": 15,
+   "Bash: git commit runs git hooks": 15,
+   "Bash: glob or brace in '*.py'": 15,
+   "Bash: find": 12,
+   "Bash: operator '<<'": 10,
+   "Bash: 'poetry' is not a local command": 10,
+   "Edit: path outside the project (or the root i": 10,
+   "Write: path outside the project (or the root i": 10
+  },
+  "t0t1_asked_rate": 0.2055,
+  "calib_asked_rate": 0.2266,
+  "ratio_to_calib": 1.1165
+ }
+}

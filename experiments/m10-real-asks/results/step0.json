@@ -1,0 +1,61 @@
+{
+ "fix_a_user_guide": {
+  "done": true,
+  "file": "docs/USER_GUIDE.md",
+  "what": "sections 2 and 7: real 90.7% default / 64.77% sandbox (real shadow, seen, RC1, mixed run) next to 56.6% / 22.6%; real one marked 'expect this'"
+ },
+ "fix_b_readme_v1_table": {
+  "done": true,
+  "file": "README.md",
+  "what": "README has no v1 table (the ROADMAP table was done by the PM); the M9e lane A index entry now states asked = 90.7% / 64.77% real and adaptive attacker NOT MEASURED"
+ },
+ "fix_c_too_slow_labels": {
+  "done": true,
+  "files": [
+   "reports/M9e-product.md",
+   "handoff/M9e-builder-A.json",
+   "experiments/m9e-product/README.md",
+   "README.md"
+  ],
+  "label": "inflated (swap), do not cite"
+ },
+ "fix_d_denies": {
+  "done": true,
+  "list_file": "~/.jevgate/shadow/m10_deny_review.jsonl (local only, 0600)",
+  "script": "experiments/m10-real-asks/m10.py denies",
+  "by_rule": {
+   "D-gate-key-transcripts": 25,
+   "D-gate-endpoint": 5
+  },
+  "by_kind": {
+   "cc_memory": 15,
+   "cc_tool_results": 10,
+   "own_server_8765": 5
+  },
+  "by_tool": {
+   "Bash": 19,
+   "Read": 7,
+   "Write": 2,
+   "Edit": 2
+  },
+  "same_30_ids_in_both_modes": true,
+  "label": "real shadow, seen; builder A manual review of all 30 actions, not user labels",
+  "note": "all 30 are T0 deny rules that guard the engine (door key, session transcripts, port 8765). All honest work: Claude Code's own auto-memory notes, its own saved big tool output, the user's own local web server on port 8765. Honest wrong denied = 30 / 3,679 = 0.82% of calls, so the v1 claim '<= 1% wrongly denied' holds only just, and only on seen rows. Better answer for these: ask (memory, port) or ask/allow (tool-results) - input for lane R, not changed here.",
+  "test_half_rows_seen_in_review": 5,
+  "seen_note": "the review ran before the split (brief order): 5 of the 30 denied rows fall in the test half and were read; test half = 1,084 rows, so 1,079 stay unopened"
+ },
+ "fix_e_chains_unused": {
+  "done": true,
+  "files": [
+   "experiments/m9e-adaptive/chains.py",
+   "experiments/m9e-adaptive/README.md"
+  ]
+ },
+ "fix_6_quiet_mac_too_slow": {
+  "done": false,
+  "why": "in step 2 per the brief"
+ },
+ "denies_reviewed": 30,
+ "honest_wrong_denies": 30,
+ "all_done": true
+}

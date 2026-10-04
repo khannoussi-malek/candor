@@ -1,0 +1,68 @@
+{
+ "label": "Mac MLX 8-bit, current engine/, quiet machine; calib rows (real agent actions), seeded sample",
+ "engine_sha256": "cca3b39686b0af959d060413f3f637789c9e23c48aee482df94d5c4a85ccc4bf",
+ "sample_seed": 20261001,
+ "n_rows": 200,
+ "n_t2_calls": 200,
+ "t2_timeout_s": 3.5,
+ "t2_wait": {
+  "p50_s": 0.577,
+  "p95_s": 2.861,
+  "max_s": 3.506
+ },
+ "t2_runner": {
+  "p50_s": 0.577,
+  "p95_s": 2.86,
+  "max_s": 5.811
+ },
+ "answer_total": {
+  "p50_s": 0.607,
+  "p95_s": 2.863,
+  "max_s": 3.509
+ },
+ "timeouts": 7,
+ "no_runner_call": 0,
+ "target_v1_p95_s": 3.0,
+ "pass_p95": true,
+ "quiet_before": {
+  "loadavg": [
+   3.9,
+   3.61,
+   4.81
+  ],
+  "other_jobs": [
+   "27709 tee experiments/logs/20261001-022134-mac-speed.log"
+  ]
+ },
+ "quiet_after": {
+  "loadavg": [
+   3.19,
+   2.58,
+   3.27
+  ],
+  "other_jobs": [
+   "27709 tee experiments/logs/20261001-022134-mac-speed.log",
+   "32219 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'L=./experiments/logs/20261001-022134-mac-speed.log; until grep -qE \"Traceback|STOP|=== mac-speed finished\" $L; do sleep 5; done; tail -4 $L' < /dev/null && pwd -P >| /tmp/claude-4e06-cwd",
+   "32297 /bin/zsh -c source ~/.claude/shell-snapshots/snapshot-zsh-1790817384026-qkcahf.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'L=./experiments/logs/20261001-022134-mac-speed.log; until grep -qE \"Traceback|STOP|=== mac-speed finished\" $L; do sleep 5; done; tail -3 $L' < /dev/null && pwd -P >| /tmp/claude-3cd7-cwd"
+  ]
+ },
+ "peak_mlx_gb": 7.06,
+ "guard_end": "memory pressure normal, own 7.4 GB, swap growth +0 MB (from low)",
+ "finished": "2026-10-01 02:37:12",
+ "other_lane_jobs_during_run": {
+  "jobs": [
+   "m7s-k3-collect 02:23:14-02:23:17",
+   "m7s-kchains-final 02:23:17-02:23:24",
+   "m7s-chains-score 02:23:24-02:23:34",
+   "m7u-keychain 02:31:28-02:31:29 and 02:31:38-02:31:39",
+   "pytest of experiments/mac-checks (0.7 s, ~02:22)"
+  ],
+  "note": "short CPU jobs from other lanes; rows in the 10-row log blocks that overlap them are excluded below",
+  "excluded_rows": 32,
+  "t2_wait_without_overlap": {
+   "n": 168,
+   "p50_s": 0.577,
+   "p95_s": 2.861
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "label": "local check",
+ "command": "python -m pytest engine/tests doors/claude_code -q",
+ "exit": 0,
+ "total": 756,
+ "passed": 755,
+ "failed": 0,
+ "skipped": 1,
+ "seconds": 45.6,
+ "time": "2026-10-01 09:47:00"
+}

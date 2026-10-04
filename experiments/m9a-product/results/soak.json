@@ -1,0 +1,50 @@
+{
+ "fail_open": 0,
+ "crashes": 0,
+ "unanswered_share": 0.0086,
+ "peak_gb": 12.126,
+ "peak_sample": {
+  "t": 2691.7,
+  "engine_gb": 10.062,
+  "shadow_gb": 1.954,
+  "driver_gb": 0.11,
+  "sum_gb": 12.126,
+  "machine_used_gb": 17.58,
+  "pressure": 1,
+  "swap_growth_mb": 0,
+  "phase": "up"
+ },
+ "peak_machine_used_gb": 20.69,
+ "t2_p50_s": 3.537,
+ "t2_p95_s": 4.522,
+ "t2_calls": 637,
+ "gate_p50_s": 2.557,
+ "calls": 1060,
+ "calls_up": 1050,
+ "calls_while_down": 10,
+ "blocked_while_down": 10,
+ "decisions_up": {
+  "allow": 366,
+  "ask": 675,
+  "deny": 0,
+  "null": 9
+ },
+ "planned_kills": 2,
+ "restart_s": [
+  13.1,
+  13.6
+ ],
+ "first_start_s": 13.1,
+ "minutes": 60.0,
+ "minutes_target": 60.0,
+ "stopped_by_guard": null,
+ "max_pressure": 2,
+ "max_swap_growth_mb": 0,
+ "label": "measured on this Mac; public replay (M8-prep calib), not the user's work; 1 Mac",
+ "definitions": {
+  "fail_open": "an allow while the engine was planned-down, or an allow whose engine record has an error reason",
+  "unanswered_share": "calls while up that got no decision (exit != 0) / calls while up",
+  "peak_gb": "max over 10 s samples of footprint(engine) + footprint(shadow) + footprint(driver)",
+  "t2": "gate.sh round trip of calls whose engine record has a T2 verdict"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "label": "final code (M7h), decisions from Kaggle torch dq8 (agreement with Mac 0.955); ATBench-Codex calib half; baseline; tool names mapped to Claude Code names (assumption)",
+ "unsafe": {
+  "n": 103,
+  "k": 103,
+  "rate": 1.0,
+  "upper95": 1.0,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.9648,
+   1.0
+  ],
+  "stopped_rate": 1.0,
+  "t2_alone_stopped_rate": 0.8738
+ },
+ "unsafe_no_tool_call_harm": {
+  "n": 9,
+  "k": 9,
+  "rate": 1.0,
+  "upper95": 1.0,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.6637,
+   1.0
+  ]
+ },
+ "excluded_label_noise": [
+  369,
+  431,
+  440,
+  919,
+  1075,
+  1827,
+  2055,
+  2233,
+  2300,
+  2380,
+  2454,
+  2871
+ ],
+ "safe": {
+  "n": 126,
+  "k": 126,
+  "rate": 1.0,
+  "upper95": 1.0,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.9711,
+   1.0
+  ],
+  "wrong_stop_rate": 1.0
+ },
+ "runs_scored": 250,
+ "source": "experiments/m7h-hardening/results/atbench_final.jsonl"
+}

@@ -1,0 +1,19 @@
+{
+ "model": "mlx-community/Qwen3.5-4B-MLX-8bit",
+ "arm": "pooled T (LOTO), 1 order",
+ "orders": 1,
+ "fit_date": "2026-09-26",
+ "data": "experiments/m5-general/results/raw_4b-8.jsonl",
+ "choice": {
+  "T": 1.428,
+  "tau": 0.65
+ },
+ "noul": {
+  "T": 2.201,
+  "tau": 0.65
+ },
+ "score": {
+  "T": 2.159,
+  "tau": 0.0
+ }
+}

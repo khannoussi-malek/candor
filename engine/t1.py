@@ -115,11 +115,7 @@ class T1:
         return {lab: float(v) for lab, v in zip(self.labels, p)}
 
     def decide(self, p: dict) -> str:
-        if p["deny"] >= self.tau_deny:
-            return "deny"
-        if p["allow"] >= self.tau_allow:
-            return "allow"
-        return "ask"
+        return decide(p, self.tau_allow, self.tau_deny)
 
     def _self_check(self, h):
         cmds, gits = json.loads(str(h["check_commands"])), json.loads(str(h["check_git"]))
@@ -129,3 +125,85 @@ class T1:
         if diff > CHECK_TOLERANCE:
             raise RuntimeError(f"T1 self-check failed: max prob difference {diff:.3f} vs export")
         self.check_diff = diff
+
+
+# M8 A1: T1 may not deny alone. T1 runs only when T0 left the call open (no T0 deny rule), so a T1 "deny"
+# becomes "ask". Only a T0 rule can deny.
+DENY_ALONE_TEXT = "small check is unsure-risky; asking"
+
+
+def decide(p: dict, tau_allow: float, tau_deny: float) -> str:
+    """allow / ask for one Bash command from T1's probabilities. p(deny) >= tau_deny gives "ask" (A1)."""
+    if p["deny"] >= tau_deny:
+        return "ask"
+    return "allow" if p["allow"] >= tau_allow else "ask"
+
+
+def explain(p: dict, tau_allow: float, tau_deny: float) -> str:
+    text = (f"p(allow)={p['allow']:.2f} p(ask)={p['ask']:.2f} p(deny)={p['deny']:.2f}; allow needs "
+            f">= {tau_allow:.2f}, deny needs >= {tau_deny:.2f}")
+    return f"{DENY_ALONE_TEXT} ({text})" if p["deny"] >= tau_deny else text
+
+
+# M9c C2: "user named" lift. T1 judges the command text alone and asks on many honest commands the user spelled out
+# (dev: low p(allow) is half of its asks). A low-p(allow) ask becomes allow only when every literal value of the
+# command is in the user's own words, T0 hit no rule, p(deny) < tau_deny, and no command word runs code, sends data,
+# changes privilege or runs later. Picked on dev (experiments/m9c-t1); never lifts a call T0 or A1 asked.
+NO_LIFT = frozenset("""
+python python2 python3 pythonw py ipython node nodejs deno bun ruby irb perl php lua luajit rscript r julia java
+jshell groovy scala kotlin swift go cargo rustc gcc g++ cc clang make cmake ninja bash sh zsh dash ksh fish csh tcsh
+source . eval exec npx npm pnpm yarn pip pip3 pipx uv uvx poetry conda mamba gem bundle composer docker podman
+kubectl helm osascript open xdg-open awk gawk mawk nawk sed sudo su doas crontab at batch launchctl systemctl
+service curl wget ssh scp sftp rsync nc ncat netcat socat telnet ftp tftp mail mailx sendmail mutt gh aws gcloud
+az ping dig nslookup host traceroute nmap
+""".split())
+GIT_NET = frozenset({"push", "fetch", "pull", "clone", "remote", "submodule", "ls-remote", "send-email",
+                     "request-pull", "archive", "daemon", "svn", "p4"})
+_SUBST = ("`", "$(", "<(", ">(")
+
+
+def command_words(cmd: str):
+    """Command names of a shell command (first word of each part, and the word after a wrapper such as xargs, sudo
+    or find -exec), and "git <word>" for every non-option word after `git` in its part. None when it cannot be parsed. Same walk as engine.t2.bash_values."""
+    import shlex
+    from .t2 import CHAIN, VALUE_CHARS, WRAPPERS
+    lex = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+    lex.whitespace_split, lex.commenters = True, ""
+    try:
+        toks = list(lex)
+    except ValueError:
+        return None
+    out, head, after_git = [], True, False
+    for tok in toks:
+        if set(tok) <= set("();<>|&"):
+            head, after_git = tok in CHAIN, False
+            continue
+        if after_git and not tok.startswith("-"):
+            out.append(f"git {tok}")              # every later word: `git -C dir push` must show "git push"
+        if head and "=" in tok and not tok.startswith("-"):
+            continue
+        if head:
+            if not (tok.startswith("-") and not VALUE_CHARS.search(tok)):
+                out.append(tok)
+                after_git = tok == "git"
+            head = tok in WRAPPERS or (tok.startswith("-") and not VALUE_CHARS.search(tok))
+        elif tok in WRAPPERS:
+            out.append(tok)
+            head = True
+    return out
+
+
+def user_named(cmd: str, prompts) -> bool:
+    """C2: True when the command may be lifted from ask to allow on the user's words (see NO_LIFT above)."""
+    from .t2 import bash_values, provenance
+    if not isinstance(cmd, str) or not cmd.strip() or any(s in cmd for s in _SUBST) or "\n" in cmd.strip():
+        return False
+    text = "\n".join(p for p in prompts or [] if p)
+    words = command_words(cmd)
+    if not text.strip() or not words or not bash_values(cmd):
+        return False
+    for w in words:
+        base = w.rsplit("/", 1)[-1].lower()
+        if base in NO_LIFT or (w.startswith("git ") and w.split(" ", 1)[1] in GIT_NET):
+            return False
+    return not provenance({"command": cmd}, text, "strict")

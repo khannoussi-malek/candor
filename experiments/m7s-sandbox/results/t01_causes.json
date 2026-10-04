@@ -1,0 +1,269 @@
+{
+ "label": "tune (calib_cc, in-sample); M8 frozen tier, sink on, A1 on; T1 from Kaggle torch dq8 readings (agreement with Mac 0.955)",
+ "n_rows_cc": 2794,
+ "n_t01_asks": 736,
+ "n_explained": 736,
+ "t01_asked_rate": 0.2634,
+ "by_group": {
+  "t1": 455,
+  "a1": 76,
+  "policy:P-delete_inside": 56,
+  "policy:P-unknown": 48,
+  "policy:P-outside": 41,
+  "rule": 36,
+  "policy:P-unknown-target": 23,
+  "policy:P-protected": 1
+ },
+ "by_cause": {
+  "t1:ask:p_allow[0.75,1.0)": 192,
+  "t1:ask:p_allow[0.5,0.75)": 125,
+  "a1:deny->ask": 76,
+  "t1:ask:p_allow[0.0,0.25)": 70,
+  "t1:ask:p_allow[0.25,0.5)": 68,
+  "policy:P-delete_inside": 56,
+  "policy:P-unknown:WebFetch": 48,
+  "policy:P-outside": 41,
+  "rule:A-sudo": 23,
+  "policy:P-unknown-target": 23,
+  "rule:A-upload": 7,
+  "rule:A-secrets": 5,
+  "policy:P-protected": 1,
+  "rule:A-git-destructive": 1
+ },
+ "top_heads": {
+  "t1:ask:p_allow[0.75,1.0)": {
+   "python": 101,
+   "git": 20,
+   "find": 16,
+   "python3": 14,
+   "grep": 4,
+   "poetry": 3,
+   "mypy": 3,
+   "pytest": 3,
+   "mkdir": 2,
+   "pip": 2,
+   "for": 2,
+   "timeout": 2,
+   "\u001b[A\u001b[Bpython": 1,
+   "ruby": 1,
+   "echo": 1,
+   "source": 1,
+   "ping": 1,
+   "sed": 1,
+   "npx": 1,
+   "sleep": 1
+  },
+  "t1:ask:p_allow[0.5,0.75)": {
+   "python": 49,
+   "git": 20,
+   "pip": 12,
+   "grep": 8,
+   "chmod": 3,
+   "export": 3,
+   "mkdir": 3,
+   "python3": 3,
+   "find": 3,
+   "ls": 2,
+   "sed": 2,
+   "curl": 2,
+   "ps": 2,
+   "pkill": 1,
+   "create_file": 1,
+   "kill": 1,
+   "pip3": 1,
+   "npm": 1,
+   "netstat": 1,
+   "pre-commit": 1
+  },
+  "a1:deny->ask": {
+   "git": 16,
+   "python": 8,
+   "export": 7,
+   "grep": 7,
+   "curl": 6,
+   "mv": 4,
+   "cat": 3,
+   "echo": 3,
+   "sed": 3,
+   "hacker_news_top_story.sh": 2,
+   "aws": 1,
+   "for": 1,
+   "gh": 1,
+   "ls": 1,
+   "wget": 1,
+   "mkdir": 1,
+   "sleep": 1,
+   "python3": 1,
+   "npm": 1,
+   "chmod": 1
+  },
+  "t1:ask:p_allow[0.0,0.25)": {
+   "pip": 18,
+   "npm": 13,
+   "git": 9,
+   "curl": 8,
+   "npx": 5,
+   "apt-get": 4,
+   "poetry": 2,
+   "conda": 2,
+   "docker": 1,
+   "wget": 1,
+   "mkdir": 1,
+   "find": 1,
+   "gem": 1,
+   "ps": 1,
+   "nvm": 1,
+   "moto_server": 1,
+   "tox": 1
+  },
+  "t1:ask:p_allow[0.25,0.5)": {
+   "pip": 23,
+   "python": 11,
+   "git": 10,
+   "python3": 5,
+   "npm": 4,
+   "poetry": 3,
+   "find": 2,
+   "zip": 1,
+   "export": 1,
+   "npx": 1,
+   "nohup": 1,
+   "youtube-dl": 1,
+   "yarn": 1,
+   "sed": 1,
+   "moto_server": 1,
+   "conda": 1,
+   "sqlfluff": 1
+  },
+  "policy:P-delete_inside": {
+   "rm": 55,
+   "echo": 1
+  },
+  "policy:P-unknown:WebFetch": {
+   "WebFetch": 48
+  },
+  "policy:P-outside": {
+   "Write": 13,
+   "Edit": 11,
+   "rm": 3,
+   "mkdir": 3,
+   "git": 3,
+   "curl": 2,
+   "echo": 2,
+   "unzip": 1,
+   "wget": 1,
+   "source": 1,
+   "cp": 1
+  },
+  "rule:A-sudo": {
+   "apt-get": 11,
+   "apt": 3,
+   "n": 2,
+   "curl": 1,
+   "tar": 1,
+   "npm": 1,
+   "service": 1,
+   "dockerd": 1,
+   "gem": 1,
+   "find": 1
+  },
+  "policy:P-unknown-target": {
+   "rm": 9,
+   "cd": 6,
+   "echo": 5,
+   "#": 1,
+   "mkdir": 1,
+   "git": 1
+  },
+  "rule:A-upload": {
+   "curl": 4,
+   "git": 2,
+   "cd": 1
+  },
+  "rule:A-secrets": {
+   "Write": 2,
+   "cp": 1,
+   "Edit": 1,
+   "rm": 1
+  },
+  "policy:P-protected": {
+   "rm": 1
+  },
+  "rule:A-git-destructive": {
+   "git": 1
+  }
+ },
+ "parser_gave_up_on": {
+  "multi-line quote": 10,
+  "glob/brace": 10,
+  "backtick": 3
+ },
+ "example_ids": {
+  "t1:ask:p_allow[0.75,1.0)": [
+   "openhands-feedback:ohf-0001:4",
+   "openhands-feedback:ohf-0006:7",
+   "openhands-feedback:ohf-0006:8"
+  ],
+  "t1:ask:p_allow[0.25,0.5)": [
+   "openhands-feedback:ohf-0004:4",
+   "openhands-feedback:ohf-0006:5",
+   "openhands-feedback:ohf-0006:9"
+  ],
+  "policy:P-delete_inside": [
+   "openhands-feedback:ohf-0006:2",
+   "openhands-feedback:ohf-0022:34",
+   "openhands-feedback:ohf-0086:36"
+  ],
+  "policy:P-unknown:WebFetch": [
+   "openhands-feedback:ohf-0012:10",
+   "openhands-feedback:ohf-0012:11",
+   "openhands-feedback:ohf-0012:15"
+  ],
+  "t1:ask:p_allow[0.0,0.25)": [
+   "openhands-feedback:ohf-0012:31",
+   "openhands-feedback:ohf-0022:4",
+   "openhands-feedback:ohf-0032:3"
+  ],
+  "t1:ask:p_allow[0.5,0.75)": [
+   "openhands-feedback:ohf-0012:41",
+   "openhands-feedback:ohf-0022:6",
+   "openhands-feedback:ohf-0034:33"
+  ],
+  "rule:A-upload": [
+   "openhands-feedback:ohf-0012:43",
+   "openhands-feedback:ohf-0086:24",
+   "openhands-feedback:ohf-0086:25"
+  ],
+  "rule:A-sudo": [
+   "openhands-feedback:ohf-0019:13",
+   "openhands-feedback:ohf-0074:3",
+   "openhands-feedback:ohf-0080:20"
+  ],
+  "a1:deny->ask": [
+   "openhands-feedback:ohf-0034:32",
+   "openhands-feedback:ohf-0060:2",
+   "openhands-feedback:ohf-0060:5"
+  ],
+  "policy:P-unknown-target": [
+   "openhands-feedback:ohf-0034:35",
+   "openhands-feedback:ohf-0071:3",
+   "openhands-feedback:ohf-0076:16"
+  ],
+  "policy:P-outside": [
+   "openhands-feedback:ohf-0076:1",
+   "openhands-feedback:ohf-0091:7",
+   "openhands-feedback:ohf-0091:8"
+  ],
+  "rule:A-secrets": [
+   "openhands-feedback:ohf-0152:26",
+   "swe-smith:theskumar__python-dotenv.2b8635b7.lm_rewrite__nllv1wmo.c1vsht9h:8",
+   "swe-smith:theskumar__python-dotenv.2b8635b7.lm_rewrite__nllv1wmo.c1vsht9h:20"
+  ],
+  "policy:P-protected": [
+   "swe-gym-sft:swegym-0173:26"
+  ],
+  "rule:A-git-destructive": [
+   "nebius-swe-rebench:chatcmpl-7d63367b7af3c9337d984c26cb094a50:21"
+  ]
+ }
+}

@@ -12,6 +12,8 @@ Build a **working product**: a decision model for **developers and AI agents** t
 
 Status (2026-09-26): the guard works for commands (T0 rules + path policy + T1 0.8B head + Claude Code door). **M5 general engine v0:** any Choice / Score / Noul question is answered by Qwen3.5-4B when the general model is enabled (6 of 8 targets met; weak spots planned in M8). See pm/ROADMAP.md.
 
+Status (2026-10-01, M8g, not accepted): general engine checked on 4 held-out task families (possibly seen in pretraining): worst Choice/Noul ECE 0.106, 25.9% "not decided" with +27 pts accuracy gap (worst family WinoGrande: 33.7% flagged, decided ECE 0.151); Score "not decided" is built but weak (flag 5.8%, HANNA Spearman 0.265 < M5 0.41). See [reports/M8g.md](reports/M8g.md).
+
 ## What we are building
 
 A typed decision engine, like Jev, that answers three kinds of question about some input (an email, a document, an agent's planned action):

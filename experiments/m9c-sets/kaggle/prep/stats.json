@@ -1,0 +1,13 @@
+{
+ "rows": 1200,
+ "t1_reads": 843,
+ "t2_reads": 2000,
+ "t2_tokens_total": 632702,
+ "t2_tokens_max": 1356,
+ "shard_tokens": [
+  158606,
+  158268,
+  158074,
+  157754
+ ]
+}

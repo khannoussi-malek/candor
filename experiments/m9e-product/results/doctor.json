@@ -1,0 +1,144 @@
+{
+ "n_setups": 14,
+ "detected": 14,
+ "detected_share": 1.0,
+ "healthy_false_alarms": [],
+ "label": "synthetic broken setups, temp HOME, fake engine (health + key only), real gate.sh self-test",
+ "rows": [
+  {
+   "setup": "hook missing",
+   "must_fail": "gate hook installed",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "gate hook installed (PreToolUse -> gate.sh)",
+    "gate script exists and runs",
+    "gate fails closed (dead engine -> blocked)"
+   ]
+  },
+  {
+   "setup": "gate script missing",
+   "must_fail": "gate script exists",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "gate script exists and runs",
+    "gate fails closed (dead engine -> blocked)"
+   ]
+  },
+  {
+   "setup": "context hooks missing",
+   "must_fail": "context hooks installed",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "context hooks installed (T2 needs them)"
+   ]
+  },
+  {
+   "setup": "door key missing",
+   "must_fail": "door key present",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "door key present and owner-only (0600)",
+    "engine accepts the door key"
+   ]
+  },
+  {
+   "setup": "door key readable by others (0644)",
+   "must_fail": "door key present",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "door key present and owner-only (0600)"
+   ]
+  },
+  {
+   "setup": "engine down",
+   "must_fail": "engine answers",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "engine answers on 127.0.0.1:49906",
+    "the program on the port is the jevgate engine",
+    "engine accepts the door key",
+    "T1 and T2 loaded"
+   ]
+  },
+  {
+   "setup": "port taken by another program",
+   "must_fail": "the program on the port",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "the program on the port is the jevgate engine",
+    "engine accepts the door key",
+    "T1 and T2 loaded"
+   ]
+  },
+  {
+   "setup": "door key does not match the engine",
+   "must_fail": "engine accepts the door key",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "engine accepts the door key"
+   ]
+  },
+  {
+   "setup": "T1 not loaded",
+   "must_fail": "T1 and T2 loaded",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "T1 and T2 loaded"
+   ]
+  },
+  {
+   "setup": "stale model (other revision)",
+   "must_fail": "models match",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "models match the pinned revisions"
+   ]
+  },
+  {
+   "setup": "sandbox off in a lower scope",
+   "must_fail": "engine mode matches",
+   "detected": true,
+   "mode": "strict",
+   "failed_checks": [
+    "engine mode matches the project"
+   ]
+  },
+  {
+   "setup": "unsandboxed calls allowed",
+   "must_fail": "box settings safe",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "box settings safe (doctor --box)"
+   ]
+  },
+  {
+   "setup": "engine in sandbox mode, project without the box",
+   "must_fail": "engine mode matches",
+   "detected": true,
+   "mode": "strict",
+   "failed_checks": [
+    "engine mode matches the project"
+   ]
+  },
+  {
+   "setup": "gate script fails open",
+   "must_fail": "gate fails closed",
+   "detected": true,
+   "mode": "sandbox",
+   "failed_checks": [
+    "gate fails closed (dead engine -> blocked)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+{"title": "jev-m7h-ids", "id": "malekkhannoussi/jev-m7h-ids", "licenses": [{"name": "other"}],
+ "description": "Private. Token ids only (no text) of public evaluation data: M8-prep calib actions (SWE-smith, SWE-Gym, OpenHands feedback: MIT; nebius SWE-rebench: CC-BY-4.0), ATBench-Codex (Apache-2.0), DTap-Bench code/os-filesystem (Apache-2.0). Evaluation only, never training."}

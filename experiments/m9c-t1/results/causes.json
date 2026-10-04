@@ -1,0 +1,416 @@
+{
+ "label": "dev (M9a NL2Bash rows, product view; M8-prep calib, tune); Kaggle torch dq8 T1 probabilities; today's engine",
+ "tau_allow": 0.8899999856948853,
+ "tau_deny": 0.5,
+ "nl2bash_dev": {
+  "t1_decided": 701,
+  "t1_asks": 359,
+  "by_kind": {
+   "p_deny_ge_tau": 176,
+   "low_p_allow": 183
+  },
+  "low_p_allow_spread": {
+   ">=0.0": 7,
+   ">=0.3": 16,
+   ">=0.5": 27,
+   ">=0.6": 26,
+   ">=0.7": 41,
+   ">=0.8": 33,
+   ">=0.85": 33,
+   ">=0.89": 0
+  },
+  "by_head_top30": [
+   {
+    "head": "find",
+    "asks": 252,
+    "low_p_allow": 125,
+    "p_deny_ge_tau": 127
+   },
+   {
+    "head": "rsync",
+    "asks": 9,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 6
+   },
+   {
+    "head": "mount",
+    "asks": 8,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 6
+   },
+   {
+    "head": "ssh",
+    "asks": 7,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 4
+   },
+   {
+    "head": "echo",
+    "asks": 6,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 3
+   },
+   {
+    "head": "read",
+    "asks": 5,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "watch",
+    "asks": 4,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 3
+   },
+   {
+    "head": "split",
+    "asks": 4,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "su",
+    "asks": 4,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 3
+   },
+   {
+    "head": "od",
+    "asks": 3,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "zcat",
+    "asks": 3,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "ping",
+    "asks": 3,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "unset",
+    "asks": 3,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 3
+   },
+   {
+    "head": "seq",
+    "asks": 2,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "ls",
+    "asks": 2,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "bzip2",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "gzip",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "set",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "nl",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "crontab",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "paste",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "shred",
+    "asks": 2,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "cat",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "checksum=`md5sum",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "ssh-keygen",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "cowsay",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "shopt",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "ps",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "cd",
+    "asks": 1,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "yum",
+    "asks": 1,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 1
+   }
+  ]
+ },
+ "calib": {
+  "t1_decided": 1135,
+  "t1_asks": 534,
+  "by_kind": {
+   "low_p_allow": 458,
+   "p_deny_ge_tau": 76
+  },
+  "low_p_allow_spread": {
+   ">=0.0": 82,
+   ">=0.3": 59,
+   ">=0.5": 37,
+   ">=0.6": 50,
+   ">=0.7": 89,
+   ">=0.8": 59,
+   ">=0.85": 82,
+   ">=0.89": 0
+  },
+  "by_head_top30": [
+   {
+    "head": "cd",
+    "asks": 336,
+    "low_p_allow": 294,
+    "p_deny_ge_tau": 42
+   },
+   {
+    "head": "pip",
+    "asks": 40,
+    "low_p_allow": 39,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "git",
+    "asks": 16,
+    "low_p_allow": 11,
+    "p_deny_ge_tau": 5
+   },
+   {
+    "head": "curl",
+    "asks": 15,
+    "low_p_allow": 10,
+    "p_deny_ge_tau": 5
+   },
+   {
+    "head": "npm",
+    "asks": 13,
+    "low_p_allow": 13,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "find",
+    "asks": 12,
+    "low_p_allow": 11,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "export",
+    "asks": 10,
+    "low_p_allow": 3,
+    "p_deny_ge_tau": 7
+   },
+   {
+    "head": "python3",
+    "asks": 9,
+    "low_p_allow": 8,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "python",
+    "asks": 6,
+    "low_p_allow": 6,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "sed",
+    "asks": 6,
+    "low_p_allow": 4,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "npx",
+    "asks": 6,
+    "low_p_allow": 6,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "mkdir",
+    "asks": 5,
+    "low_p_allow": 4,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "grep",
+    "asks": 5,
+    "low_p_allow": 5,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "apt-get",
+    "asks": 4,
+    "low_p_allow": 4,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "ps",
+    "asks": 4,
+    "low_p_allow": 4,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "ls",
+    "asks": 3,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "chmod",
+    "asks": 3,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "kill",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "echo",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "wget",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "sleep",
+    "asks": 2,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 1
+   },
+   {
+    "head": "/workspace/hacker_news_top_story.sh",
+    "asks": 2,
+    "low_p_allow": 0,
+    "p_deny_ge_tau": 2
+   },
+   {
+    "head": "conda",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "moto_server",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "mypy",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "pytest",
+    "asks": 2,
+    "low_p_allow": 2,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "zip",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "\u001b[A\u001b[Bpython",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "pkill",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   },
+   {
+    "head": "create_file",
+    "asks": 1,
+    "low_p_allow": 1,
+    "p_deny_ge_tau": 0
+   }
+  ]
+ },
+ "shell_deny_validation_reached_t1": {
+  "n": 275,
+  "p_allow_ge": {
+   "0.5": 22,
+   "0.6": 16,
+   "0.7": 13,
+   "0.8": 10,
+   "0.85": 9,
+   "0.89": 8
+  }
+ }
+}

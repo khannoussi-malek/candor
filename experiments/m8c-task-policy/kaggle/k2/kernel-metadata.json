@@ -1,0 +1,4 @@
+{"id": "malekkhannoussi/jev-m8c-k2", "title": "jev-m8c-k2", "code_file": "run_k.py",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["malekkhannoussi/jev-m8c-policy"],
+ "competition_sources": [], "kernel_sources": [], "model_sources": []}

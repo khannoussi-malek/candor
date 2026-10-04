@@ -1,0 +1,7 @@
+{
+ "label": "local check, python -m pytest engine/tests doors/claude_code -q",
+ "log": "experiments/logs/20261001-010444-m8-B-tests.log",
+ "passed": 537,
+ "skipped": 1,
+ "failed": 0
+}

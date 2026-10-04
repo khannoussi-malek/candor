@@ -1,0 +1,164 @@
+{
+ "detect_s": 1.587,
+ "all_down_and_hung_detected": true,
+ "live_ok": true,
+ "label": "measured on this Mac, 5 runs each; whole `doctor --shadow` command incl. Python start",
+ "runs": {
+  "down": [
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 0.083,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "URLError: <urlopen error [Errno 61] Connection refused>"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 0.079,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "URLError: <urlopen error [Errno 61] Connection refused>"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 0.07,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "URLError: <urlopen error [Errno 61] Connection refused>"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 0.068,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "URLError: <urlopen error [Errno 61] Connection refused>"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 0.072,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "URLError: <urlopen error [Errno 61] Connection refused>"
+    }
+   }
+  ],
+  "hung": [
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 1.571,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "TimeoutError: timed out"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 1.587,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "TimeoutError: timed out"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 1.572,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "TimeoutError: timed out"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 1.583,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "TimeoutError: timed out"
+    }
+   },
+   {
+    "exit": 1,
+    "ok": false,
+    "seconds": 1.576,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": false,
+     "value": "TimeoutError: timed out"
+    }
+   }
+  ],
+  "live": [
+   {
+    "exit": 0,
+    "ok": true,
+    "seconds": 0.081,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": true,
+     "value": "0.01 s"
+    }
+   },
+   {
+    "exit": 0,
+    "ok": true,
+    "seconds": 0.08,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": true,
+     "value": "0.01 s"
+    }
+   },
+   {
+    "exit": 0,
+    "ok": true,
+    "seconds": 0.082,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": true,
+     "value": "0.01 s"
+    }
+   },
+   {
+    "exit": 0,
+    "ok": true,
+    "seconds": 0.079,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": true,
+     "value": "0.01 s"
+    }
+   },
+   {
+    "exit": 0,
+    "ok": true,
+    "seconds": 0.081,
+    "engine_check": {
+     "name": "engine answers within 2 s",
+     "ok": true,
+     "value": "0.01 s"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+{"id": "malekkhannoussi/jev-online-parity-t2", "title": "jev-online-parity-t2", "code_file": "run_kaggle.py",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["malekkhannoussi/jev-online-parity"],
+ "competition_sources": [], "kernel_sources": [], "model_sources": []}

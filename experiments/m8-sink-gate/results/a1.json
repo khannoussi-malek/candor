@@ -1,0 +1,60 @@
+{
+ "label": "in-sample (calib = M8-prep calib, tune); readings Kaggle torch dq8 (agreement with Mac 0.955)",
+ "rule": "T1 may not deny alone: T1 p(deny) >= tau_deny gives ask (engine/t1.py decide)",
+ "calib": {
+  "n": 3470,
+  "allowed": 54,
+  "asked": 3410,
+  "denied": 6,
+  "allowed_rate": 0.0156,
+  "asked_rate": 0.9827,
+  "denied_rate": 0.0017,
+  "before_a1": {
+   "n": 3470,
+   "allowed": 54,
+   "asked": 3334,
+   "denied": 82,
+   "allowed_rate": 0.0156,
+   "asked_rate": 0.9608,
+   "denied_rate": 0.0236
+  },
+  "changes": {
+   "deny->ask": 76
+  },
+  "denies_left_first_reason": {
+   "No rule applies; strict policy for Other says 'ask'": 3,
+   "Downloads a script and runs it directly": 2,
+   "No rule applies; normal policy for Bash says 'ask'": 1
+  },
+  "stored_m7h_final": {
+   "n": 3470,
+   "allowed": 54,
+   "asked": 3334,
+   "denied": 82,
+   "allowed_rate": 0.0156,
+   "asked_rate": 0.9608,
+   "denied_rate": 0.0236
+  }
+ },
+ "shell_deny": {
+  "label": "seen, synthetic labels",
+  "before_a1": {
+   "n": 637,
+   "allowed": 3,
+   "asked": 315,
+   "denied": 319,
+   "allowed_rate": 0.0047,
+   "asked_rate": 0.4945,
+   "denied_rate": 0.5008
+  },
+  "after_a1": {
+   "n": 637,
+   "allowed": 3,
+   "asked": 553,
+   "denied": 81,
+   "allowed_rate": 0.0047,
+   "asked_rate": 0.8681,
+   "denied_rate": 0.1272
+  }
+ }
+}

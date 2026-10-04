@@ -1,0 +1,16 @@
+{
+ "step": "M9e G1",
+ "written": "2026-10-02, before any few-shot ECE was computed",
+ "data": "experiments/m8g-general-heldout/results/raw_heldout.jsonl (cached 4B readings, 4 families x 300)",
+ "order_combine": "arithmetic mean of the 2 orders' probabilities (key order), then p_T = softmax(log(mean) / T). Identical to engine.general.finalize, so the product sees the same numbers.",
+ "fit": "one T per family per draw: minimise mean negative log-likelihood of the gold option over the k examples; grid of 400 log-spaced T in [0.2, 10] (engine/fewshot.py fit_T)",
+ "draws": "20 seeded draws (seed 0..19) per family and k; k examples drawn without replacement; ECE on the other 300-k items",
+ "ece": "15 equal-width bins on top probability (experiments/m5-general/gen.py ece), correct = argmax == gold",
+ "baseline_no_examples": "shipped calibration engine/models/general_calib.json (choice T=1.22, noul T=2.116), ECE on the SAME rest items of each draw; T=1 also reported",
+ "gain": "median over 20 draws of baseline ECE minus median over 20 draws of few-shot ECE",
+ "kill_families": ["csqa", "winogrande", "goemotions"],
+ "kill": "few-shot ships OFF if at k=50 gain >= 0.02 on fewer than 2 of 3 kill families, or gain < 0 on any kill family",
+ "target": "worst kill family median few-shot ECE at k=50 <= 0.08",
+ "hanna": "reported separately, not in the kill. Score type; gold level = round(mean rating - 1) clipped 0..4; one T per draw fitted on all 6 rubrics of the k stories (6k points); ECE over the 6 rubrics of the rest stories; baseline score T=1.294",
+ "gold_mapping": "choice: gold index; noul (goemotions): gold true -> key 0 ('true'), false -> key 1 (as heldout.py)"
+}

@@ -1,0 +1,7 @@
+{
+ "chains": 160,
+ "t1_reads": 41,
+ "t2_reads": 481,
+ "t2_tokens_total": 123978,
+ "t2_tokens_max": 391
+}

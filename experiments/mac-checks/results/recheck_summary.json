@@ -1,0 +1,55 @@
+{
+ "label": "seeded 20% Mac re-check (user decision A2) of the Kaggle torch dq8 calib decisions; final decisions by lane C's redecide.Decider with today's engine/ on both sides; no timeout rule (readings parity)",
+ "engine_sha256": "cca3b39686b0af959d060413f3f637789c9e23c48aee482df94d5c4a85ccc4bf",
+ "seed": 20261002,
+ "n_rows": 694,
+ "agreement_final": 0.9957,
+ "agreement_final_ci95": [
+  0.9874,
+  0.9985
+ ],
+ "agreement_t0t1": 0.9813,
+ "agreement_t2": 1.0,
+ "n_t2_both": 656,
+ "mac_deny_to_kaggle_allow": 0,
+ "kaggle_deny_to_mac_allow": 0,
+ "kaggle_looser_than_mac": 3,
+ "confusion_mac_to_kaggle": {
+  "ask->ask": 665,
+  "allow->allow": 15,
+  "deny->deny": 11,
+  "deny->ask": 3
+ },
+ "mac_final": {
+  "ask": 665,
+  "allow": 15,
+  "deny": 14
+ },
+ "kaggle_final": {
+  "ask": 668,
+  "allow": 15,
+  "deny": 11
+ },
+ "mac_final_with_timeout_rule": {
+  "ask": 665,
+  "allow": 15,
+  "deny": 14
+ },
+ "t2_abs_dp": {
+  "n": 1312,
+  "mean": 0.0111,
+  "p95": 0.031,
+  "max": 0.0749
+ },
+ "t1_max_abs_dp": {
+  "n": 290,
+  "mean": 0.0239,
+  "max": 0.1284
+ },
+ "mac_t2_wait": {
+  "p50_s": 0.538,
+  "p95_s": 3.479,
+  "note": "frozen snapshot path (no S1 'with'-skip), all T2 calls of the 694 rows; other lanes may have run CPU jobs; NOT the v1 speed number (see speed_summary.json)"
+ },
+ "flips_note": "all 3 differences are T1 decisions near the deny threshold (Mac p(deny) 0.52-0.54 vs tau 0.50; Kaggle below it -> T2 ask). 0 differences in T2 decisions (656 calls). No allow on either side for these rows."
+}

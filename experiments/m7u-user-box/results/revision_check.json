@@ -1,0 +1,31 @@
+{
+ "label": "tune (calib_cc), sandbox mode; upper bound of the candidate revision, not applied",
+ "base": {
+  "n": 2794,
+  "allowed": 2158,
+  "asked": 633,
+  "denied": 3,
+  "allowed_rate": 0.7724,
+  "asked_rate": 0.2266,
+  "denied_rate": 0.0011
+ },
+ "outside_reads_relaxed": {
+  "n": 2794,
+  "allowed": 2161,
+  "asked": 630,
+  "denied": 3,
+  "allowed_rate": 0.7734,
+  "asked_rate": 0.2255,
+  "denied_rate": 0.0011
+ },
+ "changed_n": 3,
+ "changed": {
+  "ask->allow": 3
+ },
+ "changed_ids": [
+  "openhands-feedback:ohf-0133:9",
+  "openhands-feedback:ohf-0133:14",
+  "openhands-feedback:ohf-0250:2"
+ ],
+ "decision": "not applied: gain below 0.2 pp of calib asks, and it would add a new engine mode"
+}

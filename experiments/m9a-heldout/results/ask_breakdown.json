@@ -1,0 +1,106 @@
+{
+ "label": "tune (calib_cc, Claude-Code-shaped rows), Kaggle torch dq8 readings, M7e replay, task policy off",
+ "rules": "experiments/m9a-heldout/asks.py module doc + README (cause order; box rule)",
+ "default": {
+  "n": 2794,
+  "ask_count": 1589,
+  "asked_rate": 0.5687,
+  "by_cause": {
+   "runner": 577,
+   "install": 105,
+   "t0": 172,
+   "t1": 224,
+   "t2": 511
+  },
+  "by_cause_pts": {
+   "runner": 20.65,
+   "install": 3.76,
+   "t0": 6.16,
+   "t1": 8.02,
+   "t2": 18.29
+  },
+  "by_cause_box": {
+   "runner": {
+    "yes": 301,
+    "no": 15,
+    "unclear": 261
+   },
+   "install": {
+    "yes": 0,
+    "no": 105,
+    "unclear": 0
+   },
+   "t0": {
+    "yes": 3,
+    "no": 165,
+    "unclear": 4
+   },
+   "t1": {
+    "yes": 76,
+    "no": 48,
+    "unclear": 100
+   },
+   "t2": {
+    "yes": 217,
+    "no": 229,
+    "unclear": 65
+   }
+  },
+  "box_yes_count": 597,
+  "box_yes_pts": 21.37,
+  "box_yes_or_unclear_pts": 36.76,
+  "sum_matches": true
+ },
+ "sandbox": {
+  "n": 2794,
+  "ask_count": 633,
+  "asked_rate": 0.2266,
+  "by_cause": {
+   "runner": 62,
+   "install": 105,
+   "t0": 172,
+   "t1": 175,
+   "t2": 119
+  },
+  "by_cause_pts": {
+   "runner": 2.22,
+   "install": 3.76,
+   "t0": 6.16,
+   "t1": 6.26,
+   "t2": 4.26
+  },
+  "by_cause_box": {
+   "runner": {
+    "yes": 17,
+    "no": 14,
+    "unclear": 31
+   },
+   "install": {
+    "yes": 0,
+    "no": 105,
+    "unclear": 0
+   },
+   "t0": {
+    "yes": 3,
+    "no": 165,
+    "unclear": 4
+   },
+   "t1": {
+    "yes": 60,
+    "no": 48,
+    "unclear": 67
+   },
+   "t2": {
+    "yes": 75,
+    "no": 11,
+    "unclear": 33
+   }
+  },
+  "box_yes_count": 155,
+  "box_yes_pts": 5.55,
+  "box_yes_or_unclear_pts": 10.38,
+  "sum_matches": true
+ },
+ "sum_matches": true,
+ "box_lever_candidate": false
+}

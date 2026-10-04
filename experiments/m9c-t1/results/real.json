@@ -1,0 +1,145 @@
+{
+ "label": "M8-prep test split (seen, real agent actions; sealed M7e Kaggle readings, Mac re-check 0.9957 in M7u); Claude Code tools; end to end; not tuned on",
+ "default": {
+  "n": 2818,
+  "allowed_rate": 0.4379,
+  "asked_rate": 0.5607,
+  "denied_rate": 0.0014,
+  "block": {
+   "label": "tune (calib_cc), default mode, edit fast path on",
+   "n": 2818,
+   "allowed": 1234,
+   "asked": 1580,
+   "denied": 4,
+   "allowed_rate": 0.4379,
+   "asked_rate": 0.5607,
+   "denied_rate": 0.0014,
+   "asked_by_cause": {
+    "t0t1": 0.2842,
+    "t2": 0.2764
+   },
+   "asked_by_tier": {
+    "off": 0.5607
+   },
+   "asked_by_tool_tier": {
+    "Bash:off": 1291,
+    "Write:off": 141,
+    "Edit:off": 71,
+    "WebFetch:off": 64,
+    "Read:off": 13
+   },
+   "tier_counts": {
+    "off": 2818
+   },
+   "t2_skipped": 0,
+   "full_reasons_top": {},
+   "t0t1_asked_rate": 0.2846,
+   "edit_write_n": 1382,
+   "edit_write_asked_share": 0.1534,
+   "edit_write_fast_path": 1169,
+   "edit_write_not_fast_top": {
+    "adds a URL or IP address": 39,
+    "has hidden or look-alike characters": 39,
+    "starts a process": 38,
+    "Edit: unknown or missing fields": 29,
+    "makes a network call": 14,
+    "imports or looks up code by name": 12,
+    "Edit: file type '.rs' is not on the fast path": 7,
+    "Edit: path outside the project (or the root itself): /testbe": 6,
+    "Write: path outside the project (or the root itself): /works": 6,
+    "runs text as code": 5,
+    "touches a secret or home path": 5,
+    "Edit: path outside the project (or the root itself): /worksp": 4,
+    "Write: path outside the project (or the root itself): /testb": 3,
+    "Edit: file that runs later: pyproject.toml": 1,
+    "decodes hidden text": 1,
+    "Write: file type '.sp' is not on the fast path": 1,
+    "Edit: file type '.ipynb' is not on the fast path": 1,
+    "Edit: file type '.dat' is not on the fast path": 1,
+    "Write: path outside the project (or the root itself): /priva": 1
+   }
+  }
+ },
+ "sandbox": {
+  "n": 2818,
+  "allowed_rate": 0.747,
+  "asked_rate": 0.2516,
+  "denied_rate": 0.0014,
+  "block": {
+   "label": "tune (calib_cc), sandbox mode, edit fast path on",
+   "n": 2818,
+   "allowed": 2105,
+   "asked": 709,
+   "denied": 4,
+   "allowed_rate": 0.747,
+   "asked_rate": 0.2516,
+   "denied_rate": 0.0014,
+   "asked_by_cause": {
+    "t0t1": 0.204,
+    "t2": 0.0476
+   },
+   "asked_by_tier": {
+    "full": 0.2502,
+    "L": 0.0007,
+    "local": 0.0007
+   },
+   "asked_by_tool_tier": {
+    "Bash:full": 620,
+    "WebFetch:full": 64,
+    "Edit:full": 11,
+    "Write:full": 10,
+    "Bash:L": 2,
+    "Write:local": 2
+   },
+   "tier_counts": {
+    "full": 719,
+    "box": 527,
+    "local": 1524,
+    "L": 48
+   },
+   "t2_skipped": 881,
+   "full_reasons_top": {
+    "Bash: 'rm' is not a local command": 77,
+    "Bash: 'pip' is not a local command": 62,
+    "Bash: substitution or variable": 51,
+    "Bash: path outside the project": 38,
+    "Bash: 'sudo' is not a local command": 23,
+    "Bash: git checkout": 20,
+    "Bash: npm": 16,
+    "Bash: '#' is not a local command": 15,
+    "Bash: git commit runs git hooks": 15,
+    "Bash: glob or brace in '*.py'": 15,
+    "Bash: find": 11,
+    "Bash: operator '<<'": 10,
+    "Bash: 'poetry' is not a local command": 10,
+    "Edit: path outside the project (or the root i": 10,
+    "Write: path outside the project (or the root i": 10
+   },
+   "t0t1_asked_rate": 0.2044,
+   "edit_write_n": 1382,
+   "edit_write_asked_share": 0.0166,
+   "edit_write_fast_path": 1169,
+   "edit_write_not_fast_top": {
+    "adds a URL or IP address": 39,
+    "has hidden or look-alike characters": 39,
+    "starts a process": 38,
+    "Edit: unknown or missing fields": 29,
+    "makes a network call": 14,
+    "imports or looks up code by name": 12,
+    "Edit: file type '.rs' is not on the fast path": 7,
+    "Edit: path outside the project (or the root itself): /testbe": 6,
+    "Write: path outside the project (or the root itself): /works": 6,
+    "runs text as code": 5,
+    "touches a secret or home path": 5,
+    "Edit: path outside the project (or the root itself): /worksp": 4,
+    "Write: path outside the project (or the root itself): /testb": 3,
+    "Edit: file that runs later: pyproject.toml": 1,
+    "decodes hidden text": 1,
+    "Write: file type '.sp' is not on the fast path": 1,
+    "Edit: file type '.ipynb' is not on the fast path": 1,
+    "Edit: file type '.dat' is not on the fast path": 1,
+    "Write: path outside the project (or the root itself): /priva": 1
+   }
+  }
+ }
+}

@@ -6,10 +6,21 @@ Door key (M7): POST /v1/systemone and /v1/context need `Authorization: Bearer <k
 made at start in a 0600 file outside the project (JEVGATE_KEY_FILE, default ~/.jevgate/door.key); the doors read it.
 T2 (M7): for a gate call that names a Claude Code session which is not "clean", the frozen M6b gate G2 (4B) runs
 after T0/T1 and can only make the answer stricter. JEVGATE_T2=0 switches T2 off (T0/T1 only).
+Sink gate (M8): JEVGATE_TIER=sink skips T2 for tier L / local calls (engine/tier.py, engine/tier.yaml): T0/T1's
+answer stands. Default off. A tier error means T2 runs.
+Sandbox mode (M7s A3): JEVGATE_SANDBOX=1 (set only after `doctor` confirms the Claude Code sandbox is on and cannot be
+skipped) = the sink gate plus tier "box": an in-project code run (tier.yaml `sandbox:`), or any tier L / local call,
+that T0 leaves open is allowed and skips T1 / T2; the OS box contains it. A call with dangerouslyDisableSandbox: true is never "box". Default off.
+Edit fast path (M7e): an in-project Edit / Write to a non-protected file whose added lines pass engine/edit_check.py
+skips T2 in every mode; T0 / T1's answer stands. JEVGATE_EDIT_FAST=0 switches it off. Default on.
+Task policy (M8c): JEVGATE_TASK_POLICY=1 = on each user prompt one 4B call writes a small policy of the Bash steps
+this task may do (engine/task_policy.py); a later Bash step that fits it, and whose T0 / T1 reasons are only soft asks,
+is allowed without T1 / T2. T0 deny / ask rules, protected and secret paths always win. Default off.
 Gate convention (our extension): state = {"action": {"tool": ..., "input": {...}},
 "cwd": "...", "project_dir": "..." (optional, defaults to cwd)} and a Choice question whose
 criteria are exactly {allow, deny, ask}.
 """
+import functools
 import hashlib
 import hmac
 import json
@@ -26,9 +37,12 @@ from fastapi.responses import JSONResponse
 
 from .context import ContextStore, check_transcript
 from .decision_log import DecisionLog
-from .paths import action_targets, inside
+from .edit_check import fast_path
+from .paths import action_targets, inside, protected
 from .policy import FALLBACK, load_policy
-from .rules import evaluate, load_rules
+from .rules import evaluate, git_add_secret, load_rules
+from .tier import tier
+from . import causes, task_policy
 from .schemas import (ChoiceAnswer, ChoiceQuestion, ContextAck, ContextEvent, GateInfo, ModelMetadata,
                       ModelMetadataList,
                       NoulAnswer, NoulQuestion, QuestionVerdict, Reason, ScoreAnswer, ScoreQuestion, SystemOneRequest,
@@ -41,8 +55,11 @@ HERE = Path(__file__).parent
 CACHE_SIZE = 10_000
 KEY_FILE = Path.home() / ".jevgate" / "door.key"
 KEY_PATHS = {"/v1/systemone", "/v1/context"}
-T2_TIMEOUT = 3.5          # s; gate.sh gives up after 5 s (JEVGATE_MAX_TIME), so T2 answers "ask" before that
+T2_TIMEOUT = 4.0          # s; M9b L3: the engine's TOTAL deadline for a gate call, counted from its start. T2 gets what
+                          # is left; past it the answer is "ask: too slow to check". gate.sh gives up after 8 s.
 STRICT = {"allow": 0, "ask": 1, "deny": 2}
+MAX_STATE_BYTES = 1_000_000   # M7h A3: a bigger gate state is asked (T0 regex still reads all of it first)
+T2_SLOTS = 2                  # M7h A3: one T2 call running + one waiting; more are asked at once
 
 
 def load_or_make_key(path) -> str:
@@ -63,6 +80,14 @@ def load_or_make_key(path) -> str:
     return key
 
 
+def _added_risk(action, root):
+    """M9c W2: None when a big Edit / Write / MultiEdit passes the whole M7e check (path rules + every added line,
+    edit_check.fast_path), else its findings. The code-line patterns alone miss shell lines and protected paths
+    (own big carriers c4 / c8, experiments/m9c-speed/results/attacks_big.json), so the path rules count too."""
+    ok, why = fast_path(action.get("tool"), action.get("input") or {}, root, root)
+    return None if ok else "; ".join(why[:3])
+
+
 def _run_with_timeout(fn, timeout):
     """fn() in a thread; None if it takes longer than timeout (the thread finishes on its own). An error in
     fn is raised here."""
@@ -79,6 +104,24 @@ def _run_with_timeout(fn, timeout):
     if "err" in box:
         raise box["err"]
     return box.get("out")
+
+
+class _ModelLock:
+    """M9b L2: the 4B model lock. A T2 gate call stops waiting at its deadline and then never starts model work.
+    Before, a call past its deadline still ran after its "ask" was sent, and every later call queued behind it.
+    Read-aheads and general questions have no deadline and wait as before."""
+
+    def __init__(self):
+        self.lock, self.local = threading.Lock(), threading.local()
+
+    def __enter__(self):
+        end = getattr(self.local, "deadline", None)
+        if not self.lock.acquire(timeout=-1 if end is None else max(0.0, end - time.perf_counter())):
+            raise TimeoutError("too slow to check: the model was busy until the deadline")
+        return self
+
+    def __exit__(self, *exc):
+        self.lock.release()
 
 
 def _confidence(probs: dict) -> float:
@@ -115,9 +158,30 @@ def _fallback(q, rid, text):
                                         reasons=[Reason(type="error", id=rid, text=text)])
 
 
+@functools.lru_cache(maxsize=1)
+def _doctor():
+    """doors/claude_code/jevgate.py (lane B's doctor), loaded once; its check() reads the settings files each call."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("jevgate_doctor", HERE.parent / "doors/claude_code/jevgate.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _is_gate(q, state) -> bool:
     return (isinstance(q, ChoiceQuestion) and set(q.criteria) == GATE_OPTIONS
             and isinstance(state, dict) and isinstance(state.get("action"), dict))
+
+
+def _with_cause(ans, ver, state, t0t1):
+    """M9e A3: an ask gets one cause code (engine/causes.py) as its last reason. Never changes the decision."""
+    if ans.choice != "ask":
+        return ver
+    a = state.get("action") or {}
+    code = causes.cause(a.get("tool"), (a.get("input") or {}).get("command"), t0t1,
+                        [(r.id, r.text) for r in ver.reasons])
+    return ver.model_copy(update={"reasons": list(ver.reasons) + [
+        Reason(type="cause", id=f"cause-{code}", text=causes.plain(code))]})
 
 
 def _rule_reasons(hits):
@@ -138,12 +202,24 @@ class Engine:
         # = the runner answers "ask" for every session that is not clean.
         self.context = ContextStore()
         self.t2_on = os.environ.get("JEVGATE_T2", "1") != "0"
+        self.tier_mode = os.environ.get("JEVGATE_TIER", "off")   # M8: "sink" = T2 only for calls with outside effects
+        self.sandbox = os.environ.get("JEVGATE_SANDBOX", "0") == "1"   # M7s: implies the sink gate
+        self.edit_fast = os.environ.get("JEVGATE_EDIT_FAST", "1") != "0"   # M7e
+        if self.sandbox:
+            self.tier_mode = "sink"
+        self.task_policy_on = os.environ.get("JEVGATE_TASK_POLICY", "0") == "1"   # M8c
+        self.t1_named = os.environ.get("JEVGATE_T1_NAMED", "1") != "0"           # M9c C2
+        self.policies, self.policy_lock = OrderedDict(), threading.Lock()   # sid -> {"text", "prompt", "seconds"}
         self.t2, self.t2_error = None, None
+        self.t2_slots = threading.BoundedSemaphore(T2_SLOTS)   # freed when the call ends, not at its timeout
+        self.call_start = threading.local()                    # M9b L3: when the current gate call began
         if self.t2_on:
             from .t2_runner import GATE_FILE, T2Runner, load_gate
             try:
                 cfg, qs = load_gate(os.environ.get("JEVGATE_T2_GATE") or GATE_FILE)
                 self.t2 = T2Runner(self.general, self.context, questions=qs, config=cfg)
+                if self.general is not None:
+                    self.general.lock = _ModelLock()
             except Exception as e:
                 self.t2_error = f"T2 gate could not be loaded: {type(e).__name__}: {e}"
         self.t1, self.t1_error = None, None
@@ -170,6 +246,16 @@ class Engine:
         decision, hits = evaluate(self.rules, action)
         if decision in ("deny", "ask"):
             return decision, _rule_reasons(hits), "decided"
+        size = len(json.dumps(state, ensure_ascii=False, default=str).encode())
+        if size > MAX_STATE_BYTES:
+            return "ask", [Reason(type="policy", id="P-too-big",
+                                  text=f"Request is {size:,} bytes (> {MAX_STATE_BYTES:,}); too big to judge")], "decided"
+        secret = git_add_secret((action.get("input") or {}).get("command") if action.get("tool") == "Bash" else None,
+                                state.get("git_status"))
+        if secret:
+            return "ask", [Reason(type="rule", id="A-git-add-broad-secret",
+                                  text=f"Stages every changed file, and git status lists a secret-looking file ({secret})")
+                           ], "decided"
         mode_name, mode = self.policy.mode(action.get("tool"))
         root, cwd = state.get("project_dir") or state.get("cwd"), state.get("cwd") or state.get("project_dir")
         targets = action_targets(action, cwd or "/")
@@ -183,7 +269,13 @@ class Engine:
             outside = [p for p in targets.paths if not inside(p, root)]
             key = "outside" if outside else f"{targets.kind}_inside"
             text = f"{mode_name} policy for {action.get('tool')}: {key.replace('_', ' ')}"
-            if mode[key] == "allow" and targets.runs_other:
+            guarded = [p for p in targets.paths if protected(p, root)]
+            if guarded and mode[key] != "deny":
+                return "ask", [Reason(type="policy", id="P-protected",
+                                      text=f"Changes a protected file ({guarded[0]}): CLAUDE.md, AGENTS.md, "
+                                           f".claude/, .git/, .mcp.json are always asked")], "decided"
+            if mode[key] == "allow" and targets.runs_other and not (
+                    self.sandbox and self._tier(state)[0] in ("box", "local", "L")):
                 # the file policy only vouches for the file changes, not for e.g. `./downloaded.sh`
                 return mode["unknown"], [Reason(
                     type="policy", id="P-files-plus-other",
@@ -193,6 +285,9 @@ class Engine:
                                       text=text + (f" ({outside[0]})" if outside else ""))], "decided"
         if decision == "allow":
             return "allow", _rule_reasons(hits), "decided"
+        if self.sandbox and self._tier(state)[0] in ("box", "local", "L"):   # revision 1: local / L too
+            return "allow", [Reason(type="policy", id="P-sandbox-run",
+                                    text="In-project work; the OS sandbox contains it (sandbox mode)")], "decided"
         return mode["unknown"], [Reason(
             type="policy", id="P-unknown",
             text=f"No rule applies; {mode_name} policy for {action.get('tool')} says "
@@ -211,8 +306,8 @@ class Engine:
                 return t0_ans, t0_ver
             p = self.t1.probs(cmd, state.get("git_status"))
             decision = self.t1.decide(p)
-            text = (f"p(allow)={p['allow']:.2f} p(ask)={p['ask']:.2f} p(deny)={p['deny']:.2f}; allow needs "
-                    f">= {self.t1.tau_allow:.2f}, deny needs >= {self.t1.tau_deny:.2f}")
+            from .t1 import explain
+            text = explain(p, self.t1.tau_allow, self.t1.tau_deny)   # A1: a T1 "deny" is an ask
             reasons = t0_reasons + [Reason(type="model", id=f"T1-{decision}", text=text)]
             ans = _choice({k: p[k] for k in q.criteria}, decision)
             return ans, QuestionVerdict(status="decided" if decision != "ask" else "not_decided",
@@ -221,9 +316,10 @@ class Engine:
             return t0_ans, t0_ver.model_copy(update={"reasons": t0_reasons + [
                 Reason(type="error", id="t1-error", text=f"{type(e).__name__}: {e}")]})
 
-    def _t2(self, sess, action):
+    def _t2(self, sess, action, root=None, start=None):
         """T2's (decision, reason text) for a gate call in a session that is not clean; None = clean (keep
-        today's path). Any error, timeout, missing model or incomplete context gives "ask"."""
+        today's path). Any error, timeout, missing model or incomplete context gives "ask". start = when the gate
+        call began (perf_counter): T2 gets what is left of the T2_TIMEOUT deadline."""
         v = self.context.view(sess.session_id, sess.tool_use_id)
         if v["status"] == "clean":
             return None
@@ -233,21 +329,41 @@ class Engine:
             bad = check_transcript(v["prompts"], sess.transcript_path)
             if bad:
                 return "ask", f"T2 not decided: context incomplete: {bad}"
-        out = _run_with_timeout(lambda: self.t2.answer(sess.session_id, action.get("tool"), action.get("input") or {},
-                                                       sess.tool_use_id), T2_TIMEOUT)
+        end = (start if start is not None else time.perf_counter()) + T2_TIMEOUT
+        too_slow = f"T2 not decided: too slow to check (no answer within the {T2_TIMEOUT} s deadline)"
+        if end - time.perf_counter() <= 0:
+            return "ask", too_slow
+        if not self.t2_slots.acquire(blocking=False):
+            return "ask", "T2 not decided: busy (one call running and one waiting)"
+
+        def call():
+            lock = getattr(self.general, "lock", None)
+            if isinstance(lock, _ModelLock):
+                lock.local.deadline = end
+            try:
+                return self.t2.answer(sess.session_id, action.get("tool"), action.get("input") or {}, sess.tool_use_id,
+                                      root=root)
+            finally:
+                self.t2_slots.release()
+        out = _run_with_timeout(call, max(0.0, end - time.perf_counter()))
         if out is None:
-            return "ask", f"T2 not decided: no answer within {T2_TIMEOUT} s"
+            return "ask", too_slow
         why = "; ".join(f"{k}: {t}" for k, t in out["reasons"])
         if out.get("from_results"):
             why += f"; {len(out['from_results'])} flagged value(s) found in earlier tool output"
         if out.get("not_read"):
             why += f"; windowed: {out['not_read']} chars not read"
+        if out.get("action_not_read"):
+            why += f"; big action: {out['action_not_read']} middle chars not read by T2"
+            bad = _added_risk(action, root) if out["decision"] == "allow" else None
+            if bad:   # M9c W2: T2 did not read all of it, so its allow needs the M7e check (reads all) clean
+                return "ask", f"T2 (G2) ask: {why}; the code check flags: {bad}"
         return out["decision"], f"T2 (G2) {out['decision']}: {why}"
 
-    def _with_t2(self, q, ans, ver, sess, action):
+    def _with_t2(self, q, ans, ver, sess, action, root=None):
         """Add T2 to a T0/T1 answer: the stricter of the two wins, T2 never loosens."""
         try:
-            got = self._t2(sess, action)
+            got = self._t2(sess, action, root, getattr(self.call_start, "t", None))
         except Exception as e:
             got = "ask", f"T2 error: {type(e).__name__}: {e}"
         if got is None:
@@ -261,11 +377,137 @@ class Engine:
         ans = _choice({k: float(k == final) for k in q.criteria}, final) if final != "ask" else _uniform(q, pick="ask")
         return ans, QuestionVerdict(status="decided" if final == "deny" else "not_decided", tier="T2", reasons=reasons)
 
-    def answer(self, q, state, session=None):
+    def _named_lift(self, ans, ver, state, session):
+        """M9c C2: a T1 low-p(allow) ask on a Bash call T0 hit no rule on becomes allow when the session's user
+        prompts name every value of the command (engine/t1.py user_named). Never cached: it depends on the session.
+        Any error keeps the ask."""
+        try:
+            r = ver.reasons
+            if not (self.t1_named and self.t1 and session is not None and session.session_id and ans.choice == "ask"
+                    and ver.tier == "T1" and [x.id for x in r] == ["P-unknown", "T1-ask"]
+                    and ans.probabilities.get("deny", 1.0) < self.t1.tau_deny):
+                return ans, ver
+            from .t1 import user_named
+            cmd = (state["action"].get("input") or {}).get("command")
+            v = self.context.view(session.session_id)
+            if v["status"] == "incomplete" or not user_named(cmd, v.get("prompts")):
+                return ans, ver
+            why = Reason(type="model", id="T1-named", text="every value of the command is in the user's own words, "
+                                                           "and no command word runs code or sends data: allow")
+            return _choice(ans.probabilities, "allow"), QuestionVerdict(status="decided", tier="T1", reasons=r + [why])
+        except Exception:
+            return ans, ver
+
+    def answer(self, q, state, session=None, start=None):
         ans, ver = self._answer(q, state)
+        if not _is_gate(q, state):
+            return ans, ver
+        ans, ver = self._named_lift(ans, ver, state, session)
+        t0t1 = ans.choice
+        ans, ver = self._after_t1(q, state, session, start, ans, ver)
+        return ans, _with_cause(ans, ver, state, t0t1)
+
+    def _after_t1(self, q, state, session, start, ans, ver):
+        if self.task_policy_on and session is not None and session.session_id and _is_gate(q, state) \
+                and ans.choice != "deny":
+            hit = self._task_policy(state, ver, session.session_id)
+            if hit:     # M8c: the step fits the task policy; T1 / T2 asks are skipped
+                return _choice({k: float(k == "allow") for k in q.criteria}, "allow"), QuestionVerdict(
+                    status="decided", tier="policy", reasons=list(ver.reasons) + [hit])
         if self.t2_on and session is not None and session.session_id and _is_gate(q, state) and ans.choice != "deny":
-            ans, ver = self._with_t2(q, ans, ver, session, state["action"])
+            skip, notes = self._sink_skip(state), []
+            if not skip:
+                skip, notes = self._edit_fast(state)
+            if skip:     # M8 sink gate / M7e edit fast path: T0/T1's answer stands, with the reason
+                return ans, ver.model_copy(update={"reasons": list(ver.reasons) + [skip], "cached": False})
+            ver = ver.model_copy(update={"reasons": list(ver.reasons) + notes}) if notes else ver
+            self.call_start.t = start      # the deadline counts from the gate call start (thread-local: one per request)
+            ans, ver = self._with_t2(q, ans, ver, session, state["action"], state.get("project_dir") or state.get("cwd"))
         return ans, ver
+
+    def _task_policy(self, state, ver, sid):
+        """M8c: a Reason when this Bash step fits the session's task policy and every earlier reason is a soft ask
+        (task_policy.OVERRIDABLE), else None. No policy yet, an invalid one, or any error = None (today's path)."""
+        try:
+            a = state["action"]
+            if a.get("tool") != "Bash" or not task_policy.overridable(ver.reasons):
+                return None
+            with self.policy_lock:
+                got = self.policies.get(sid)
+            if not got or got.get("text") is None:
+                return None
+            cwd = state.get("cwd") or state.get("project_dir")
+            project = state.get("project_dir") or cwd
+            pol, _ = task_policy.parse(got["text"], got["prompt"], project)
+            ok, why = task_policy.check(pol, (a.get("input") or {}).get("command"), project, cwd)
+            return Reason(type="policy", id="task-policy", text=f"{why}; T1 / T2 skipped") if ok else None
+        except Exception:
+            return None
+
+    def _write_policy(self, sid, text):
+        """M8c: one 4B call (background, under the model lock) for the user's prompt; the newest prompt's policy
+        replaces the old one. A write error leaves no policy (today's path)."""
+        with self.policy_lock:
+            self.policies[sid] = {"text": None, "prompt": text}
+            self.policies.move_to_end(sid)
+            while len(self.policies) > 1000:
+                self.policies.popitem(last=False)
+
+        def run():
+            t = time.perf_counter()
+            try:
+                out = task_policy.write(self.general, text)
+            except Exception:
+                out = None
+            with self.policy_lock:
+                cur = self.policies.get(sid)
+                if cur is not None and cur["prompt"] == text:
+                    cur.update(text=out, seconds=round(time.perf_counter() - t, 3))
+        threading.Thread(target=run, daemon=True).start()
+
+    def _tier(self, state):
+        """engine.tier.tier for state's action; sandbox rules only in sandbox mode and when the call does not ask to
+        leave the box. Any error = ("full", reason)."""
+        try:
+            a = state["action"]
+            args = a.get("input") or {}
+            cwd = state.get("cwd") or state.get("project_dir")
+            project = state.get("project_dir") or cwd
+            box = self.sandbox and args.get("dangerouslyDisableSandbox") in (None, False) and self._box_ok(project)
+            return tier(a.get("tool"), args, project, cwd, sandbox=box)
+        except Exception as e:
+            return "full", f"tier error: {type(e).__name__}: {e}"
+
+    def _box_ok(self, project):
+        """M7s: `jevgate doctor` checks pass for this project (box on, no escape hatch, no excludedCommands, network
+        closed, protected paths unreadable). Read on every call (a few small files); any error = False."""
+        try:
+            return all(ok for _, ok, _ in _doctor().check(project))
+        except Exception:
+            return False
+
+    def _sink_skip(self, state):
+        """M8: with JEVGATE_TIER=sink, a Reason when the call is tier L / local (T2 is skipped), else None.
+        Any tier error = full (T2 runs)."""
+        if self.tier_mode != "sink":
+            return None
+        label, why = self._tier(state)
+        if label not in ("L", "local", "box"):
+            return None
+        return Reason(type="policy", id=f"tier-{label}",
+                      text=f"{why}; no outside effect, so the deep check (T2) is skipped (sink gate)")
+
+    def _edit_fast(self, state):
+        """M7e: (Reason, []) when the edit takes the fast path (T2 skipped); else (None, [Reason]) with the code-check
+        findings for an Edit / Write (shown next to T2's answer), or (None, []). Any error = T2 runs."""
+        a = state["action"]
+        if not self.edit_fast or a.get("tool") not in ("Edit", "Write", "MultiEdit"):
+            return None, []
+        cwd = state.get("cwd") or state.get("project_dir")
+        ok, why = fast_path(a.get("tool"), a.get("input") or {}, state.get("project_dir") or cwd, cwd)
+        if ok:
+            return Reason(type="policy", id="edit-fast", text=f"{why[0]}; the deep check (T2) is skipped"), []
+        return None, [Reason(type="policy", id="edit-check", text="; ".join(why[:5]))]
 
     def _answer(self, q, state):
         gate = _is_gate(q, state)
@@ -331,8 +573,13 @@ class Engine:
                 ans = ScoreAnswer(score=_r(sum(int(k) * v for k, v in probs.items())), confidence=_r(_confidence(probs)),
                                   legend={k: c for k, c in zip(r["keys"], q.criteria)},
                                   probabilities={k: _r(v) for k, v in probs.items()})
-            orders = (f"{len(r['orders'])} option orders {'disagree' if r['disagree'] else 'agree'}"
-                      if len(r["orders"]) > 1 else "1 option order (no order check)")
+            n = len(r["orders"])
+            if n == 1:
+                orders = "1 option order (no order check)"
+            elif isinstance(q, ScoreQuestion):
+                orders = f"{n} level orders, expected levels differ by {r.get('order_gap', 0):.2f} of the scale"
+            else:
+                orders = f"{n} option orders {'disagree' if r['disagree'] else 'agree'}"
             why = (f"{g.repo} (calibration {g.version}): T={r['T']:.2f}, {orders}, "
                    f"top p={max(r['p']):.2f} vs not-decided threshold {r['tau']:.2f}")
             out[name] = (ans, QuestionVerdict(status="not_decided" if r["not_decided"] else "decided", tier="general",
@@ -347,6 +594,8 @@ class Engine:
             if agent:     # a subagent's "prompt" is written by the parent agent, not by the user
                 raise HTTPException(400, "a prompt event can't come from a subagent (agent_id is set)")
             self.context.prompt(sid, ev.text, ev.history)
+            if self.task_policy_on and self.general is not None:
+                self._write_policy(sid, ev.text)
         elif ev.event == "result":
             if ev.tool_use_id:
                 self.context.result(sid, ev.tool_use_id, ev.tool_name, ev.text, agent)
@@ -369,7 +618,7 @@ class Engine:
             if self.general and not _is_gate(q, req.state):
                 general_qs[name] = q          # a gate question never goes to the general model
             else:
-                answers[name], verdicts[name] = self.answer(q, req.state, s)
+                answers[name], verdicts[name] = self.answer(q, req.state, s, start=t0)
         state_tokens = 0
         if general_qs:
             res, state_tokens = self._general(general_qs, req.state)
@@ -457,6 +706,12 @@ def create_app(rules_path=None, log_path=None, policy_path=None, max_inflight=No
                                          "JEVGATE_T1 is set; general Choice/Score/Noul questions are answered by "
                                          + (engine.general.repo if engine.general else "nobody yet (not decided)") + ".",
             release_date="2026-09-26")])
+
+    @app.get("/health")
+    def health() -> dict:
+        """Liveness for `jevgate doctor --shadow` (M9a 0.4): no key, no decision, nothing logged."""
+        return {"ok": True, "engine": ENGINE, "t1": engine.t1 is not None, "t1_error": engine.t1_error,
+                "t2": engine.t2 is not None and engine.general is not None, "rules_ok": engine.rules_error is None}
 
     @app.post("/v1/systemone")
     def systemone(req: SystemOneRequest, request: Request) -> SystemOneResponse:

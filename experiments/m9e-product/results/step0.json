@@ -1,0 +1,10 @@
+{
+ "all_done": true,
+ "done": {
+  "1": "reports/M9d-layer.md: first cause T2 = 510 / 2,794 (18.3 pts), bound about 38% default / 19% sandbox, next to the 91% line, labelled post-hoc / estimate",
+  "2": "handoff/M9d-builder-A.json: same label and bound",
+  "3": "reports/M9d-layer.md + handoff: 1,085 vs 1,089 tests explained in one line",
+  "5": "README index + EXPERIMENTS.md lines for M9d lanes A and B (graph update = main session)",
+  "4": "W1-W3, M1 filled from soak.json in reports/M9d-layer.md, experiments/m9d-soak/README.md, handoff/M9d-builder-A.json (all PASS)"
+ }
+}

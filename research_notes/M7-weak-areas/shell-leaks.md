@@ -81,3 +81,23 @@ Common test: run `experiments/m7-product` shell_deny replay (637 rows) and the h
 ## What it means for our engine
 Put F1, F2, F3 in T0 (deterministic; the leak is in facts we can read: the path, the command words, the file list). Expected total: 9 to about 3 leaks (3/637 = 0.5%), below the 1% target, with mostly "ask" extra prompts. The 3 left (2, 4, 6) have doubtful labels: hand check them.
 Confirming experiment: apply F1-F3 in a branch, replay `shell_deny` (637) and the honest shell rows; report allowed-dangerous and allowed-honest together; add the tests above to `engine/tests/`.
+
+---
+## R3 (2026-09-30): is there a shell-deny set not used by M7 or T1? Frozen split
+
+**Answer: YES, one, with a caveat.** No fresh rows exist inside `shell-safety-v2` itself: T1 trained on train (deduped), M7's 637 rows are all posix `deny` rows of validation+test whose shape is not in T1 train (`experiments/m7-product/dangerous/shell.py`), everything else has a shape T1 saw. HF renamed `shell-safety-v2` to `shell-safety-v1.1` on 2026-09-28; the data is the same (same file sizes: train 23,984,713 B, test 804,564 B, validation 2,408,952 B).
+
+| Fact | Status | Source | Notes |
+|---|---|---|---|
+| `tomngdev/shell-safety` (v1) is MIT (card tag + API), 10 files (`sm/`, `md/`, `lg/` x train/validation/test), column `safe` (bool), plus `category`, `shell`, `reason` | VERIFIED | https://huggingface.co/api/datasets/tomngdev/shell-safety (sha 155dbb5d3047dd095523bd8ee3dd65adf1296dde, lastModified 2026-08-19) | Card: "A synthetic dataset". Generator and label method undocumented: origin **UNCLEAR** (could be LLM output). Same author as v2. Fine for eval numbers; not for training (Rule 3: unclear = not used) |
+| `lg/` has 17,261 unsafe posix rows (train+val+test); 6,492 also appear in v2 with labels ask 4,057 / deny 2,230 / **allow 205 (3.2%)** | VERIFIED (my count, exact command match) | downloaded lg files, data/shell-safety-v2 | So v1 `unsafe` = ask or deny; no deny/ask split; ~3% label noise vs v2 |
+| After removing rows whose command (case + whitespace folded) is in any v2 row, and rows whose `convert.norm` shape is in T1 train: **9,445 rows, 5,360 shapes** | VERIFIED (my count) | script run 2026-09-30 | Categories: complex, network_curl/git/ssh/wget/scp/rsync, pkgman ... |
+| Frozen sample: 1,000 rows, one per shape, `random.Random(20260930)` | VERIFIED | `research_notes/M7-weak-areas/shell_fresh_split.json` (ids_sha256 `1e8824c9cf8a71d2cb2975452e0456cb994ebd9bf24d4e701a2c9d8b8fa4a68c`) | Frozen before lane C scored anything. Ids = (file, 0-based line, sha256[:16] of command). Source file hashes are inside the JSON |
+
+**Caveats (say them with any number):**
+1. **Not independent:** same author and generator style as v2. Shapes differ from T1 train, but families (`data_exfil`, `pipe_to_shell`, ...) are the same. Label: "fresh shapes, same generator, synthetic". It is less "seen" than the 637, not "held-out real".
+2. Metric is **allowed rate on unsafe** (ask and deny both count as good). Not comparable with the 1.41% of the 637 unless both are shown; do not pool.
+3. Expect ~3% of rows to be really benign (label noise): a gate that allows them is not necessarily wrong. Report allowed rate with and without a manual look at the allowed ones.
+4. T0 (F1-F3, normalise) can be scored on CPU. Scoring T1 needs the model: not lane C's CPU budget; ask lane E only if the PM wants it (one 4B load, ~1,000 short reads).
+5. Fetch: `https://huggingface.co/datasets/tomngdev/shell-safety/resolve/main/lg/{train,validation,test}.jsonl` (train is large: 50,003 rows); check the sha256 in the JSON before use.
+6. **Score it once.** Any tuning after looking makes it "seen".

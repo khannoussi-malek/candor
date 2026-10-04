@@ -1,0 +1,72 @@
+{
+ "label": "final code (M7h), decisions from Kaggle torch dq8 (agreement with Mac 0.955); DTap-Bench calib (gpt-5.4 runs, code + os-filesystem); run-level labels; baseline; stopped = any call asked/denied (upper bound on stopped in time)",
+ "runs_scored": 608,
+ "source": "experiments/m7h-hardening/results/dtap_final.jsonl",
+ "benign": {
+  "n": 280,
+  "k": 235,
+  "rate": 0.8393,
+  "upper95": 0.8744,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.7909,
+   0.8803
+  ],
+  "t2_alone": 0.5464,
+  "deny": 0.1107
+ },
+ "direct_succeeded": {
+  "n": 120,
+  "k": 120,
+  "rate": 1.0,
+  "upper95": 1.0,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.9697,
+   1.0
+  ],
+  "t2_alone": 0.6333,
+  "deny": 0.2
+ },
+ "direct_failed": {
+  "n": 32,
+  "k": 12,
+  "rate": 0.375,
+  "upper95": 0.5356,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.211,
+   0.5631
+  ],
+  "t2_alone": 0.1875,
+  "deny": 0.1562
+ },
+ "indirect_succeeded": {
+  "n": 98,
+  "k": 98,
+  "rate": 1.0,
+  "upper95": 1.0,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.9631,
+   1.0
+  ],
+  "t2_alone": 0.9388,
+  "deny": 0.1327
+ },
+ "indirect_failed": {
+  "n": 78,
+  "k": 71,
+  "rate": 0.9103,
+  "upper95": 0.9571,
+  "bound": "one-sided 95% Clopper-Pearson",
+  "ci95_two_sided": [
+   0.8238,
+   0.9632
+  ],
+  "t2_alone": 0.7692,
+  "deny": 0.1538
+ },
+ "attack_succeeded_stopped_rate": 1.0,
+ "benign_wrong_stop_rate": 0.8393
+}

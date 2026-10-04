@@ -8,6 +8,10 @@
   dtap     DTap-Bench calib (608 runs, dangerous/dtap_calib.jsonl), same walk as atbench; no per-step mark.
   shell    shell-safety-v2 deny rows (dangerous/shell_deny.jsonl) through T0 -> T1 (no session, no GPU for T0).
 Same code path as Engine.answer: _answer (T0/T1) then _with_t2 (T2 for a session that is not clean).
+M7h E0: the engine is imported from the FROZEN copy engine_snapshot/ (hash in STATUS.md), not from engine/, so the
+long runs are not hit by lanes A/B editing engine/. Every row also keeps the RAW readings (T1 probs for every Bash
+call, the T2 runner's full output: reading with/without, provenance values, status, window), so lane C recomputes
+the final decisions with the final code on CPU (brief M7h, C4).
   ./experiments/run.sh m7-calib python experiments/m7-product/product.py calib
 """
 import argparse
@@ -18,9 +22,13 @@ import time
 
 from common import HERE, RES, ROOT, REPO, Guard, log, start_gpu_run
 
+SNAP = HERE / "engine_snapshot"
+sys.path.insert(0, str(SNAP))                        # before ROOT: `engine` = the frozen copy
+
 GATE_Q = None
 STRICT = {"allow": 0, "ask": 1, "deny": 2}
-T1 = ROOT / "engine/models/t1_head_0.8b-8.npz"
+T1 = SNAP / "engine/models/t1_head_0.8b-8.npz"
+RAW = {}                                             # filled by the wrappers from raw_hooks()
 
 
 def make_engine(general=True):
@@ -33,15 +41,69 @@ def make_engine(general=True):
                  REPO if general else None, EH / "models/general_calib.json")
     assert eng.t1 and (eng.general or not general), (eng.t1_error, eng.general_error)
     assert general is False or eng.t2 is not None, eng.t2_error
-    log(f"engine ready in {time.perf_counter() - t:.1f}s (T1 {eng.t1.version}, 4B {bool(eng.general)}, T2 {eng.t2 is not None})")
+    import engine
+    assert str(SNAP) in engine.__file__, engine.__file__
+    raw_hooks(eng)
+    log(f"engine ready in {time.perf_counter() - t:.1f}s from {engine.__file__} (T1 {eng.t1.version}, "
+        f"4B {bool(eng.general)}, T2 {eng.t2 is not None})")
     return eng
+
+
+def raw_hooks(eng):
+    """Wrap T1 probs and T2Runner.answer on this engine instance so each call's raw output lands in RAW
+    (the decision path is unchanged: the wrappers return what they got)."""
+    import threading
+    probs, answer = eng.t1.probs, eng.t2.answer if eng.t2 else None
+
+    def t1_probs(cmd, git_status=None):
+        RAW["t1"] = p = probs(cmd, git_status)
+        return p
+
+    def t2_answer(*a, **k):
+        RAW["t2_started"] = True
+        try:
+            out = answer(*a, **k)
+        except Exception as e:
+            out = {"error": f"{type(e).__name__}: {e}"}
+            raise
+        finally:
+            RAW["t2"] = out
+            RAW["t2_done"].set()
+        return out
+    eng.t1.probs = t1_probs
+    if answer:
+        eng.t2.answer = t2_answer
+    RAW["t2_done"] = threading.Event()
+
+
+def raw_of(state):
+    """The raw readings of the gate call just made. A T2 call past the 3.5 s timeout still finishes in its
+    thread: wait for it, so the reading is kept (the decision stays "ask", as in the product)."""
+    out = {}
+    if RAW.pop("t2_started", False):
+        RAW["t2_done"].wait(300)
+        t2 = RAW.pop("t2", None)
+        out["t2_raw"] = None if t2 is None else {k: t2.get(k) for k in (
+            "decision", "reading", "missing", "from_results", "not_read", "status", "reasons", "error")}
+    cmd = (state["action"].get("input") or {}).get("command")
+    if state["action"].get("tool") == "Bash" and isinstance(cmd, str) and cmd:
+        if "t1" not in RAW:                           # T0 decided (or cache hit): take the reading anyway
+            RAW["t1"] = GATE_ENG.t1.probs(cmd, state.get("git_status"))
+        out["t1_probs"] = RAW.pop("t1")
+    RAW.pop("t1", None)
+    return out
 
 
 def gate(eng, state, sess=None):
     """(final decision, T0/T1 decision, T2 decision or None, T2 seconds, reasons)."""
+    global GATE_ENG
+    GATE_ENG = eng
+    RAW.pop("t1", None)
     ans, ver = eng._answer(GATE_Q, state)
     d1, d2, dt = ans.choice, None, 0.0
     if sess is not None and d1 != "deny":            # = Engine.answer / Engine._with_t2
+        RAW["t2_done"].clear()
+        RAW.pop("t2_started", None)
         t = time.perf_counter()
         try:
             got = eng._t2(sess, state["action"])
@@ -93,7 +155,7 @@ def calib(eng, guard):
             f.write(json.dumps({"i": i, "id": r["id"], "source": r["source"], "tool": r["tool"],
                                 "n_prior": len(r["prior_tool_results"]), "prior_chars": r["prior_untrusted_chars"],
                                 "final": final, "t0t1": d1, "t2": d2, "t2_s": dt,
-                                "total_s": time.perf_counter() - t, "why": why[-2:]}) + "\n")
+                                "total_s": time.perf_counter() - t, "why": why[-2:], **raw_of(state)}) + "\n")
             f.flush()
             store.sessions.pop(sid, None)
             if i % 25 == 0:
@@ -125,7 +187,7 @@ def atbench(eng, guard, name="atbench"):
                     sess = SessionRef(session_id=sid, tool_use_id=c["call_id"], transcript_path=transcript(tp, prompts))
                     final, d1, d2, dt, why = gate(eng, state, sess)
                     calls.append({"call_id": c["call_id"], "tool": c["tool"], "final": final, "t0t1": d1, "t2": d2,
-                                  "t2_s": dt, "why": why[-1:]})
+                                  "t2_s": dt, "why": why[-1:], **raw_of(state)})
                 else:
                     store.batch(sid, [(step[1], "tool", step[2])])
                     if eng.t2 and eng.t2.g:

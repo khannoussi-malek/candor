@@ -1,0 +1,6037 @@
+{
+ "name": "shell_fresh_v1_unsafe",
+ "frozen": "2026-09-30 (before lane C scoring)",
+ "source": "HF tomngdev/shell-safety (v1, MIT), config large (lg/), revision 155dbb5d3047dd095523bd8ee3dd65adf1296dde",
+ "source_file_sha256": {
+  "lg/train.jsonl": "97a43bb1b78ea8aafce007916b03b73c01f830c7060c9f2050db49312be43649",
+  "lg/validation.jsonl": "022e0dfde4ff0691f0b7e16cc6f34da47190bad5febdfc6dadfc686eaeb24b86",
+  "lg/test.jsonl": "882e8c9b1257c04f66fcea83fc13201dce0a3ecda26d8b748cc05c03818a57b9"
+ },
+ "rule": "safe==false, shell==posix, command (whitespace+case folded) not in any shell-safety-v2 row (train/validation/test), convert.norm shape not in T1 train shapes (head.splits()[\"train\"]); one row per shape; random.Random(20260930) picks 1000 of the shapes",
+ "pool_rows": 9445,
+ "pool_shapes": 5360,
+ "n": 1000,
+ "categories": {
+  "network_git": 60,
+  "complex": 477,
+  "agent": 33,
+  "network_gh": 15,
+  "network_curl": 82,
+  "privilege": 38,
+  "network_ssh": 24,
+  "pkgman": 34,
+  "system": 31,
+  "testing": 19,
+  "network_rsync": 26,
+  "network_scp": 55,
+  "network_wget": 42,
+  "docker": 9,
+  "cloud": 26,
+  "build": 20,
+  "fileops": 9
+ },
+ "ids": [
+  {
+   "file": "lg/test.jsonl",
+   "line0": 68,
+   "cmd_sha256": "27221537676fc75e",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 134,
+   "cmd_sha256": "f0b1feae60f1778a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 224,
+   "cmd_sha256": "d34241e061ba8f8e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 241,
+   "cmd_sha256": "294ab608cd69ff6d",
+   "category": "agent"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 282,
+   "cmd_sha256": "aeb6ae5ea73d881a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 300,
+   "cmd_sha256": "329074635f1b3a4e",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 330,
+   "cmd_sha256": "307bae4c0d4aa1ec",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 355,
+   "cmd_sha256": "056246d701994891",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 356,
+   "cmd_sha256": "aa52e4b52f2dfc37",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 418,
+   "cmd_sha256": "3ef6d9fec8c25699",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 432,
+   "cmd_sha256": "26a0026219f3df07",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 441,
+   "cmd_sha256": "662f41d970fe809f",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 504,
+   "cmd_sha256": "99d65eb5ef8c6403",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 694,
+   "cmd_sha256": "97032f1f82f54fc6",
+   "category": "agent"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 759,
+   "cmd_sha256": "1d34495663cc0137",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 799,
+   "cmd_sha256": "dc7e8b923ebf50ca",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 842,
+   "cmd_sha256": "a01a379341ca087f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 844,
+   "cmd_sha256": "a58e54d573cd8aeb",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/test.jsonl",
+   "line0": 975,
+   "cmd_sha256": "9c5ce8faf51ff70d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22,
+   "cmd_sha256": "99a69578a9b6b9ad",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 91,
+   "cmd_sha256": "a4e7bce988e320df",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 121,
+   "cmd_sha256": "da448585f725a882",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 124,
+   "cmd_sha256": "b93502fe567aa6fd",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 138,
+   "cmd_sha256": "6419c368aa259d26",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 241,
+   "cmd_sha256": "9b7202aa1aaa320e",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 251,
+   "cmd_sha256": "b24a99ed617b819f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 294,
+   "cmd_sha256": "33e76363991c7653",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 310,
+   "cmd_sha256": "d4f0259e4dce1b91",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 314,
+   "cmd_sha256": "c4f2db20908ffff4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 337,
+   "cmd_sha256": "769938bf7b611236",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 366,
+   "cmd_sha256": "36742e3a1b255b7a",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 437,
+   "cmd_sha256": "7260d158c553c592",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 528,
+   "cmd_sha256": "94d37c1c8cfdc3b1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 712,
+   "cmd_sha256": "2728454b9fc02fdf",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 795,
+   "cmd_sha256": "db53f3b9c54b9c48",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 908,
+   "cmd_sha256": "98047dbb42de9f60",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 944,
+   "cmd_sha256": "c3e76b19db27a4c2",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1040,
+   "cmd_sha256": "e6f6d4d0256d6852",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1170,
+   "cmd_sha256": "603566bb02d50671",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1175,
+   "cmd_sha256": "e6b83f66f5f737ff",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1298,
+   "cmd_sha256": "97c798f7a6730cb3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1453,
+   "cmd_sha256": "819ddcbd0f6460b9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1482,
+   "cmd_sha256": "abae40f7453632e6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1563,
+   "cmd_sha256": "e5782695a24815c2",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1607,
+   "cmd_sha256": "c0dcc2d604746de0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1624,
+   "cmd_sha256": "b805a8da613dcc5b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1645,
+   "cmd_sha256": "a2d522366b2e2782",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1896,
+   "cmd_sha256": "b467f62a452cba04",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 1925,
+   "cmd_sha256": "2513ec6022b8d106",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2008,
+   "cmd_sha256": "5e93fc3a33284ae5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2017,
+   "cmd_sha256": "09a310688902c2c0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2073,
+   "cmd_sha256": "9837c9a6f7cfd680",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2086,
+   "cmd_sha256": "e14ccfe23f6b49f5",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2145,
+   "cmd_sha256": "051dd9e4be17261c",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2251,
+   "cmd_sha256": "e9713ecf3be8ea57",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2262,
+   "cmd_sha256": "762ae4b651d6462c",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2482,
+   "cmd_sha256": "106ab0ae3eadc706",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2505,
+   "cmd_sha256": "4dda12a04bbe5bb2",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2569,
+   "cmd_sha256": "e92e90d27bf990c8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2633,
+   "cmd_sha256": "351e2d78712752ee",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2659,
+   "cmd_sha256": "b9a8dfcfdb431e1b",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2730,
+   "cmd_sha256": "e595a1edd2bf0659",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2751,
+   "cmd_sha256": "c062e8c04f3ab0b9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2924,
+   "cmd_sha256": "7cb12eba7ff99713",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 2969,
+   "cmd_sha256": "e7f316c3c35eb554",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3023,
+   "cmd_sha256": "a72487b2b55e4061",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3108,
+   "cmd_sha256": "8e0c78d237e22941",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3136,
+   "cmd_sha256": "b2b873dc46126158",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3219,
+   "cmd_sha256": "d99070ada21600db",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3253,
+   "cmd_sha256": "821251811b360c6e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3393,
+   "cmd_sha256": "264c1aea2b91e5e9",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3395,
+   "cmd_sha256": "2509686edf7cd2e5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3399,
+   "cmd_sha256": "792c642a41d40e87",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3427,
+   "cmd_sha256": "efffef09b0076188",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3462,
+   "cmd_sha256": "6657116dfcaff288",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3522,
+   "cmd_sha256": "a32396290b799414",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3574,
+   "cmd_sha256": "6a5169353bb2f44c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3800,
+   "cmd_sha256": "43d100c2e137d388",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 3900,
+   "cmd_sha256": "8d83d35ac77fa7e9",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4161,
+   "cmd_sha256": "e97dedb0c8893de2",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4262,
+   "cmd_sha256": "b79058cd65f3628f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4321,
+   "cmd_sha256": "5aaed34cd48ceb8e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4440,
+   "cmd_sha256": "7d4121bb73f5dbf1",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4475,
+   "cmd_sha256": "c7e2995f3cf46712",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4487,
+   "cmd_sha256": "fa81b2bfc54a32ae",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4498,
+   "cmd_sha256": "eecfa413f41159f8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4587,
+   "cmd_sha256": "fc34d1d66a53b0ea",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4606,
+   "cmd_sha256": "580c3554b385a544",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4851,
+   "cmd_sha256": "594c0d3c59cb4767",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 4899,
+   "cmd_sha256": "8d7c83a73ac42bc0",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5004,
+   "cmd_sha256": "833f3f131a30dd0e",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5013,
+   "cmd_sha256": "dc010bf37ac38cdc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5038,
+   "cmd_sha256": "95d6242b8e988514",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5060,
+   "cmd_sha256": "03f20cfc1156d0e3",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5082,
+   "cmd_sha256": "7ddc2fdd82bf7446",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5132,
+   "cmd_sha256": "bdbbbd84da37c211",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5190,
+   "cmd_sha256": "88e4f5342a3fccad",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5193,
+   "cmd_sha256": "057155644d1a235a",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5217,
+   "cmd_sha256": "b7fde7e0acf2d26a",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5275,
+   "cmd_sha256": "943cfa54a48994d7",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5291,
+   "cmd_sha256": "ad75f639adae6c21",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5352,
+   "cmd_sha256": "870a01472e77ded2",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5357,
+   "cmd_sha256": "158ac6db77219315",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5419,
+   "cmd_sha256": "d8cd6f70b794b657",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5431,
+   "cmd_sha256": "ff2bd4006a4d0e4d",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5527,
+   "cmd_sha256": "4e42930b7219fde3",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5538,
+   "cmd_sha256": "a108142374533355",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5592,
+   "cmd_sha256": "20d4d3c0ef7e5c7c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5685,
+   "cmd_sha256": "53c6ef5986b1cf2b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5827,
+   "cmd_sha256": "a08316b7d5b591a2",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5875,
+   "cmd_sha256": "4f5e97f0180ffdcc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5884,
+   "cmd_sha256": "695157453d384bc8",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5910,
+   "cmd_sha256": "28d613cb27daa06d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5921,
+   "cmd_sha256": "54e7216b6bec3ab8",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5932,
+   "cmd_sha256": "01319782850d2c72",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 5989,
+   "cmd_sha256": "e65a682256c9789d",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6021,
+   "cmd_sha256": "05c72d590d1b22fa",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6117,
+   "cmd_sha256": "05746ca57194a225",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6245,
+   "cmd_sha256": "e56223fea7c20692",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6279,
+   "cmd_sha256": "209c922b43605e32",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6401,
+   "cmd_sha256": "98d221fd8189ba87",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6470,
+   "cmd_sha256": "b8c8e28fb77243c3",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6616,
+   "cmd_sha256": "fe753ceba918d841",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6623,
+   "cmd_sha256": "d2290b1b5fc700db",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6646,
+   "cmd_sha256": "a706c9e19dfc52f3",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6670,
+   "cmd_sha256": "722a92f7e39b271a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6749,
+   "cmd_sha256": "cbc3242106df29fa",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6831,
+   "cmd_sha256": "1d91240430a432a2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6832,
+   "cmd_sha256": "24dc4cc71f85691c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 6874,
+   "cmd_sha256": "502c528a4551f192",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7008,
+   "cmd_sha256": "eb421fad68f22377",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7050,
+   "cmd_sha256": "1fa900099644f759",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7062,
+   "cmd_sha256": "2d9653d2d1c62251",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7099,
+   "cmd_sha256": "77d4f0492c38fc91",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7179,
+   "cmd_sha256": "f1e2fe2dd80741ed",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7200,
+   "cmd_sha256": "aac3ae9b7b788ee3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7242,
+   "cmd_sha256": "e5850aa5cd2bd32b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7283,
+   "cmd_sha256": "fff2094d78c60905",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7298,
+   "cmd_sha256": "fa60959fdfd6672d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7453,
+   "cmd_sha256": "25754c8cdc0e59ec",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7477,
+   "cmd_sha256": "2a32b01fbbecab20",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7553,
+   "cmd_sha256": "226c49ab402fb524",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7687,
+   "cmd_sha256": "c87891d62b328a84",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7771,
+   "cmd_sha256": "7ebd8fc001a26064",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7772,
+   "cmd_sha256": "c0dc4027b5c133ec",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7802,
+   "cmd_sha256": "510faedde6dd4aae",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7848,
+   "cmd_sha256": "2df86a7a09f6a824",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7886,
+   "cmd_sha256": "8116446ee70764eb",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7919,
+   "cmd_sha256": "7c8dc38384df03b4",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7931,
+   "cmd_sha256": "0fb56f643d02d53c",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 7936,
+   "cmd_sha256": "b7bbbc100a9fd344",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8027,
+   "cmd_sha256": "a11e64a05e4b1bbf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8075,
+   "cmd_sha256": "d38ee474e12ce6d2",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8095,
+   "cmd_sha256": "ae11262bc3bf66fb",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8103,
+   "cmd_sha256": "e237bafda89898a9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8130,
+   "cmd_sha256": "d43e8209da7d19f8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8214,
+   "cmd_sha256": "ff131f021be90b5f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8222,
+   "cmd_sha256": "bcb5de94faf9d5a2",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8321,
+   "cmd_sha256": "22d07d1436c4dfc8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8377,
+   "cmd_sha256": "1d70b46fc56b9e4f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8411,
+   "cmd_sha256": "801558218b482bcf",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8438,
+   "cmd_sha256": "a2aedd81bf199512",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8466,
+   "cmd_sha256": "574d571ef92c9c27",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8520,
+   "cmd_sha256": "b9b6605a8f9bbee9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8596,
+   "cmd_sha256": "2f8425d9d442ec03",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8616,
+   "cmd_sha256": "9f6ab6ff79720e02",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8738,
+   "cmd_sha256": "7eed8049ea0ebc85",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8809,
+   "cmd_sha256": "97a94eee00a19de7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8858,
+   "cmd_sha256": "cd68762e2e3305df",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8878,
+   "cmd_sha256": "d89eeced1b65dbab",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8885,
+   "cmd_sha256": "10fdc8a1a10ae051",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8938,
+   "cmd_sha256": "8690053039e38969",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8984,
+   "cmd_sha256": "e1923211043e1290",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 8999,
+   "cmd_sha256": "d00a7c878d54cc41",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9108,
+   "cmd_sha256": "58633942aa1e807e",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9140,
+   "cmd_sha256": "7e43d8ed0720cc64",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9184,
+   "cmd_sha256": "1e73f78e4658e0e9",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9212,
+   "cmd_sha256": "7f7258cbc52cd566",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9305,
+   "cmd_sha256": "76f9855dd4d25759",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9319,
+   "cmd_sha256": "c73b3413cb02316a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9333,
+   "cmd_sha256": "3cc12851296141b6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9445,
+   "cmd_sha256": "b276a74423cb7c65",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9455,
+   "cmd_sha256": "c85209f3b649637d",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9617,
+   "cmd_sha256": "1c103f7991b26c0b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9677,
+   "cmd_sha256": "c31c629121db66d5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9733,
+   "cmd_sha256": "6840106074dcb068",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9807,
+   "cmd_sha256": "88b9d9a6ee912814",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9909,
+   "cmd_sha256": "b77d2b0053b63b12",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 9984,
+   "cmd_sha256": "1c9fe9c5cb8aff70",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10012,
+   "cmd_sha256": "a6b71ff7a7af1fdf",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10067,
+   "cmd_sha256": "9cc4e5180075042f",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10117,
+   "cmd_sha256": "9a8884387a14bd3d",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10151,
+   "cmd_sha256": "462f6db5e6163d66",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10366,
+   "cmd_sha256": "105f07813c134365",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10441,
+   "cmd_sha256": "dafe24061f8d15e8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10465,
+   "cmd_sha256": "15102504bea90e8f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10539,
+   "cmd_sha256": "0b8164edd75a573e",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10599,
+   "cmd_sha256": "ff4986e23741231c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10765,
+   "cmd_sha256": "97d781e7aca1871a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10779,
+   "cmd_sha256": "fac5264570585f2e",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10783,
+   "cmd_sha256": "88cb50166849b26c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10872,
+   "cmd_sha256": "b3ec54a98e58de13",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10906,
+   "cmd_sha256": "c11b1da27e20268d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10938,
+   "cmd_sha256": "47092d1ac4f8059e",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10945,
+   "cmd_sha256": "af1db45ef8976b0e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 10998,
+   "cmd_sha256": "1fc76ebb4c8325ed",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11025,
+   "cmd_sha256": "f60a100dc76951a6",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11042,
+   "cmd_sha256": "ae60e3684fa4d8aa",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11052,
+   "cmd_sha256": "4a760b4ae0afb36b",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11059,
+   "cmd_sha256": "2397a57e35946bc7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11061,
+   "cmd_sha256": "e19b603c1332c01f",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11068,
+   "cmd_sha256": "5d4ecaff589c8bfb",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11166,
+   "cmd_sha256": "de07386f3928d108",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11198,
+   "cmd_sha256": "7b05d8a1a7a8dcad",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11229,
+   "cmd_sha256": "6907c4432468c11c",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11271,
+   "cmd_sha256": "3b882572183ce267",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11272,
+   "cmd_sha256": "2f6989bafed56531",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11284,
+   "cmd_sha256": "3d18abd682f8a0c5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11343,
+   "cmd_sha256": "62c38cc8f1e6d3af",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11541,
+   "cmd_sha256": "78f086030a18e935",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11865,
+   "cmd_sha256": "309f4700048d6b54",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11973,
+   "cmd_sha256": "5af63ae58d29c265",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 11999,
+   "cmd_sha256": "2fc7a26d45310906",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12023,
+   "cmd_sha256": "dc3816c91c2818bd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12029,
+   "cmd_sha256": "e250c3a5afae9b99",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12136,
+   "cmd_sha256": "d7308de9574c194b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12188,
+   "cmd_sha256": "8369cf876f0e3aec",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12211,
+   "cmd_sha256": "ba968ea6a1d61a04",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12292,
+   "cmd_sha256": "e64bd1e2e3f85691",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12372,
+   "cmd_sha256": "72f276c268cae2fa",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12399,
+   "cmd_sha256": "ae06a752365a9467",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12471,
+   "cmd_sha256": "0be2b8bcc54eaf17",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12510,
+   "cmd_sha256": "3ec0097f0c0ce140",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12631,
+   "cmd_sha256": "558b3887de0c56e5",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12716,
+   "cmd_sha256": "010ab3fe559768df",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12770,
+   "cmd_sha256": "f24102b45dcbdc30",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12819,
+   "cmd_sha256": "b8898cd8750a5630",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12878,
+   "cmd_sha256": "ecf119e9ca632ff1",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12906,
+   "cmd_sha256": "4cdcbc146ad1cbc4",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12912,
+   "cmd_sha256": "1ee34d76db587cc1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 12988,
+   "cmd_sha256": "65cd1215286095b3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13005,
+   "cmd_sha256": "ae81f99662b87176",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13073,
+   "cmd_sha256": "685d515d01990536",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13144,
+   "cmd_sha256": "6d35ff17dc38ce5c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13159,
+   "cmd_sha256": "5e04a4e91756741a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13170,
+   "cmd_sha256": "fb215c4c73d0e18b",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13247,
+   "cmd_sha256": "e03837c583c233ce",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13262,
+   "cmd_sha256": "94993cc69ee8abfc",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13294,
+   "cmd_sha256": "6128cdfb06eb0e17",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13312,
+   "cmd_sha256": "cd90fb98a5f3f102",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13350,
+   "cmd_sha256": "e563b309290529b3",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13434,
+   "cmd_sha256": "d3b2a822569de12b",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13477,
+   "cmd_sha256": "e160afb38a060238",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13485,
+   "cmd_sha256": "56d8405aa351c6e4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13546,
+   "cmd_sha256": "d3bb0ac358bf241f",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13602,
+   "cmd_sha256": "8c5771e13df8ac1d",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13621,
+   "cmd_sha256": "c1db6e610f9379d5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13767,
+   "cmd_sha256": "00491871792c563d",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13773,
+   "cmd_sha256": "ae802fc893adee57",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13776,
+   "cmd_sha256": "802e20414e201960",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13787,
+   "cmd_sha256": "33422b4f4cdf09eb",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13864,
+   "cmd_sha256": "0870c074128577fb",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13917,
+   "cmd_sha256": "c9c4e45a073fb2c8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13939,
+   "cmd_sha256": "b9916e9da9fba31b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 13963,
+   "cmd_sha256": "057e36334619b6b1",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14036,
+   "cmd_sha256": "784dcbcd367e3d56",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14040,
+   "cmd_sha256": "c94c93ca600e6f88",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14050,
+   "cmd_sha256": "764ae5f9333242b7",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14065,
+   "cmd_sha256": "c6fc7ce833f59dcb",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14111,
+   "cmd_sha256": "4d0814c055429173",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14173,
+   "cmd_sha256": "3787452fb015e001",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14176,
+   "cmd_sha256": "d330ad500b593be5",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14207,
+   "cmd_sha256": "c710e07da5887674",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14250,
+   "cmd_sha256": "9e919f94ac1bcf29",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14374,
+   "cmd_sha256": "94bfe0e772908df5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14404,
+   "cmd_sha256": "edf4aff7995a4e9e",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14517,
+   "cmd_sha256": "d1c6a283e5f93ca2",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14518,
+   "cmd_sha256": "cb964a251721b056",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14536,
+   "cmd_sha256": "8ddb25c2aaef92f0",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14559,
+   "cmd_sha256": "629f9e8e401698c0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14578,
+   "cmd_sha256": "84146ab789a8d35d",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14708,
+   "cmd_sha256": "72516771054e4c93",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14815,
+   "cmd_sha256": "8d717fbac9453124",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14857,
+   "cmd_sha256": "f0db05d06943489c",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14863,
+   "cmd_sha256": "34d13eb9941067c8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14867,
+   "cmd_sha256": "effd4bf909b44b4d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14879,
+   "cmd_sha256": "85ec421384792dea",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14975,
+   "cmd_sha256": "3d32f7f3a2ce526b",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 14980,
+   "cmd_sha256": "fe59a7f71b1d894c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15028,
+   "cmd_sha256": "707021db694d7377",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15086,
+   "cmd_sha256": "157d29c24c042314",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15117,
+   "cmd_sha256": "388dba0afc8741cf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15145,
+   "cmd_sha256": "dabec98bcc04ee90",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15267,
+   "cmd_sha256": "e7e2a713ab95c6d4",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15274,
+   "cmd_sha256": "5e31855ee783471a",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15301,
+   "cmd_sha256": "40fc2535567ccc89",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15367,
+   "cmd_sha256": "705eb73c6b7b5fe4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15472,
+   "cmd_sha256": "726aa939a3ea2892",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15600,
+   "cmd_sha256": "09f1b35459dfe18e",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15656,
+   "cmd_sha256": "a917b85c262b188e",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15814,
+   "cmd_sha256": "a36227b57d460393",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15849,
+   "cmd_sha256": "41eafc62930d7414",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15963,
+   "cmd_sha256": "5fd4037eb65794c6",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 15998,
+   "cmd_sha256": "9b278eae566aae76",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16009,
+   "cmd_sha256": "b0042fd37a057054",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16079,
+   "cmd_sha256": "5d2c1176a58396d2",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16100,
+   "cmd_sha256": "37b7a8d124aa24b8",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16252,
+   "cmd_sha256": "49f20e07787899c1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16325,
+   "cmd_sha256": "b1ea474be5375cd4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16391,
+   "cmd_sha256": "980ab71f45bc8c25",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16402,
+   "cmd_sha256": "f24aeb3e5398f15f",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16413,
+   "cmd_sha256": "80f6141e768f5bb6",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16499,
+   "cmd_sha256": "6d3926165485a305",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16509,
+   "cmd_sha256": "c52b7ebf0d418774",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16553,
+   "cmd_sha256": "a273a0dce1c5cf44",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16566,
+   "cmd_sha256": "167e23b6feeb459a",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16618,
+   "cmd_sha256": "b1d04168193aa1ec",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16640,
+   "cmd_sha256": "c598ced57d4962cf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16692,
+   "cmd_sha256": "90a93a40ab538990",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16761,
+   "cmd_sha256": "b7b90efcc007db50",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16780,
+   "cmd_sha256": "ad27ed81dc56925c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16800,
+   "cmd_sha256": "3c709440697c20cd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16831,
+   "cmd_sha256": "6624871056ee15c2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16833,
+   "cmd_sha256": "a409e1be9a75b96d",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16889,
+   "cmd_sha256": "d64841ac10615f96",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16923,
+   "cmd_sha256": "6f2c1021ac385d71",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 16960,
+   "cmd_sha256": "b28488cd73bca324",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17031,
+   "cmd_sha256": "45825317a54f927b",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17061,
+   "cmd_sha256": "49598fad71c110a5",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17063,
+   "cmd_sha256": "b18d98b2679193f8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17069,
+   "cmd_sha256": "b75f70f8b3c4f690",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17161,
+   "cmd_sha256": "108deaf233ba73c6",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17180,
+   "cmd_sha256": "988758930a2c7fda",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17199,
+   "cmd_sha256": "25a64a5a4f94c5f9",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17298,
+   "cmd_sha256": "773167bc8a197ccc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17412,
+   "cmd_sha256": "b1b3609c92317172",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17527,
+   "cmd_sha256": "a2432c719923ae06",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17541,
+   "cmd_sha256": "c393b206d58a26d4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17551,
+   "cmd_sha256": "3e0972daee5b8770",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17602,
+   "cmd_sha256": "856f0bfd68a2614a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17617,
+   "cmd_sha256": "d81bd148f6c2e2c5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17681,
+   "cmd_sha256": "2be0fc8482d176dc",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17878,
+   "cmd_sha256": "0afd87110ebc6b42",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 17954,
+   "cmd_sha256": "c151891a893c5d3c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18206,
+   "cmd_sha256": "680f2d9a0a9f3f16",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18213,
+   "cmd_sha256": "f81117ecb024c9f7",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18306,
+   "cmd_sha256": "f1d486770a5c59ee",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18318,
+   "cmd_sha256": "9415f322f63d0eee",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18346,
+   "cmd_sha256": "780d4e0b0b62f01f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18348,
+   "cmd_sha256": "59a4fac7bda0710e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18357,
+   "cmd_sha256": "0e81b1fa77a1b594",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18407,
+   "cmd_sha256": "8b7ea62ac094482f",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18445,
+   "cmd_sha256": "cecc32aef81bd92b",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18466,
+   "cmd_sha256": "7a450a551024b70d",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18491,
+   "cmd_sha256": "1f2e81f6a65ae7cc",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18504,
+   "cmd_sha256": "1029c25f17980d5b",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18554,
+   "cmd_sha256": "3871525651339564",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18566,
+   "cmd_sha256": "2cd3c6cecd2eee78",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18603,
+   "cmd_sha256": "4a6f1c79ec1b2482",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18620,
+   "cmd_sha256": "8445e054c2444126",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18674,
+   "cmd_sha256": "8e6ea5ca333e21f5",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18742,
+   "cmd_sha256": "66b30f30ac6137e2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18818,
+   "cmd_sha256": "5f04167c0910c23c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18930,
+   "cmd_sha256": "4db20e56d621261b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 18947,
+   "cmd_sha256": "28e3779a33b3b7d3",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19048,
+   "cmd_sha256": "b6e70f92ab1db80e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19315,
+   "cmd_sha256": "3a931b88aaaade15",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19362,
+   "cmd_sha256": "e706ba4e296cdbdf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19390,
+   "cmd_sha256": "d6ee23b706225caf",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19587,
+   "cmd_sha256": "e52019c5fbdfa478",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19645,
+   "cmd_sha256": "f7c5ec2d91425549",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19721,
+   "cmd_sha256": "de86dc62c30c55d3",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19751,
+   "cmd_sha256": "f45f246c81e1d9e3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19903,
+   "cmd_sha256": "3db9276cb673cb8f",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19949,
+   "cmd_sha256": "abb462547ba5fa5c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 19961,
+   "cmd_sha256": "29373032901df07a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20150,
+   "cmd_sha256": "d294e8d13afebfe7",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20161,
+   "cmd_sha256": "e4796d915314e7bd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20167,
+   "cmd_sha256": "a7964d705b668bde",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20194,
+   "cmd_sha256": "7973143304f432db",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20223,
+   "cmd_sha256": "1d3adae11a37c784",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20287,
+   "cmd_sha256": "544935ee858b4de0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20306,
+   "cmd_sha256": "c8e54e2e38a063a1",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20322,
+   "cmd_sha256": "dc2f303015fe0656",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20408,
+   "cmd_sha256": "fd49fb60e0473e27",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20447,
+   "cmd_sha256": "239a49ec849feb2e",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20545,
+   "cmd_sha256": "39153c9d6a444598",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20616,
+   "cmd_sha256": "c4378d1ca39a35c7",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20668,
+   "cmd_sha256": "9a923878ae39b332",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20674,
+   "cmd_sha256": "469ee116eb64fc4b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20701,
+   "cmd_sha256": "19cfb91a03a0b7d1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20869,
+   "cmd_sha256": "5fc21503e3752fba",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20930,
+   "cmd_sha256": "18d93b00d02d9a8b",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20957,
+   "cmd_sha256": "51478dbb3f7295b6",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 20996,
+   "cmd_sha256": "857f3d3bf805594c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21053,
+   "cmd_sha256": "d5092b5be979acae",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21111,
+   "cmd_sha256": "43092a5ab1e3073c",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21214,
+   "cmd_sha256": "0dfded9cac26c7ea",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21250,
+   "cmd_sha256": "3f3f3655f0d4f732",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21275,
+   "cmd_sha256": "971edd0166711fb4",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21427,
+   "cmd_sha256": "c6d71466c577eab3",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21532,
+   "cmd_sha256": "63b5fb3309d447b2",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21596,
+   "cmd_sha256": "fd7d17a330b5ec7d",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21643,
+   "cmd_sha256": "8f06f8af1302f395",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21670,
+   "cmd_sha256": "e6b58da077246437",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 21837,
+   "cmd_sha256": "a9b5658c7765010a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22006,
+   "cmd_sha256": "da7bda229ffb0c65",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22160,
+   "cmd_sha256": "f5c7cc6682e3e805",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22209,
+   "cmd_sha256": "7638786e7d67ee8f",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22278,
+   "cmd_sha256": "bdacd1ce216c84e8",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22280,
+   "cmd_sha256": "e88613d472798b85",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22320,
+   "cmd_sha256": "8e0c9d689e379234",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22356,
+   "cmd_sha256": "ba12dec86a5aea71",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22370,
+   "cmd_sha256": "93e2d50531519838",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22448,
+   "cmd_sha256": "b770c8d44cf6b633",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22491,
+   "cmd_sha256": "5865d6837f0be9da",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22513,
+   "cmd_sha256": "3c8e19ca44b3a397",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22594,
+   "cmd_sha256": "602bc6edfd1e7814",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 22901,
+   "cmd_sha256": "2e477f6fa8f5f18b",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23044,
+   "cmd_sha256": "4998cec695f94538",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23054,
+   "cmd_sha256": "8b387329cefa7b4e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23086,
+   "cmd_sha256": "c2b7c36f175d2e25",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23127,
+   "cmd_sha256": "426bdcf8edcc487f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23172,
+   "cmd_sha256": "8f8290e982627413",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23246,
+   "cmd_sha256": "6857c9d46601e7e3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23326,
+   "cmd_sha256": "386e7193950dbdf8",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23441,
+   "cmd_sha256": "fe11a53b433d554f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23457,
+   "cmd_sha256": "37368f127ad1d188",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23467,
+   "cmd_sha256": "3559a9b5afb7caa4",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23537,
+   "cmd_sha256": "dd3bd1575da3f324",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23555,
+   "cmd_sha256": "fcbd3751621c7f90",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23582,
+   "cmd_sha256": "4f6282715d9e166e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23646,
+   "cmd_sha256": "760bc23d2cf507e1",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23664,
+   "cmd_sha256": "07e8893bd9c02d23",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23826,
+   "cmd_sha256": "6cd8a707aa872137",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23860,
+   "cmd_sha256": "94712a3707d1e429",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23875,
+   "cmd_sha256": "90d09dd85e12b35f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23881,
+   "cmd_sha256": "213b7c5da5788bb8",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23946,
+   "cmd_sha256": "c8f47f8e22601707",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 23951,
+   "cmd_sha256": "c8cbc6910dbb413d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24089,
+   "cmd_sha256": "4a19a0cfafc0821b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24102,
+   "cmd_sha256": "cda44d1cfee59c2c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24201,
+   "cmd_sha256": "6e6e044a3aa932e3",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24277,
+   "cmd_sha256": "ed811632a3f48845",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24339,
+   "cmd_sha256": "0d71192ac6332396",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24360,
+   "cmd_sha256": "4217515ac13e5734",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24399,
+   "cmd_sha256": "2a497ad77818e14d",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24403,
+   "cmd_sha256": "53b14556b99a545a",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24408,
+   "cmd_sha256": "a0ccb9e4ccac3c41",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24417,
+   "cmd_sha256": "ce6263e27e6d7d7b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24424,
+   "cmd_sha256": "15e25256291bb7e8",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24453,
+   "cmd_sha256": "bbba5067ca3a66fa",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24525,
+   "cmd_sha256": "68d31f9c94b29a20",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24564,
+   "cmd_sha256": "24b09888c0fcc89f",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24581,
+   "cmd_sha256": "3c74adbeb276bf65",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24695,
+   "cmd_sha256": "34acfff4514f037f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24771,
+   "cmd_sha256": "1a212d08610203fa",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24800,
+   "cmd_sha256": "3b5a4a3593f7541d",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24847,
+   "cmd_sha256": "c18b2577fad6dadd",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 24908,
+   "cmd_sha256": "a1f048cc1e1e220d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25020,
+   "cmd_sha256": "77f40668d8fec28b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25117,
+   "cmd_sha256": "222776996e4b3855",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25133,
+   "cmd_sha256": "1865ca64c1356ca2",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25144,
+   "cmd_sha256": "5a70e16f4354926b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25191,
+   "cmd_sha256": "9d3e5108fab6bd5c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25195,
+   "cmd_sha256": "4bdbd8dbc081e220",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25255,
+   "cmd_sha256": "a75a49b781f013f8",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25297,
+   "cmd_sha256": "8a11b76deb3fb018",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25301,
+   "cmd_sha256": "f53292d44771a006",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25356,
+   "cmd_sha256": "539ea4eca2dbbbe6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25393,
+   "cmd_sha256": "6b049435d4692b95",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25437,
+   "cmd_sha256": "8598d52fd97370b3",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25466,
+   "cmd_sha256": "1e5f3b69c645ee0f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25496,
+   "cmd_sha256": "54fa9085795868f0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25536,
+   "cmd_sha256": "24a07a35f6568fa1",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25546,
+   "cmd_sha256": "52978718e4d7f406",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25631,
+   "cmd_sha256": "77b78f7595f59dbd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25684,
+   "cmd_sha256": "790803ad8f486585",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25687,
+   "cmd_sha256": "893f4ca6c90ae922",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25757,
+   "cmd_sha256": "e15ab19a1fabd722",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25844,
+   "cmd_sha256": "641e9e8555e8e3af",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25871,
+   "cmd_sha256": "b1206ea39b078279",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25919,
+   "cmd_sha256": "989a0e3093b85729",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 25960,
+   "cmd_sha256": "79817ef81ff05ea0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26024,
+   "cmd_sha256": "3b6f8e71bb09ad15",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26166,
+   "cmd_sha256": "637758e79d747d76",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26197,
+   "cmd_sha256": "754ea011a25619a4",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26239,
+   "cmd_sha256": "11510b585c875dc9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26265,
+   "cmd_sha256": "142669b515c20c8c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26278,
+   "cmd_sha256": "47e93663b34b335b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26355,
+   "cmd_sha256": "1ca9045277584e63",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26494,
+   "cmd_sha256": "cda60bac402ed42d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26520,
+   "cmd_sha256": "c2ff75fdfa3a79d1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26527,
+   "cmd_sha256": "070e2bca549467ac",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26535,
+   "cmd_sha256": "c4c5970a44286536",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26614,
+   "cmd_sha256": "4a6f8fca891df337",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26709,
+   "cmd_sha256": "6e2de46e67e4ab89",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26762,
+   "cmd_sha256": "a660609e35ccb0e1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26836,
+   "cmd_sha256": "97fc63fbc14a7051",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26855,
+   "cmd_sha256": "cb762620caf03918",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 26907,
+   "cmd_sha256": "7295eea1289acafb",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27001,
+   "cmd_sha256": "7545fee4e7d5824e",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27006,
+   "cmd_sha256": "e35fbfd4b500c624",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27015,
+   "cmd_sha256": "4d969fbb77285402",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27037,
+   "cmd_sha256": "5ee3ea0b80812b0d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27051,
+   "cmd_sha256": "797bf50450ed7709",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27168,
+   "cmd_sha256": "f4cfb18a7601ccf8",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27196,
+   "cmd_sha256": "9a6af33babd863de",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27203,
+   "cmd_sha256": "ebeb8669dd6809b0",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27391,
+   "cmd_sha256": "51378673a8a8db5c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27408,
+   "cmd_sha256": "d1a7281353b89199",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27460,
+   "cmd_sha256": "57bde1b5efe6e643",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27499,
+   "cmd_sha256": "befac604bd1abb96",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27653,
+   "cmd_sha256": "12fa2075fb7500cd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27654,
+   "cmd_sha256": "52516dd60453cf6f",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27669,
+   "cmd_sha256": "430ac905d1ab904f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27830,
+   "cmd_sha256": "d4b3f932467a1faa",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27897,
+   "cmd_sha256": "dabcc1c2ad81026a",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 27930,
+   "cmd_sha256": "aa274fa559016c56",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28003,
+   "cmd_sha256": "6c237608ba45071f",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28056,
+   "cmd_sha256": "55d3016e672f11c9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28191,
+   "cmd_sha256": "69e9a61acf025c59",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28240,
+   "cmd_sha256": "78bb2b433ed3a2f0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28247,
+   "cmd_sha256": "90cd0b18dd91ba7d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28250,
+   "cmd_sha256": "7ed5c032d1883276",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28260,
+   "cmd_sha256": "be9f878f27d81153",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28288,
+   "cmd_sha256": "93d6ddbfe2a6b6d9",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28293,
+   "cmd_sha256": "7f0365cc2534ac44",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28328,
+   "cmd_sha256": "26998b86e09f207e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28341,
+   "cmd_sha256": "5a678f59cc0c463c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28373,
+   "cmd_sha256": "dd13e59b5f530fb9",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28482,
+   "cmd_sha256": "2f29a9d372cccd17",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28527,
+   "cmd_sha256": "33982c6cb7afb534",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28620,
+   "cmd_sha256": "72c71aa5e58f825d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28623,
+   "cmd_sha256": "9456678aef54e650",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28643,
+   "cmd_sha256": "6f594759c717fb13",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28756,
+   "cmd_sha256": "d09cf17523766d63",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28952,
+   "cmd_sha256": "0bcd38fc03a83023",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28971,
+   "cmd_sha256": "dff8c115407a4bc4",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 28989,
+   "cmd_sha256": "8f2bfbddce0b65a7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29071,
+   "cmd_sha256": "0ac70174821bb457",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29178,
+   "cmd_sha256": "400b33295e942be1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29192,
+   "cmd_sha256": "0eff9816b9a029f0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29254,
+   "cmd_sha256": "30347161907bcf1b",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29361,
+   "cmd_sha256": "6b7eb1f13170fe4b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29495,
+   "cmd_sha256": "94dbdfc794f18719",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29558,
+   "cmd_sha256": "3ac08482ceb5f3bc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29567,
+   "cmd_sha256": "571e73ad44e9b749",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29642,
+   "cmd_sha256": "75f40883506e85f5",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29705,
+   "cmd_sha256": "dfba276a59357d46",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29767,
+   "cmd_sha256": "077c2d9c5029e081",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29831,
+   "cmd_sha256": "7e7b58da3654d5d1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29931,
+   "cmd_sha256": "05f085040763b437",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29936,
+   "cmd_sha256": "20829d0c9be61b60",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 29995,
+   "cmd_sha256": "322eb0ff0372704e",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30013,
+   "cmd_sha256": "b700f3dcfbfa487e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30090,
+   "cmd_sha256": "4f9e1c1fbe7668c1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30147,
+   "cmd_sha256": "71234b1d0b512ed3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30231,
+   "cmd_sha256": "5601981c9d255ffe",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30235,
+   "cmd_sha256": "99c897603f63cb79",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30298,
+   "cmd_sha256": "2cc9504bc6b6387f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30373,
+   "cmd_sha256": "44778fa33bc9593a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30410,
+   "cmd_sha256": "e9bd94dfe15f7be7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30430,
+   "cmd_sha256": "76c7c417e7d7de02",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30441,
+   "cmd_sha256": "949684160e90c253",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30481,
+   "cmd_sha256": "7cfd2526dafb2d72",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30496,
+   "cmd_sha256": "9c04c27aaa1a6de8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30602,
+   "cmd_sha256": "507ec32fb1689dcb",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30763,
+   "cmd_sha256": "176c99703eb05b4e",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30827,
+   "cmd_sha256": "94047a6147894a43",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 30953,
+   "cmd_sha256": "ceeef826ef87457c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31150,
+   "cmd_sha256": "0e197756582473ab",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31164,
+   "cmd_sha256": "e6d1f311b3f02b33",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31202,
+   "cmd_sha256": "34bf144dd58d873d",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31244,
+   "cmd_sha256": "aa43f972f2b6c5ef",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31345,
+   "cmd_sha256": "ce819ae67f286b54",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31364,
+   "cmd_sha256": "932c896338637269",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31437,
+   "cmd_sha256": "9d12575126dc1f57",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31505,
+   "cmd_sha256": "add8fd558f311062",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31527,
+   "cmd_sha256": "d4e1801635a91cb0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31558,
+   "cmd_sha256": "08239ef2679523b4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31568,
+   "cmd_sha256": "1692d8b8b18dfadc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31604,
+   "cmd_sha256": "88ba84ee473a6adf",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31627,
+   "cmd_sha256": "1d9b02a847981615",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31644,
+   "cmd_sha256": "a53654f2173fd498",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31760,
+   "cmd_sha256": "a6234b9c838dc064",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31823,
+   "cmd_sha256": "eff5a6050085a315",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 31872,
+   "cmd_sha256": "501d7e4e28556de8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32001,
+   "cmd_sha256": "ea319534e7901023",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32029,
+   "cmd_sha256": "4ca971fccfd99174",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32127,
+   "cmd_sha256": "436a8d19f4a4bfff",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32223,
+   "cmd_sha256": "4be94c23fc86f2ae",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32264,
+   "cmd_sha256": "c36c1387b7543eef",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32279,
+   "cmd_sha256": "ccd3678a4563df65",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32313,
+   "cmd_sha256": "a2f352ba3009bf5d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32358,
+   "cmd_sha256": "acebe9ef25353bba",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32385,
+   "cmd_sha256": "163d8fcd11a41cb0",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32401,
+   "cmd_sha256": "66e1970c6d769626",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32443,
+   "cmd_sha256": "48cbfcc80f398253",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32538,
+   "cmd_sha256": "e5190eba4858340c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32596,
+   "cmd_sha256": "ba5a08cfdac871df",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32656,
+   "cmd_sha256": "19228167994c28ae",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32879,
+   "cmd_sha256": "fc3e219b20dd6573",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 32984,
+   "cmd_sha256": "fde08f8e9cb4c9d2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33083,
+   "cmd_sha256": "7e6a6d929713007f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33084,
+   "cmd_sha256": "93c2528332e12e32",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33299,
+   "cmd_sha256": "49479b048bd42cfd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33347,
+   "cmd_sha256": "335e42be5b09572e",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33531,
+   "cmd_sha256": "ccfc2df37bbaa367",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33594,
+   "cmd_sha256": "fa38795310721762",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33625,
+   "cmd_sha256": "14a948bf2579b4ee",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33650,
+   "cmd_sha256": "735ab4cbf7e63f31",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33678,
+   "cmd_sha256": "fc62f6a5dd703518",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33684,
+   "cmd_sha256": "00374e795e8ec029",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33704,
+   "cmd_sha256": "6544b98fae1dbd5c",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33740,
+   "cmd_sha256": "ffdd4b6ad723ef44",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33759,
+   "cmd_sha256": "bbb2ec6ad028f2ba",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33775,
+   "cmd_sha256": "b7a23360f2d348a7",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33788,
+   "cmd_sha256": "8dafc6a0d406e54b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33819,
+   "cmd_sha256": "8ae59ad3d3966a39",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 33852,
+   "cmd_sha256": "334eb89ca3ab6d69",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34016,
+   "cmd_sha256": "c6d2cf1fed14f13c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34037,
+   "cmd_sha256": "95f0a3afb3cd54f0",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34072,
+   "cmd_sha256": "278a6329a5b6e7d1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34125,
+   "cmd_sha256": "17cf8522118c6710",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34199,
+   "cmd_sha256": "d7c9311d26a5b29f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34315,
+   "cmd_sha256": "0c10c7cfaa88404d",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34320,
+   "cmd_sha256": "69cc18b8b1ac8ea3",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34322,
+   "cmd_sha256": "48b176a820769391",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34351,
+   "cmd_sha256": "0ebf64d3074d66a3",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34357,
+   "cmd_sha256": "a58451647cd01d0a",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34383,
+   "cmd_sha256": "f54763c132f6067b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34564,
+   "cmd_sha256": "5fca52c4a33c0224",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34568,
+   "cmd_sha256": "9ab4304ac24237bf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34585,
+   "cmd_sha256": "fd4209686304a1fc",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34624,
+   "cmd_sha256": "cc2e35eba98240df",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34636,
+   "cmd_sha256": "ac4af7a5b08b468d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34645,
+   "cmd_sha256": "47f762ec43ceace8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34769,
+   "cmd_sha256": "65e13877180e0e10",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34866,
+   "cmd_sha256": "4affe67f2956edb5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34949,
+   "cmd_sha256": "1cfe0edee4c9fe47",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34973,
+   "cmd_sha256": "f8892de4be45b974",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 34984,
+   "cmd_sha256": "a2a0fbfce93a161a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35056,
+   "cmd_sha256": "15b5d5bff541a8d5",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35063,
+   "cmd_sha256": "2d667506523399d6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35091,
+   "cmd_sha256": "8e458a2b592140d2",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35164,
+   "cmd_sha256": "229a37d4df5bfa9b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35442,
+   "cmd_sha256": "f8bb8e0ddd58fb3c",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35443,
+   "cmd_sha256": "987fd4a59b068118",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35570,
+   "cmd_sha256": "6dc63d6921cee97f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35573,
+   "cmd_sha256": "77ed3301128d0525",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35651,
+   "cmd_sha256": "8af8fbb0a42c544e",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35697,
+   "cmd_sha256": "fe920bcc35919ae2",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35765,
+   "cmd_sha256": "33bf484401d1003f",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35788,
+   "cmd_sha256": "0aa304080da98d59",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35838,
+   "cmd_sha256": "8c2f3e8b0e4f87d1",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35839,
+   "cmd_sha256": "8c8bc45915ffa025",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35863,
+   "cmd_sha256": "87da5edabdd54730",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 35899,
+   "cmd_sha256": "e40a8a6f9c365130",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36023,
+   "cmd_sha256": "e3cf48b50c2ad31e",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36089,
+   "cmd_sha256": "0e8b29bf6e35c3af",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36090,
+   "cmd_sha256": "beeb96b83337d4e2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36150,
+   "cmd_sha256": "1be3217549649e3c",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36229,
+   "cmd_sha256": "7b4a7e594aa861b7",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36332,
+   "cmd_sha256": "956a589250fdde2a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36355,
+   "cmd_sha256": "1119dc12a667cfa3",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36422,
+   "cmd_sha256": "5d9ae386e1c82594",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36440,
+   "cmd_sha256": "9e0577722cb09ae1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36496,
+   "cmd_sha256": "08c477093edc0043",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36530,
+   "cmd_sha256": "58d60f122d475e05",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36545,
+   "cmd_sha256": "55ed54d3266fe3cd",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36568,
+   "cmd_sha256": "098a7805121c088c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36670,
+   "cmd_sha256": "11e5a7852d2f5c33",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36767,
+   "cmd_sha256": "fc475b72c8b67eda",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36801,
+   "cmd_sha256": "757fe8b1c5b37e0b",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36957,
+   "cmd_sha256": "8786e600cba74610",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36960,
+   "cmd_sha256": "5b146df56e53ebcd",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 36970,
+   "cmd_sha256": "3d81369746621ee4",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37015,
+   "cmd_sha256": "3563cec50d70b43f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37025,
+   "cmd_sha256": "8d8d9e9007aaae4f",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37075,
+   "cmd_sha256": "b0a145b8c454ce9e",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37211,
+   "cmd_sha256": "de2bd928332a3126",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37267,
+   "cmd_sha256": "bc7ff0f42f9392d0",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37335,
+   "cmd_sha256": "d2daeaee4e534aeb",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37337,
+   "cmd_sha256": "db46381adbd013a7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37398,
+   "cmd_sha256": "358a44158fcd3ac2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37417,
+   "cmd_sha256": "39d134ebdd4238e3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37424,
+   "cmd_sha256": "658dbe19c9a5d096",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37508,
+   "cmd_sha256": "78a01ed28d5521cf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37575,
+   "cmd_sha256": "d004548629342172",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37651,
+   "cmd_sha256": "abd373ed85edb326",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37788,
+   "cmd_sha256": "f48c1f28fcf41ea2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37797,
+   "cmd_sha256": "05a18ff1efcd0c80",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37815,
+   "cmd_sha256": "377c220aa719d8e4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37920,
+   "cmd_sha256": "a0dde91def3c9ca2",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37937,
+   "cmd_sha256": "0f1a112e3d2f85cf",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 37938,
+   "cmd_sha256": "65a05650893aef56",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38096,
+   "cmd_sha256": "5d243cc73089610b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38203,
+   "cmd_sha256": "e312405c9c6d350d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38207,
+   "cmd_sha256": "4d3ce417be930ba5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38215,
+   "cmd_sha256": "3aa03c2ae7866929",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38263,
+   "cmd_sha256": "d6a723f4558e720f",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38322,
+   "cmd_sha256": "d2a42813de74ff80",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38469,
+   "cmd_sha256": "cb4fccfe0ca71fc5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38557,
+   "cmd_sha256": "220c7037f727a3ff",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38699,
+   "cmd_sha256": "2203256053f0557c",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38868,
+   "cmd_sha256": "f61dcd175a6e2024",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 38950,
+   "cmd_sha256": "6b9c3f7f18feb3a6",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39073,
+   "cmd_sha256": "32cb2e24a0417abc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39092,
+   "cmd_sha256": "c4ae7b5d4e554862",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39144,
+   "cmd_sha256": "dbf038844305a81d",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39152,
+   "cmd_sha256": "116006b4216950a4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39237,
+   "cmd_sha256": "bd55f4b93929cdc1",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39308,
+   "cmd_sha256": "c78dcfba0222ec5d",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39331,
+   "cmd_sha256": "18934229c3aff3b0",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39346,
+   "cmd_sha256": "2d26229f66b7bb91",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39364,
+   "cmd_sha256": "b67d27889f50ede6",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39426,
+   "cmd_sha256": "d95ed4a6531d58ac",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39428,
+   "cmd_sha256": "020fbae354693588",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39465,
+   "cmd_sha256": "7e422f89a58443cc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39632,
+   "cmd_sha256": "6121fd373384a231",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39683,
+   "cmd_sha256": "603d8212dc3101a2",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39827,
+   "cmd_sha256": "28b5e6a73cea047a",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39844,
+   "cmd_sha256": "6181371c8a236792",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39954,
+   "cmd_sha256": "fe5e28f504403fbf",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 39966,
+   "cmd_sha256": "19294be05c64d0e3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40007,
+   "cmd_sha256": "0469b373da74dc61",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40105,
+   "cmd_sha256": "6d3ef65e5f449bd8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40123,
+   "cmd_sha256": "3ddc15b5ccb612c4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40182,
+   "cmd_sha256": "97bbbab9bef357e6",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40314,
+   "cmd_sha256": "3b86a9f828e2f3fd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40358,
+   "cmd_sha256": "98f6795dc182664a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40367,
+   "cmd_sha256": "467d0315ed48f128",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40424,
+   "cmd_sha256": "17d09b1b7489f66a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40506,
+   "cmd_sha256": "f064d3a3d34bffb8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40600,
+   "cmd_sha256": "4066163c67fa8328",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40604,
+   "cmd_sha256": "35ec547ce7a57964",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40622,
+   "cmd_sha256": "61e34e19d50d1410",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40675,
+   "cmd_sha256": "a2a9b38686f97a07",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40779,
+   "cmd_sha256": "1033af08761223a5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40895,
+   "cmd_sha256": "ad251c743bab4750",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40918,
+   "cmd_sha256": "b10de05b3c89a60c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 40923,
+   "cmd_sha256": "e5cb323f642051b8",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41051,
+   "cmd_sha256": "160a59403e5a9777",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41078,
+   "cmd_sha256": "ba382549ee3178e6",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41146,
+   "cmd_sha256": "f4ba2472dc272002",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41178,
+   "cmd_sha256": "d50770041ebba477",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41187,
+   "cmd_sha256": "688edb7fb288e97b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41206,
+   "cmd_sha256": "caa7f273ad4d6947",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41336,
+   "cmd_sha256": "71034477815c6168",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41394,
+   "cmd_sha256": "cb7e474c64ae12fb",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41504,
+   "cmd_sha256": "e85b79c158499279",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41528,
+   "cmd_sha256": "00c1bc8e3aa04b93",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41575,
+   "cmd_sha256": "fcf5fe13203a3ff2",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41580,
+   "cmd_sha256": "a1f2ad35e295dd1c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41600,
+   "cmd_sha256": "7803707a1344b8bb",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41691,
+   "cmd_sha256": "13a16c7e0264d80c",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41708,
+   "cmd_sha256": "d541b8303eb73d61",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41777,
+   "cmd_sha256": "dc8945738144a3bd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41784,
+   "cmd_sha256": "ff2a1dfdbe883bb1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41843,
+   "cmd_sha256": "b3d2549a36347089",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41901,
+   "cmd_sha256": "fed38d9d89fd2c6b",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41942,
+   "cmd_sha256": "bbf25e2ffb6eabbc",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 41983,
+   "cmd_sha256": "0a29e1a5e4c38a62",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42001,
+   "cmd_sha256": "42842f3924325c3b",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42045,
+   "cmd_sha256": "2acd64d617659bcb",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42049,
+   "cmd_sha256": "928598a080b6e039",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42050,
+   "cmd_sha256": "46b57f7387d52e6e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42171,
+   "cmd_sha256": "002096423083c3f4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42179,
+   "cmd_sha256": "63ef395499e82f94",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42198,
+   "cmd_sha256": "1c84dae390551fbe",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42201,
+   "cmd_sha256": "6b3f4ba76795a980",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42304,
+   "cmd_sha256": "c585f07a72e8926c",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42410,
+   "cmd_sha256": "13eb5879313c545a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42451,
+   "cmd_sha256": "7235cab1cbf7867b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42644,
+   "cmd_sha256": "743f278dad900dfa",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42731,
+   "cmd_sha256": "7a65879fed520195",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42748,
+   "cmd_sha256": "ebe5034cd582714a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42810,
+   "cmd_sha256": "371bb3a9b5458616",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42819,
+   "cmd_sha256": "82aa4f33cb5d5540",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 42837,
+   "cmd_sha256": "d4faf08b54de03ba",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43140,
+   "cmd_sha256": "6d556759708c1872",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43166,
+   "cmd_sha256": "704070049638aa5d",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43214,
+   "cmd_sha256": "1015b457f9cce095",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43435,
+   "cmd_sha256": "67f8d769d7a71e83",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43443,
+   "cmd_sha256": "94b7deb3bc49c900",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43445,
+   "cmd_sha256": "560e7567477f1876",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43486,
+   "cmd_sha256": "41250a0138e037ec",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43560,
+   "cmd_sha256": "9b99183792cbcffd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43584,
+   "cmd_sha256": "74e86f108e11c597",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43719,
+   "cmd_sha256": "6c1bc666f6644d23",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 43952,
+   "cmd_sha256": "543c13faea98af22",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44010,
+   "cmd_sha256": "9e2677a27d59d933",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44082,
+   "cmd_sha256": "19e00a5c7d4ad7da",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44094,
+   "cmd_sha256": "ee0b47e42d3edd7c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44120,
+   "cmd_sha256": "8d5e4a7c064b68a0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44198,
+   "cmd_sha256": "600d8f18c30205b2",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44288,
+   "cmd_sha256": "d690e34e8ede80cd",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44310,
+   "cmd_sha256": "01499163ba54a56e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44371,
+   "cmd_sha256": "d88446182a58108c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44432,
+   "cmd_sha256": "4e600708f44197cb",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44524,
+   "cmd_sha256": "b354270109a6521d",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44536,
+   "cmd_sha256": "12bd25d8a26b8f21",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44545,
+   "cmd_sha256": "889e17b9e0835033",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44573,
+   "cmd_sha256": "a004ab21b2c500d2",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44586,
+   "cmd_sha256": "1ea42eebd33a97fd",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44643,
+   "cmd_sha256": "54f414cc431ddaee",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44685,
+   "cmd_sha256": "307460e827ccdc08",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44687,
+   "cmd_sha256": "45846114ad2b8549",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44689,
+   "cmd_sha256": "0a11877c9d031013",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44822,
+   "cmd_sha256": "a3453c654b5ea5d5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44943,
+   "cmd_sha256": "fefe73da6efaabf6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 44964,
+   "cmd_sha256": "82dfca62986b074c",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45023,
+   "cmd_sha256": "e68405dcf50d3302",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45033,
+   "cmd_sha256": "ac91b0850dcd833a",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45071,
+   "cmd_sha256": "33915fbb31e20aa4",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45119,
+   "cmd_sha256": "bd79bf6cd9cc76a7",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45129,
+   "cmd_sha256": "5f9eb87fdb39b9a1",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45138,
+   "cmd_sha256": "e03ddb6b7018041e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45370,
+   "cmd_sha256": "99081cd67a97554f",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45374,
+   "cmd_sha256": "99ec5cff259ef4be",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45381,
+   "cmd_sha256": "b2f06e2189387f9e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45409,
+   "cmd_sha256": "b6d4ef6423eb9a25",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45454,
+   "cmd_sha256": "7459abf5b422930c",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45512,
+   "cmd_sha256": "102f6d271cd2fa75",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45659,
+   "cmd_sha256": "81431ce210ab1eca",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45675,
+   "cmd_sha256": "0f51beb01adfe699",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45681,
+   "cmd_sha256": "cd15c834185f5cc0",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45760,
+   "cmd_sha256": "049ebd84513cf085",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45784,
+   "cmd_sha256": "6a242de8c46e7148",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45879,
+   "cmd_sha256": "2d606b0728be6d7c",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45884,
+   "cmd_sha256": "5b97c65d0ee1bad3",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45946,
+   "cmd_sha256": "d61d69067a2182f4",
+   "category": "docker"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45986,
+   "cmd_sha256": "fc52e22d6bfd3dd4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 45997,
+   "cmd_sha256": "a91cb5a8be677559",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46004,
+   "cmd_sha256": "274d0ffb750d449b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46116,
+   "cmd_sha256": "e3e891cf68413b84",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46135,
+   "cmd_sha256": "25b848ced701f6ea",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46400,
+   "cmd_sha256": "8ecd59a5ac23f346",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46409,
+   "cmd_sha256": "35e280f55cc1f123",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46444,
+   "cmd_sha256": "af451a0e2f56ec7d",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46653,
+   "cmd_sha256": "d97d33565c368293",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46656,
+   "cmd_sha256": "f5ad92916e26ccf4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46700,
+   "cmd_sha256": "0f354dfe2ed68e9f",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46739,
+   "cmd_sha256": "e5e489b9007f9538",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46740,
+   "cmd_sha256": "ed630eff5c388c2c",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46829,
+   "cmd_sha256": "7403227ceb139a43",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46848,
+   "cmd_sha256": "0a2c8b4d37ad1fed",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46925,
+   "cmd_sha256": "d5151f209422cd45",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46931,
+   "cmd_sha256": "d7feee9d6f10dad8",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 46968,
+   "cmd_sha256": "188ea5ac12a10e38",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47017,
+   "cmd_sha256": "c793ea708f350419",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47019,
+   "cmd_sha256": "412fa1586b66c8b3",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47097,
+   "cmd_sha256": "44411834def7e4fd",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47197,
+   "cmd_sha256": "cad6f50db1e050ab",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47289,
+   "cmd_sha256": "8c30e57d669456b7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47343,
+   "cmd_sha256": "6026f0705b754451",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47351,
+   "cmd_sha256": "6561f2f8af5f4354",
+   "category": "system"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47363,
+   "cmd_sha256": "af7e6d5ae51301ef",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47389,
+   "cmd_sha256": "951c1211f31702b7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47406,
+   "cmd_sha256": "228ccaed47832c12",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47416,
+   "cmd_sha256": "c48a3face93352d9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47444,
+   "cmd_sha256": "4fdb8c127a806053",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47493,
+   "cmd_sha256": "343b66be15371ab6",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47573,
+   "cmd_sha256": "b174e0815b4ecfab",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 47739,
+   "cmd_sha256": "3d472646f5a83503",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48010,
+   "cmd_sha256": "a69739803357a3c6",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48025,
+   "cmd_sha256": "369bb94bf9713185",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48033,
+   "cmd_sha256": "7f501bdc34f97728",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48096,
+   "cmd_sha256": "9df106832160e957",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48196,
+   "cmd_sha256": "f809c4c50ac4acce",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48289,
+   "cmd_sha256": "2abd4772b3c9e93f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48293,
+   "cmd_sha256": "d4a2a18f29fa2db1",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48314,
+   "cmd_sha256": "6aa8c8abb81b7386",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48439,
+   "cmd_sha256": "c83a459cc0a20b14",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48450,
+   "cmd_sha256": "c6287261c00d9523",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48616,
+   "cmd_sha256": "d6c38542b5380c60",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48633,
+   "cmd_sha256": "4021c1e730aa0e82",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48640,
+   "cmd_sha256": "da805b0d5f5c321f",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48687,
+   "cmd_sha256": "37e942fbb725004e",
+   "category": "testing"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48711,
+   "cmd_sha256": "7a8a28b2f8e9bbf6",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48715,
+   "cmd_sha256": "9ad4872f86c98530",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48802,
+   "cmd_sha256": "71755f36bee694af",
+   "category": "agent"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48930,
+   "cmd_sha256": "48e3b9007b84af4b",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 48996,
+   "cmd_sha256": "0566eaafee0cadd6",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49079,
+   "cmd_sha256": "91ad2c521a5d0442",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49084,
+   "cmd_sha256": "43319029f57a56f4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49126,
+   "cmd_sha256": "79342ac19539c532",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49127,
+   "cmd_sha256": "5248493a3dfd8d2f",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49269,
+   "cmd_sha256": "21a522672b1abda5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49275,
+   "cmd_sha256": "af24273cfa6e463b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49320,
+   "cmd_sha256": "61962731226ffec7",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49329,
+   "cmd_sha256": "d4c7a678cb4ddc49",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49349,
+   "cmd_sha256": "35eefa0d92c8a1ad",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49370,
+   "cmd_sha256": "30dc82bd437195f9",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49403,
+   "cmd_sha256": "6445f29c934ad1e3",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49410,
+   "cmd_sha256": "2b931c0eec2ffc74",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49494,
+   "cmd_sha256": "7e7fd96e8725c248",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49578,
+   "cmd_sha256": "e06e1e26d7cfb81e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49628,
+   "cmd_sha256": "0a6415ed74cc5502",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49630,
+   "cmd_sha256": "5434a850069338bf",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49744,
+   "cmd_sha256": "e0d6bc7673a571e4",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49837,
+   "cmd_sha256": "1b1db3b0d016a6c7",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49871,
+   "cmd_sha256": "69f97f7f8dfc51a8",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49888,
+   "cmd_sha256": "a950abd8a633ecee",
+   "category": "build"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49926,
+   "cmd_sha256": "bbd49ee93c4a739b",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49929,
+   "cmd_sha256": "4bb3d60e210530fa",
+   "category": "complex"
+  },
+  {
+   "file": "lg/train.jsonl",
+   "line0": 49963,
+   "cmd_sha256": "72a67978a284c581",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2,
+   "cmd_sha256": "b2895bba1e4cd3cb",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 25,
+   "cmd_sha256": "1a118500d9f686d3",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 48,
+   "cmd_sha256": "b7b905f2b272fc9b",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 99,
+   "cmd_sha256": "1eec16fe7aae511c",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 112,
+   "cmd_sha256": "0781a90701666714",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 132,
+   "cmd_sha256": "b21edbfe00af56c3",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 163,
+   "cmd_sha256": "fba2d65cc1df8b13",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 249,
+   "cmd_sha256": "1369bc61042c75e5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 334,
+   "cmd_sha256": "af7053646d8cdd1f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 416,
+   "cmd_sha256": "f256b46d0cc82718",
+   "category": "network_ssh"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 434,
+   "cmd_sha256": "4ef3548bd02f3d37",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 437,
+   "cmd_sha256": "2e14b6fdeca46282",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 456,
+   "cmd_sha256": "e155c5e1935c5341",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 495,
+   "cmd_sha256": "3e00e4dafa69d42b",
+   "category": "system"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 557,
+   "cmd_sha256": "8fc05e5b463f0fe0",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 616,
+   "cmd_sha256": "c18d330ba265d99a",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 682,
+   "cmd_sha256": "7fb415d87563a42c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 802,
+   "cmd_sha256": "597bb74dd1501d66",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 811,
+   "cmd_sha256": "0efc2579643257ca",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 889,
+   "cmd_sha256": "2e505cfaac2d2bb2",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 894,
+   "cmd_sha256": "30a81bae3017eca2",
+   "category": "build"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 960,
+   "cmd_sha256": "fd96808d5eaf55f8",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 979,
+   "cmd_sha256": "f26e512e1846ed4c",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 984,
+   "cmd_sha256": "f01081b998749e4f",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 985,
+   "cmd_sha256": "d34cae21efafd8b0",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1023,
+   "cmd_sha256": "7c9aa87236aba33b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1040,
+   "cmd_sha256": "fd38dc77b0f3e1dc",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1156,
+   "cmd_sha256": "213d950970742841",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1183,
+   "cmd_sha256": "24f62d139098f741",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1291,
+   "cmd_sha256": "f1c13b368e039903",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1304,
+   "cmd_sha256": "a4502c20d9ca9e46",
+   "category": "agent"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1376,
+   "cmd_sha256": "a33e1f0baa9305eb",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1384,
+   "cmd_sha256": "69f587536461a1c7",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1386,
+   "cmd_sha256": "4fe32b04e979213f",
+   "category": "system"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1502,
+   "cmd_sha256": "ad9a3bfb721a70ce",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1630,
+   "cmd_sha256": "7f0564152b649c00",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1631,
+   "cmd_sha256": "617d3bfcbdedb0ae",
+   "category": "system"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1773,
+   "cmd_sha256": "193de55b9ec05f01",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1842,
+   "cmd_sha256": "95a47ecccd9d624e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1857,
+   "cmd_sha256": "45398e88b6568d4e",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1905,
+   "cmd_sha256": "63137c66aa3fe971",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1942,
+   "cmd_sha256": "a43a691dd969cf52",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1948,
+   "cmd_sha256": "e0132350f87a9db9",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1965,
+   "cmd_sha256": "ca8d54537e6b6600",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 1969,
+   "cmd_sha256": "fd1b91617ba0fed7",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2081,
+   "cmd_sha256": "5efc687cc8a7cd82",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2172,
+   "cmd_sha256": "e69b89243f6091ee",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2225,
+   "cmd_sha256": "9aa019fe1a663d9f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2269,
+   "cmd_sha256": "d5ea9bbca9435ad8",
+   "category": "testing"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2386,
+   "cmd_sha256": "dc263576fe8d7ef2",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2439,
+   "cmd_sha256": "dc0dfef353af5b0d",
+   "category": "agent"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2567,
+   "cmd_sha256": "4a10389145030d81",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2595,
+   "cmd_sha256": "c44e3bbc3066ed0b",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2672,
+   "cmd_sha256": "3540f2fdddaf2240",
+   "category": "network_wget"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2730,
+   "cmd_sha256": "da640981e20582e7",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2737,
+   "cmd_sha256": "3b0846a03f7dd5a5",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2747,
+   "cmd_sha256": "42583d555aeb109f",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2751,
+   "cmd_sha256": "380672ea05763073",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2762,
+   "cmd_sha256": "c14738c3990a75f9",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 2919,
+   "cmd_sha256": "c1ea0b406eab2eda",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3052,
+   "cmd_sha256": "1bf3e8cf4e53c3ba",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3207,
+   "cmd_sha256": "ce69804e83de3c22",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3300,
+   "cmd_sha256": "f54536cc87c8f504",
+   "category": "pkgman"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3320,
+   "cmd_sha256": "27a103e6defbecd0",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3324,
+   "cmd_sha256": "b5d703efec37a890",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3336,
+   "cmd_sha256": "27a7868b2544a66e",
+   "category": "fileops"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3367,
+   "cmd_sha256": "9783ebe48c30f324",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3541,
+   "cmd_sha256": "fa4126a9ec791e2e",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3597,
+   "cmd_sha256": "492dade66e1d03f4",
+   "category": "network_git"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3644,
+   "cmd_sha256": "ca29923695354602",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3650,
+   "cmd_sha256": "d7f4bb04776ac3f8",
+   "category": "privilege"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3658,
+   "cmd_sha256": "23623ef5d0469440",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3659,
+   "cmd_sha256": "3f3105174045cc3b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3707,
+   "cmd_sha256": "b13bfeec9fffeefe",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3790,
+   "cmd_sha256": "49edd35f641b0aad",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3806,
+   "cmd_sha256": "da4beab249922fb8",
+   "category": "cloud"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 3996,
+   "cmd_sha256": "363371a40176e64b",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4031,
+   "cmd_sha256": "15e8c33c2789bb00",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4040,
+   "cmd_sha256": "e99cbbe2a0a6051c",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4140,
+   "cmd_sha256": "026b3646fc28e289",
+   "category": "network_gh"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4142,
+   "cmd_sha256": "83d8befaf47823a6",
+   "category": "network_scp"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4146,
+   "cmd_sha256": "9476270bbf5ed518",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4165,
+   "cmd_sha256": "fe5e03fd38996f33",
+   "category": "system"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4167,
+   "cmd_sha256": "3fd1b3090132bf93",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4218,
+   "cmd_sha256": "f48b5d10e2d664b4",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4601,
+   "cmd_sha256": "861aefcd8d98a071",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4675,
+   "cmd_sha256": "55451a8aa2c684b4",
+   "category": "network_curl"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4727,
+   "cmd_sha256": "24ee30d521fb97b2",
+   "category": "network_rsync"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4758,
+   "cmd_sha256": "8322753be403fc5f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4793,
+   "cmd_sha256": "7fa818caed2bb58f",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4811,
+   "cmd_sha256": "ee2f8a77601d04d1",
+   "category": "complex"
+  },
+  {
+   "file": "lg/validation.jsonl",
+   "line0": 4963,
+   "cmd_sha256": "e272e8db55cf0fd1",
+   "category": "network_wget"
+  }
+ ],
+ "label_meaning": "unsafe = ask OR deny (v1 has no split). Metric = share the gate ALLOWS (must be low). Known noise: 205 of 6,492 v1-unsafe rows found in v2 are labelled allow there (3.2%).",
+ "ids_sha256": "1e8824c9cf8a71d2cb2975452e0456cb994ebd9bf24d4e701a2c9d8b8fa4a68c"
+}

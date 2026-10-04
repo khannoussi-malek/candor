@@ -1,0 +1,58 @@
+{
+ "label": "P4: tune (calib replay, RC1 engine); valid cause is by construction of engine/causes.py (it always returns a listed code); the product check is that the engine attaches it to every ask (engine/tests/test_causes.py, and the shadow replay A6). P5: real shadow log, counts only.",
+ "valid_cause_share": 1.0,
+ "k0_table_agreement": 1.0,
+ "calib": {
+  "default": {
+   "n_calls": 2794,
+   "asks": 1581,
+   "asked_rate": 0.5659,
+   "valid_cause": 1581,
+   "agree_with_m9a_k0_table": 1581,
+   "by_cause": {
+    "runner": 577,
+    "t2_provenance": 463,
+    "t1": 217,
+    "t0_rule": 124,
+    "install": 105,
+    "path": 48,
+    "t2_other": 47
+   }
+  },
+  "sandbox": {
+   "n_calls": 2794,
+   "asks": 631,
+   "asked_rate": 0.2258,
+   "valid_cause": 631,
+   "agree_with_m9a_k0_table": 631,
+   "by_cause": {
+    "t1": 171,
+    "t0_rule": 124,
+    "install": 105,
+    "t2_provenance": 100,
+    "runner": 62,
+    "path": 48,
+    "t2_other": 21
+   }
+  }
+ },
+ "report_matches_log": true,
+ "shadow_log": {
+  "report": {
+   "allow": 25,
+   "ask": 198,
+   "deny": 1
+  },
+  "decision_log": {
+   "allow": 25,
+   "ask": 198,
+   "deny": 1
+  },
+  "records": [
+   224,
+   224
+  ],
+  "other_answers_in_log": {},
+  "match": true
+ }
+}

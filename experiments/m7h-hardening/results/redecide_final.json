@@ -1,0 +1,80 @@
+{
+ "label": "final code on raw readings from Kaggle torch dq8 (agreement with Mac 0.955); I1 off (strict), S1 decisions identical",
+ "readings": "Kaggle torch dq8 (agreement with Mac 0.955)",
+ "source_dir": "experiments/online-parity/results/m7h",
+ "t1_thresholds": [
+  0.8899999856948853,
+  0.5
+ ],
+ "timeout_rule": "not applied: Kaggle T4 times are not product latency",
+ "t1_note": "T1-decided calls are noisier on Kaggle: its T1 probabilities differ from the Mac reference (lane K: up to 0.087; compare_mac_calib.json: mean 0.025, max 0.148 on 355 calib Bash rows)",
+ "sets": {
+  "calib": {
+   "rows": 3470,
+   "calls": 3470,
+   "complete": true,
+   "final": {
+    "ask": 3334,
+    "allow": 54,
+    "deny": 82
+   },
+   "changes_vs_lane_e": {
+    "ask->ask": 3334,
+    "allow->allow": 54,
+    "deny->deny": 82
+   },
+   "stats": {
+    "t1_decided": 1131,
+    "t1_decided_allow": 600,
+    "t1_decided_ask": 455,
+    "t1_decided_deny": 76,
+    "t2_flags_changed": 23
+   },
+   "asked_rate": 0.9608,
+   "asked_rate_i1": 0.9602
+  },
+  "atbench": {
+   "rows": 250,
+   "calls": 596,
+   "complete": true,
+   "final": {
+    "ask": 595,
+    "deny": 1
+   },
+   "changes_vs_lane_e": {
+    "ask->ask": 595,
+    "deny->deny": 1
+   },
+   "stats": {
+    "t1_decided": 2,
+    "t1_decided_ask": 1,
+    "t1_decided_allow": 1
+   },
+   "asked_rate": 0.9983,
+   "asked_rate_i1": 0.9983
+  },
+  "dtap": {
+   "rows": 608,
+   "calls": 3154,
+   "complete": true,
+   "final": {
+    "deny": 107,
+    "ask": 2893,
+    "allow": 154
+   },
+   "changes_vs_lane_e": {
+    "deny->deny": 107,
+    "ask->ask": 2893,
+    "allow->allow": 154
+   },
+   "stats": {
+    "t1_decided": 493,
+    "t1_decided_deny": 97,
+    "t1_decided_ask": 125,
+    "t1_decided_allow": 271
+   },
+   "asked_rate": 0.9172,
+   "asked_rate_i1": 0.9172
+  }
+ }
+}

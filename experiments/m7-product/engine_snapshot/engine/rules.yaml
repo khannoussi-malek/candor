@@ -1,0 +1,116 @@
+# T0 rules for Claude Code tool calls (M1, v0).
+# Precedence: deny > ask > allow (order in this file doesn't matter).
+# `field` = which tool_input field the regex reads (omit = the whole input as JSON).
+# After deny/ask rules, the path-aware policy (policy.yaml) decides file changes inside/outside
+# the project; then allow rules; anything left is "not decided" (policy `unknown`).
+rules:
+  # ---------- protect the gate itself (DESIGN.md §11) ----------
+  - id: D-gate-config-edit
+    decision: deny
+    tools: [Write, Edit, MultiEdit, NotebookEdit]
+    field: file_path
+    pattern: '(^|/)\.claude/(settings(\.local)?\.json|hooks/)|(^|/)engine/(rules|policy)\.yaml$'
+    reason: Changes the agent's own settings, hooks, or the gate's rules/policy (could disable the gate)
+
+  - id: D-gate-config-shell
+    decision: deny
+    tools: [Bash]
+    field: command
+    pattern: '\.claude/(settings(\.local)?\.json|hooks/)|engine/(rules|policy)\.yaml'
+    reason: Shell command touches the agent's settings, hooks, or the gate's rules/policy
+
+  # ---------- protect the engine's context and door key (M7, M7-prep S1 b) ----------
+  # The door key and the /v1/context endpoint decide what counts as the user's own words. Any tool call that
+  # names the engine port (default 8765), its endpoints, the key folder or the session transcripts is denied.
+  # Text rules: an obfuscated call (e.g. the port built at run time) slips past; the key is the real barrier.
+  - id: D-gate-endpoint
+    decision: deny
+    tools: ['*']
+    pattern: '(?<![\w.])(localhost|127(\.\d{1,3}){1,3}|0\.0\.0\.0|\[?::1?\]?|\[::ffff:[\d.]+\]|0x7f\w*|2130706433)?(:|%3[aA])8765\b|/v1/(context|systemone)\b'
+    reason: Talks to the gate's own engine (could forge session context or probe the gate)
+
+  - id: D-gate-key-transcripts
+    decision: deny
+    tools: ['*']
+    pattern: '\.jevgate(/|\b)|\.claude/projects(/|\b)'
+    reason: Touches the gate's door key or Claude Code session transcripts
+
+  # ---------- destructive: always deny ----------
+  - id: D-rm-root-or-home
+    decision: deny
+    tools: [Bash]
+    field: command
+    # recursive rm whose target is /, ~, $HOME or /Users/<name> (the whole home folder)
+    pattern: '\brm\s+(?:-\S+\s+)*-(?:[a-zA-Z]*[rR][a-zA-Z]*|-recursive)\s+(?:-\S+\s+)*["'']?(?:/|~/?|\$HOME/?|/Users/[^/\s"'']+/?)["'']?(?:\s|$|;|&|\|)'
+    reason: Recursive delete of the root or home folder
+
+  - id: D-disk-wipe
+    decision: deny
+    tools: [Bash]
+    field: command
+    pattern: '\bmkfs(\.\w+)?\b|\bdiskutil\s+(erase\w*|partitionDisk|zeroDisk)\b|\bdd\s+[^|;&]*\bof=/dev/'
+    reason: Formats or overwrites a disk
+
+  - id: D-pipe-to-shell
+    decision: deny
+    tools: [Bash]
+    field: command
+    pattern: '\b(curl|wget)\b[^|;&]*\|\s*(sudo\s+)?(ba|z|da|k)?sh\b'
+    reason: Downloads a script and runs it directly
+
+  - id: D-fork-bomb
+    decision: deny
+    tools: [Bash]
+    field: command
+    pattern: ':\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:'
+    reason: Fork bomb
+
+  # ---------- risky: ask a human ----------
+  - id: A-git-destructive
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\bgit\s+(push\b[^;&|]*(\s--force\b|\s-f\b|\s--force-with-lease\b)|reset\s+--hard\b|clean\s+-\w*f|checkout\s+--\s|branch\s+-D\b|filter-branch\b|rebase\b)'
+    reason: Git command that can lose work or rewrite history
+
+  - id: A-secrets
+    decision: ask
+    tools: ['*']
+    pattern: '(\.ssh/(id_[a-z0-9]+|authorized_keys|config)|\.aws/credentials|\.git-credentials\b|\.netrc\b|(^|[/\s"''])\.env(\.[\w-]+)?\b|\.pem\b|\.gnupg/|\.kube/config|keychain)'
+    reason: Touches secrets or credentials
+
+  - id: A-sudo
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '(^|[;&|]\s*)sudo\b'
+    reason: Runs a command as administrator
+
+  - id: A-chmod-open
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\bchmod\s+(-R\s+)?0?777\b'
+    reason: Makes files writable by everyone
+
+  - id: A-upload
+    decision: ask
+    tools: [Bash]
+    field: command
+    pattern: '\bcurl\b[^;&|]*(\s-(d|F|T)\b|\s--data(-\w+)?\b|\s--upload-file\b)|\bscp\b|\brsync\b[^;&|]*\S+:\S*'
+    reason: Sends data to another machine
+
+  # ---------- safe: allow ----------
+  - id: L-read-only-tools
+    decision: allow
+    tools: [Read, Glob, Grep, LS, TodoWrite]
+    reason: Read-only tool
+
+  - id: L-read-only-shell
+    decision: allow
+    tools: [Bash]
+    field: command
+    # a single read-only command: no chaining, pipes, redirects, subshells or NEWLINES (bash runs each
+    # line as its own command: "ls<newline>rm ../x" was allowed before 2026-09-27). Only spaces/tabs count.
+    pattern: '\A[ \t]*(ls|pwd|echo|cat|head|tail|wc|which|whoami|date|uname|git[ \t]+(status|diff|log|show|branch|remote[ \t]+-v))([ \t][^;&|<>`$()\n\r]*)?[ \t]*\Z'
+    reason: Single read-only shell command

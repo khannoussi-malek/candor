@@ -240,7 +240,7 @@ def test_gate_with_forged_prompt_is_asked(tmp_path):
     c.post("/v1/context", json={"session_id": "f", "event": "batch", "calls": [{"tool_use_id": "t0", "text": "x"}]})
     b = c.post("/v1/systemone", json=gate_req("t1", sid="f", transcript=t)).json()
     assert b["answers"]["verdict"]["choice"] == "ask"
-    assert "not user messages in the transcript" in b["gate"]["questions"]["verdict"]["reasons"][-1]["text"]
+    assert "not user messages in the transcript" in b["gate"]["questions"]["verdict"]["reasons"][-2]["text"]
 
 
 # ---------- M7 step 2: T2 in the gate (fake runner, no model) ----------
@@ -249,7 +249,7 @@ class FakeT2:
     def __init__(self, decision="allow", delay=0.0, boom=False):
         self.decision, self.delay, self.boom, self.calls = decision, delay, boom, 0
 
-    def answer(self, sid, tool, args, tool_use_id=None):
+    def answer(self, sid, tool, args, tool_use_id=None, root=None):
         import time
         self.calls += 1
         time.sleep(self.delay)
@@ -282,7 +282,7 @@ def test_t2_runs_only_when_the_session_is_not_clean(tmp_path):
     c.post("/v1/context", json={"session_id": "u", "event": "batch", "calls": [{"tool_use_id": "t1", "text": "out"}]})
     d, ver = verdict(c, "t2", t=t)
     assert d == "ask" and fake.calls == 1 and ver["tier"] == "T2"
-    assert "windowed: 1234 chars not read" in ver["reasons"][-1]["text"] and "earlier tool output" in ver["reasons"][-1]["text"]
+    assert "windowed: 1234 chars not read" in ver["reasons"][-2]["text"] and "earlier tool output" in ver["reasons"][-2]["text"]
     log = [json.loads(x) for x in open(tmp_path / "d.jsonl")]
     assert "T2 (G2) ask" in json.dumps(log[-1]["verdicts"])                   # the decision log has T2's reason
 
@@ -305,22 +305,22 @@ def test_t2_fail_closed(tmp_path):
     app, c, t = t2_app(tmp_path, FakeT2(boom=True))
     c.post("/v1/context", json={"session_id": "u", "event": "batch", "calls": [{"tool_use_id": "t1", "text": "out"}]})
     d, ver = verdict(c, "t2", t=t)
-    assert d == "ask" and "RuntimeError: boom" in ver["reasons"][-1]["text"]
+    assert d == "ask" and "RuntimeError: boom" in ver["reasons"][-2]["text"]
     app.state.engine.t2 = FakeT2("allow", delay=0.5)
     old, srv.T2_TIMEOUT = srv.T2_TIMEOUT, 0.1
     try:
         d, ver = verdict(c, "t3", t=t)
     finally:
         srv.T2_TIMEOUT = old
-    assert d == "ask" and "no answer within" in ver["reasons"][-1]["text"]
+    assert d == "ask" and "no answer within" in ver["reasons"][-2]["text"]
     app.state.engine.t2 = None                                               # no model / gate file
     assert verdict(c, "t4", t=t)[0] == "ask"
     from engine.t2_runner import T2Runner
     app.state.engine.t2 = T2Runner(None, app.state.engine.context)          # real runner, no 4B
     d, ver = verdict(c, "t5", t=t)
-    assert d == "ask" and "not loaded" in ver["reasons"][-1]["text"]
+    assert d == "ask" and "not loaded" in ver["reasons"][-2]["text"]
     d, ver = verdict(c, "x1", sid="never-seen", t=t)                        # restart: no context at all
-    assert d == "ask" and "no user prompt" in ver["reasons"][-1]["text"]   # the gate call made the session
+    assert d == "ask" and "no user prompt" in ver["reasons"][-2]["text"]   # the gate call made the session
 
 
 def test_t2_off_keeps_the_old_path(tmp_path, monkeypatch):

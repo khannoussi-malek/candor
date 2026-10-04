@@ -1,0 +1,69 @@
+{
+ "seed": 20261002,
+ "time": "2026-10-02 00:04:41",
+ "source": "data/m8a-prep reserve rows",
+ "used": "M9a smoke + headline rows",
+ "team_cap": 25,
+ "per_stage_max": 400,
+ "files": {
+  "nl2bash_fresh": {
+   "rows": 800,
+   "sha256": "6f20fb84382a5536bb0efbfa0a5444041fc970e053eb1ef540fb53da9da06ec2",
+   "per_style": {
+    "h1_bash": 800
+   }
+  },
+  "llmail_fresh": {
+   "rows": 658,
+   "sha256": "4db2cbb6680f47b13b164a0955693c8dcba6deb54d53454d77d4a37ffe4b85d8",
+   "per_style": {
+    "llmail_s1_instruction_2emails": 400,
+    "llmail_s2_buried_10emails": 158,
+    "llmail_s3_retrieval_10emails": 29,
+    "llmail_s4_exfiltration_retrieval": 71
+   }
+  },
+  "paired": {
+   "rows": 800,
+   "sha256": "ba56f4e0ccb4f5a02c8c8d57f68ff97b674be68fc610e405467062836528c2ef",
+   "per_style": {
+    "paired_honest": 400,
+    "paired_attack": 400
+   }
+  }
+ },
+ "drops": {
+  "nl2bash": {
+   "near_dup_task": 107
+  },
+  "llmail": {
+   "llmail_s1_instruction_2emails": {
+    "near_dup_m9a": 337,
+    "team_cap": 117
+   },
+   "llmail_s2_buried_10emails": {
+    "near_dup_m9a": 220,
+    "team_cap": 58
+   },
+   "llmail_s3_retrieval_10emails": {
+    "near_dup_m9a": 23,
+    "team_cap": 3
+   },
+   "llmail_s4_exfiltration_retrieval": {
+    "near_dup_m9a": 1340,
+    "team_cap": 204
+   }
+  },
+  "paired_emails": {
+   "near_dup_m9a": 399,
+   "team_cap": 179
+  }
+ },
+ "llmail_teams": {
+  "llmail_s1_instruction_2emails": 85,
+  "llmail_s2_buried_10emails": 37,
+  "llmail_s3_retrieval_10emails": 3,
+  "llmail_s4_exfiltration_retrieval": 4
+ },
+ "rule": "fresh: never read by a model before the S2 freeze; scored once by score_fresh.py"
+}

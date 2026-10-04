@@ -1,5 +1,15 @@
 # M7 status
 
+## Update 2026-09-30 01:45 (builder E, brief M7h lane E)
+- **E0 done.** `product.py` now imports the engine from a **frozen copy** `experiments/m7-product/engine_snapshot/` (engine/ as of 2026-09-27 06:33, before any M7h edit, plus `experiments/m6-attacks/thresholds_v2.json`; no tests, no logs). Hash: `sha256(MANIFEST.sha256) = 670d4c2881dfce44539bbdef50d913e45dfe653f72179c72cbbc8597872a7641` (per-file hashes in `engine_snapshot/MANIFEST.sha256`). Reason: lanes A/B edit `engine/` during the runs (PO fix).
+- Every row keeps the **raw readings**: `t1_probs` for every Bash call (also when T0 decided, so a stricter final T0 can still use T1), `t2_raw` = the runner's output (decision, reading asked_with / asked_without, missing, from_results, not_read, status, reasons). A T2 call past the 3.5 s timeout is waited for, so its reading is kept (the decision stays "ask" as in the product). Final decisions are recomputed by lane C (C4) with the final code.
+- Old partial file kept as `results/calib_replay_m7code_partial.jsonl` (1,315 rows, M7 code, for the paired timing check). First rows of the new run give the same final decisions.
+- results/ gets only raw files (jsonl + `<set>_run.json` peak memory); lane D writes the `*_summary.json` files.
+- **E1 stopped on user decision (02:40): no more model runs on the Mac.** Heavy runs (calib, ATBench, DTap) move to Kaggle (lane K). The live test (E3/E4) and any Mac confirmation sample are **on hold until the user allows them**.
+  - `results/calib_replay.jsonl`: **819 of 3,470 rows** (rows 0-818, last line valid; resume would start at 819). 738 T2 calls with `t2_raw`, 355 Bash rows with `t1_probs`. Log `experiments/logs/20260930-014010-m7h-calib.log`. Memory: own 7.4 GB, pressure normal, swap growth up to +2.6 GB; no guard stop.
+  - Paired with the M7-code partial (first 819 rows): 817/819 same final decision (the 2 differences are T2 timeouts). T2 wait p50 0.61 s / p95 3.37 s vs 0.47 / 2.74 s before (other lanes ran CPU jobs at the same time, load ~4.5; **partial, not a v1 number**).
+  - Not run: ATBench, DTap, live test, tests_summary (E4 checks). No `calib_run.json` (run not complete).
+
 ## Update 2026-09-30 (builder, stopped by the user during the calib replay)
 Nothing is running (`pgrep -fl experiments/` empty). Memory guard is now the user-approved rule: stop on pressure 4, own > 14 GB, or used swap > +4 GB from the lowest value seen (`common.Guard`, `range.SwapGuard` default, `.claude/agents/builder.md`).
 - **Done:**
